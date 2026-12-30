@@ -40,7 +40,14 @@ Alcune regole valgono solo ai livelli bassi e poi spariscono, per esempio "cambi
 4. Fai i 5 esercizi del giorno.
 5. Se un errore non ti è chiaro, **Rigiocala** ti fa giocare 5 mosse da quella posizione e le giudica con le regole del tuo livello, non con la mossa perfetta. **Chiedi al motore** la apre su Lichess. **Tutta la partita** è una scacchiera da scorrere mossa per mossa: ogni tua mossa è giudicata con le regole del tuo livello, anche quando un attacco piacerebbe al motore. Il parere di Stockfish si aggiunge con un pulsante.
 
-Sul telefono puoi scegliere "Aggiungi a schermata Home" dal menu del browser e aprirlo come un'app.
+Sulla scacchiera le **caselle gialle** sono la mossa giocata, la **freccia arancione** è la mossa consigliata e la **freccia rossa** è la risposta dell'avversario.
+
+## Installarlo come app
+
+- **iPhone:** apri il link in Safari, tocca Condividi e poi "Aggiungi alla schermata Home".
+- **Android:** apri il link in Chrome, poi menu con i tre puntini e "Aggiungi a schermata Home" o "Installa app".
+
+Si apre a tutto schermo con la sua icona e si aggiorna da solo. Serve la connessione per caricare le partite.
 
 ## I tuoi dati
 
@@ -55,7 +62,7 @@ Non servono registrazione né password. Le partite arrivano dall'API pubblica di
 
 ## Dettagli tecnici
 
-Un solo file `index.html`, in HTML e JavaScript senza librerie. Per provarlo in locale basta aprirlo nel browser.
+Tutto il tool è in `index.html`, HTML e JavaScript senza librerie: per provarlo in locale basta aprirlo nel browser. `manifest.webmanifest`, `sw.js` e le icone servono solo a installarlo come app.
 
 ## Fonti e crediti
 
