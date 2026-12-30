@@ -28,7 +28,7 @@ Alcune regole valgono solo ai livelli bassi e poi spariscono, per esempio "cambi
 | Sezione | A cosa serve |
 | --- | --- |
 | **Partite** | Le ultime 20 partite, con le abitudini rispettate e quelle saltate |
-| **Esercizi** | 5 posizioni al giorno prese dai tuoi errori, da rigiocare. Prima di muovere rispondi a una domanda: cosa può prendere lui? Quelle sbagliate tornano il giorno dopo. In più, **Chiudi la partita**: dare matto con la Donna o la Torre in 3 minuti, e un finale al giorno. E la **Tattica del giorno** |
+| **Esercizi** | 5 posizioni al giorno prese dai tuoi errori, da rigiocare. Prima di muovere rispondi a una domanda: cosa può prendere lui? Quelle sbagliate tornano il giorno dopo. In più, **Chiudi la partita**: dare matto con la Donna o la Torre in 3 minuti, e un finale al giorno. E la **Tattica del giorno** e la **Partita di abitudini** |
 | **Andamento** | Il grafico del tuo Elo, quanti pezzi lasci in presa a partita, il numero che dipende da te, e in quale fase sbagli di più: apertura, mediogioco o finale |
 | **Programma** | Il compito di oggi in cima, poi regole, video, lezioni di Lichess e due settimane guidate per ogni livello |
 
@@ -48,6 +48,8 @@ Alcune regole valgono solo ai livelli bassi e poi spariscono, per esempio "cambi
 La scacchiera ha colori e segni come su chess.com e sul telefono arriva ai bordi. Le **caselle gialle** sono la mossa giocata, la **freccia arancione** è la mossa consigliata e la **freccia rossa** è la risposta dell'avversario.
 
 **Tattica del giorno**, in cima alla scheda Esercizi: 3 posizioni brevi. Finite quelle, con **Ancora una** ne fai quante vuoi. Le posizioni sono circa 1.500, dentro l'app: funzionano anche senza connessione. Il menu in alto cambia il livello delle sole tattiche. Una parte dal tuo errore più frequente nelle ultime partite, una è una mossa posizionale (fino a 1550), le altre sono tattiche. Fino a 700 trovi pezzi gratis, pezzi da salvare, matto in una mossa, attacco doppio, inchiodatura e infilata, che preparano al livello dopo. Salendo arrivano matto in due, attacco di scoperta e difensori da togliere. Se sbagli, la risposta resta coperta finché non la chiedi e la posizione torna un altro giorno.
+
+**Partita di abitudini**, sotto la Tattica del giorno: una partita dalla prima mossa contro un avversario del tuo livello, una volta col Bianco e una col Nero. Il cavallo commenta ogni mossa e ti avvisa se salti un'abitudine: un pezzo in presa, l'arrocco rimandato, un cambio alla pari non fatto. Alla mossa 10 vedi quali habits hai rispettato e quali no, poi puoi fermarti o continuare fino alla fine.
 
 ## Installarlo come app
 
