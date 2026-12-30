@@ -38,7 +38,7 @@ Alcune regole valgono solo ai livelli bassi e poi spariscono, per esempio "cambi
 2. Gioca una partita con tempo lungo, meglio 15+10.
 3. Leggi la riga in alto (toccala per i dettagli): **un solo obiettivo per 5 partite**, scelto dai tuoi errori più frequenti. Con almeno 4 partite buone su 5 si passa al prossimo, altrimenti si ripete. Le partite bullet non contano.
 4. Fai i 5 esercizi del giorno.
-5. Apri una partita: parte dall'errore più importante. La risposta resta coperta, così **prima provi tu** con **Rigioca questa mossa**. Poi puoi scoprirla.
+5. Apri una partita e scorrila dall'inizio: i punti sulla linea sono le mosse da rivedere. Sugli errori la risposta resta coperta, così **prima provi tu** con **Rigioca questa mossa**. Poi puoi scoprirla.
 
 **Tutta la partita** è una scacchiera da scorrere mossa per mossa. Ogni tua mossa è giudicata con le regole del tuo livello, e Stockfish controlla i consigli: se una mossa regolare perde molto, te lo dice. La **mossa suggerita** segue le regole del livello e, fino a 1550, il sistema dei Quattro Cavalli (e4, Cf3, Cc3, Ac4, arrocco, d3). È una simulazione delle regole pubblicate, non mosse scelte da ChessBrah.
 
