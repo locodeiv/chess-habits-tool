@@ -701,7 +701,7 @@ async function load(auto){const u=auto?loadedFor:$('user').value.trim().toLowerC
   if(busy){if(!auto)$('status').textContent='Sto già caricando, un attimo...';return}
   busy=true;let fresh=!auto;if(!auto){$('status').textContent='Carico...';$('load').disabled=true}
   try{const L=await fetchGames(u);fresh=!auto||(L[0]&&L[0].url)!==(games[0]&&games[0].url);
-    if(fresh){const url=aperta>=0&&games[aperta]?games[aperta].url:'',calmo=!auto||libero(),pos=$('list').scrollLeft;games=L;if(u!==loadedFor)TT=null;loadedFor=u;store.set('user',u);if(L.length)store.set('punti.'+u,punti());
+    if(fresh){const url=aperta>=0&&games[aperta]?games[aperta].url:'',calmo=!auto||libero(),pos=$('list').scrollLeft;games=L;if(u!==loadedFor)TT=SI=null;loadedFor=u;store.set('user',u);if(L.length)store.set('punti.'+u,punti());
       if(!auto)$('conf').open=!L.length;mostraLiv(auto);renderList(u);
       if(!L.length){CUR=null;aperta=-1;$('report').innerHTML='<div class="card"><h2>Nessuna partita recente</h2><p>Leggo solo le partite dal vivo a scacchi normali: quelle giornaliere e le varianti non sono incluse.</p></div>'}
       else if(calmo)open_(0);
@@ -920,8 +920,8 @@ function apri(){motore().catch(()=>{});const u=exU(),pool=store.get('ex.'+u,{}),
 function segna(ok,aiuto){const u=exU(),pool=store.get('ex.'+u,{}),d=store.get('exday.'+u,{ids:[],res:{}}),x=pool[X.x.id];if(!x||x.id in d.res)return;d.res[x.id]=aiuto?'aiuto':ok;x.n++;x.box=ok?Math.min(x.box+1,ATTESA.length-1):0;x.due=giorno(ATTESA[ok?x.box:0]);store.set('ex.'+u,pool);store.set('exday.'+u,d)}
 /* Il motore riguarda le risposte che sembrano sicure: se lui ha una replica forte, si riprova */
 const controprova=(s,m,r)=>Promise.race([new Promise(f=>setTimeout(()=>f(r),3000)),(async()=>{const n=make(s,m),a=await valuta(s,200),b=await valuta(n,200);return vin(a.c)-vin(-b.c)>15&&b.c>100?{ok:0,msg:'Sembra sicura, ma guarda la sua risposta.',re:moves(n).find(y=>uci(y)===b.b)}:r})().catch(()=>r)]);
-function disegna(){if(TT)return disegnaT();const el=$('esercizi'),u=exU(),d=store.get('exday.'+u,{ids:[],res:{}}),fin=FINALI[Math.floor(Date.now()/864e5)%FINALI.length],mt=store.get('matti.'+u,{});
-  const alleni=`<p>Se hai altri 5 minuti: dai matto in 3 minuti.</p>${Object.keys(MATTI).map(k=>`<button class="riga" data-q="${k}"><span><b>${MATTI[k][0]}</b></span><em>${mt[k]?'✓ '+tempo(mt[k]*1000):'Gioca'}</em></button>`).join('')}<button class="riga" data-r="${fin[1]}" data-n="40" data-f="${esc(fin[2])}"><span><b>Il finale di oggi</b></span><em>Gioca</em></button>`,cima=u?`<div class="card tcima">${rigaT()}${rigaH()}</div>`:'',extra=!u?'':(X?`<details class="card piega"><summary>Chiudi la partita</summary><div>${alleni}</div></details>`:`<div class="card"><h2>Chiudi la partita</h2>${alleni}</div>`);
+function disegna(){if(TT)return disegnaT();if(SI)return disegnaS();const el=$('esercizi'),u=exU(),d=store.get('exday.'+u,{ids:[],res:{}}),fin=FINALI[Math.floor(Date.now()/864e5)%FINALI.length],mt=store.get('matti.'+u,{});
+  const alleni=`<p>Se hai altri 5 minuti: dai matto in 3 minuti.</p>${Object.keys(MATTI).map(k=>`<button class="riga" data-q="${k}"><span><b>${MATTI[k][0]}</b></span><em>${mt[k]?'✓ '+tempo(mt[k]*1000):'Gioca'}</em></button>`).join('')}<button class="riga" data-r="${fin[1]}" data-n="40" data-f="${esc(fin[2])}"><span><b>Il finale di oggi</b></span><em>Gioca</em></button>`,cima=u?`<div class="card tcima">${rigaT()}${rigaH()}${rigaS()}</div>`:'',extra=!u?'':(X?`<details class="card piega"><summary>Chiudi la partita</summary><div>${alleni}</div></details>`:`<div class="card"><h2>Chiudi la partita</h2>${alleni}</div>`);
   if(!X){const v=Object.values(d.res),g=v.filter(x=>x===true).length;el.innerHTML=cima+(d.ids.length?`<div class="card focus"><h2>Esercizi di oggi finiti</h2><p style="margin:0">${g} su ${v.length} al primo tentativo. Quelli sbagliati tornano domani, gli altri fra qualche giorno.</p>${d.gua?`<p style="margin:8px 0 0">Cosa può prendere: <b>${Object.values(d.gua).filter(Boolean).length} su ${Object.keys(d.gua).length}</b> visti subito.</p>`:''}</div>`:`<div class="card">${games.length?'Per oggi niente da ripassare. Gioca una partita e torna qui.':'Nessun esercizio per oggi. Carica le partite nella scheda Partite.'}</div>`)+extra;return}
   const{x,s,st}=X,white=s.w,fr=(a,c)=>a?[{f:a[0],t:a[1]},c]:[null,c],gu=st==='guarda',bs=gu||st==='gioca'||st==='soluzione'?s:X.dopo,aiutino=st==='gioca'&&!X.sug&&!(x.id in d.res)?'<p class="sm mut" style="margin-top:10px">Con un suggerimento, l\'esercizio torna domani.</p>':'';
   const ar=st==='soluzione'?[fr(x.alt,ARANCIO)]:st==='male'&&X.re?[[X.re,ROSSO]]:st==='gioca'&&X.sug&&X.sug.st===2?[[X.sug.m,ARANCIO]]:st==='gioca'&&X.minaccia?[[X.minaccia,ROSSO]]:[],hl=gu||st==='gioca'||st==='soluzione'?fr(x.pv)[0]:X.m;
@@ -933,7 +933,7 @@ function disegna(){if(TT)return disegnaT();const el=$('esercizi'),u=exU(),d=stor
     <div role="status">${gu?(X.gMsg?`<p><b>${esc(X.gMsg)}</b></p>`:`<p>Hai il ${white?'Bianco':'Nero'}. Tocca il tuo pezzo che lui può prendere gratis, o guadagnandoci. Se non ce n'è, tocca Niente.</p>`):st==='gioca'?(X.gMsg?`<p>${esc(X.gMsg)}</p><p><b>Ora muovi.</b> Se vado lì, chi mi prende?</p>`:`<p>${x.pv?'Le caselle gialle sono la sua ultima mossa. ':''}Prima di muovere chiediti:</p><ul><li>Cosa attacca adesso?</li>${livello()>1?'<li>Ci sono scacchi, catture o attacchi doppi?</li>':''}<li>Se vado lì, chi mi prende?</li></ul>`)+testoSug(s,X.sug,pv):`<p>${esc(X.msg)}</p>`}</div>
     ${X.aiuto&&st==='gioca'?`<p><b>Regola:</b> ${esc(x.rule)}</p>`:''}
     <div class="row">${st==='pensa'?'':gu?'<button data-a="niente">Niente</button>':st==='gioca'?(X.aiuto?'':'<button data-a="aiuto">Regola</button>')+bottoneSug(X.sug)+(X.tries&&!X.sug?'<button data-a="soluzione">Mostra soluzione</button>':''):st==='male'?'<button class="pri" data-a="riprova">Riprova</button><button data-a="soluzione">Mostra soluzione</button>':'<button class="pri" data-a="avanti">'+(X.n<X.tot?'Prossimo':'Fine')+'</button>'}</div>${aiutino}${cosa}</div></div></div>`+extra}
-$('esercizi').onclick=async e=>{const a=e.target.closest('[data-a]'),c=e.target.closest('[data-c]');if(TT)return clicT(e);if(a&&a.dataset.a==='abitudini')return abitudini();if(a&&a.dataset.a==='tattica'){apriT();$('esercizi').scrollIntoView();return}if(!X)return;
+$('esercizi').onclick=async e=>{const a=e.target.closest('[data-a]'),c=e.target.closest('[data-c]');if(TT)return clicT(e);if(SI)return clicS(e);if(a&&a.dataset.a==='sicura'){apriS();$('esercizi').scrollIntoView();return}if(a&&a.dataset.a==='abitudini')return abitudini();if(a&&a.dataset.a==='tattica'){apriT();$('esercizi').scrollIntoView();return}if(!X)return;
   if(a){const k=a.dataset.a;if(k==='avanti'){apri()}else if(k==='niente'){if(X.st==='guarda')guarda(null)}else{if(k==='aiuto')X.aiuto=true;if(k==='riprova'){X.st='gioca';X.sel=null}if(k==='soluzione'){segna(false);X.st='soluzione';X.msg='La freccia arancione mostra una mossa che rispetta le regole.'}disegna()}const b=$('esercizi').querySelector('.pri');if(b)b.focus({preventScroll:true});return}
   if(c&&X.st==='guarda'){const i=+c.dataset.c;if(X.s.b[i]&&isW(X.s.b[i])===X.s.w&&ty(X.s.b[i])!=='k'){guarda(i);const b=$('esercizi').querySelector(`[data-c="${i}"]`);if(b)b.focus({preventScroll:true})}return}
   if(!c||X.st!=='gioca')return;const i=+c.dataset.c,s=X.s,m=X.sel!==null&&moves(s).find(y=>y.f===X.sel&&y.t===i&&(!y.pr||y.pr==='q'));
@@ -2492,6 +2492,347 @@ $('esercizi').addEventListener('change',e=>{if(!TT||!e.target.matches('[data-tl]
 function clicT(e){const a=e.target.closest('[data-a]'),c=e.target.closest('[data-c]'),t=TT,fuoco=k=>{const b=$('esercizi').querySelector(k);if(b)b.focus({preventScroll:true})};
   if(a){const k=a.dataset.a;if(k==='tesci'){TT=null;disegna()}if(k==='tav')apriT();if(k==='trip'){t.st='gioca';t.dopo=null;t.re=null;disegna()}if(k==='tsug'){t.sug={st:1,m:rispT()};t.usato=true;disegna()}if(k==='tsol'){segnaT(false);t.dopo=null;t.re=null;t.st='soluzione';t.msg='La freccia arancione mostra la mossa.';disegna()}return fuoco('.pri')}
   if(!c||t.st!=='gioca')return;const i=+c.dataset.c,m=t.sel!==null&&moves(t.s).find(y=>y.f===t.sel&&y.t===i&&(!y.pr||y.pr==='q'));if(m){muoviT(m);return fuoco('.pri')}t.sel=t.s.b[i]&&isW(t.s.b[i])===t.w&&t.sel!==i?i:null;disegna();fuoco(`[data-c="${i}"]`)}
+/* ---------- Sicura o no?: 10 mosse giocate davvero, da giudicare con un tocco ---------- */
+/* id;posizione;mossa;presa che la punisce (vuota se e' sicura). Da partite vere dell'archivio CC0 di Lichess, controllate con Stockfish */
+const SICURE=`
+s01512d;r1bq1rk1/1pp2ppp/3p1n2/pNb1p3/2BnP3/P2P1N1P/1PP2PP1/R1BQ1RK1 b - -;d4f3;
+s01546b;r1bq1rk1/pp1n1p1p/2p1p1p1/2PpB3/NP1Pn3/P2BP3/2Q2PPP/R3K2R w KQ -;d3e4;
+s0187cf;r1bq1rk1/pppnbppp/4pn2/4N3/3Pp3/2P1B3/PP2BPPP/RN1QK2R w KQ -;e5d7;
+s023450;rnbqk2r/pppp1ppp/5n2/2b1p3/1P2P3/P1N5/2PP1PPP/R1BQKBNR b KQkq b3;c5f2;e1f2
+s03755d;r3kb1r/5ppp/n1p2n2/pp2p3/N1B1P3/P3BP2/1PP3PP/2KR3R w kq b6;a4c5;f8c5
+s03e6c6;4rk1r/pp1R1pp1/5n2/1Q6/2q1P3/2N5/PPP2PPP/2K1R3 b - -;c4e4;e1e4
+s0411bb;r1b1k2r/pp3ppp/n3pn2/2bp4/P1PNqP2/B3P1P1/3PB2P/RN1QK2R w KQkq -;e1f2;c5d4
+s045970;2kr3r/1pq1np2/p3b2p/2ppn1p1/P7/2N2N1P/1PP1BPP1/R2Q1RK1 w - -;f3e5;
+s05442a;5rk1/3b1pp1/1qp1pn1p/p2p4/P2P1P2/2P1P1R1/1r1NB1PP/4QRK1 b - -;b2d2;e1d2
+s058e92;r4r2/p1pkn1bp/1p1p2p1/4q3/4N3/1Q2BP2/P1P3PP/1R2R1K1 w - -;e4c5;b6c5
+s05e20a;2r2r2/pp3kp1/7p/8/2P1R1n1/1Pb3B1/P4PPP/3R2K1 b - -;f7g6;e4g4
+s068f1b;2r3k1/1Q3ppp/p7/8/8/1Pq1PN1K/P5P1/8 b - -;c3c6;
+s079cc9;r2q1rk1/pp1bb1pp/2n1pn2/1BppN3/3P4/2P5/PP3PPP/RNBQR1K1 b - -;c6e5;
+s0a9870;r1bqkb1r/pppp1pp1/2n2n1p/4p1B1/2B1P3/3P4/PPP2PPP/RN1QK1NR w KQkq -;g5f6;
+s0aefec;2rq2k1/1p3p1p/6p1/pb1p4/3Q4/P1P2N2/1P3PPP/4R1K1 b - -;c8c4;
+s0b8ff7;4r2r/1ppq1Q1p/p2kp3/3p1p2/3N4/2P3P1/Pb3P1P/4RRK1 w - -;d4f5;e6f5
+s0ced18;rn1qk1nr/pp2bppp/2p1p3/3p1bB1/3P4/2P2N1P/PP2PPP1/RN1QKB1R w KQkq -;g5e7;
+s0f50cc;r1r3k1/pp4pp/n1p2p2/4p3/1P2N3/2P3P1/1P3P1P/2KR3R b - -;c8d8;
+s0f5160;q4r2/1b1kb3/2p1p1p1/1p1nP2p/3P3P/6B1/1P4PN/1N1Q1RK1 w - -;f1f8;
+s0f719c;rn2kb1r/pp1b1ppp/4pn2/q2p4/3P4/2PB1N2/PP1N1PPP/R1BQ1RK1 b kq -;d7b5;
+s0f8e71;r7/p2R1Qpk/4nqbp/4p1b1/8/2P2P1N/PP4PP/3K3R w - -;f7e7;f6e7
+s111209;r2qk2r/1ppbnpb1/p2p1n1p/1B1Pp1p1/4P3/2NQ1NB1/PPP2PPP/R3K2R w KQkq -;b5d7;
+s111a20;r3k2r/3n1pp1/2pB3p/p3p3/P1BbPn2/3P1P1P/2P2P2/1R1N1K1R b kq -;d4c5;
+s1343b8;rnb1k1nr/ppppqppp/8/2b2N2/8/2N1B3/PPP1QPPP/2KR1B1R b kq -;e7f6;e3c5
+s158193;r1bq1rk1/ppp2pp1/2n2n1p/2bPp3/8/3P1NP1/PPP2PBP/RNBQR1K1 b - -;c8g4;d5c6
+s15aa3e;r1bq1rk1/ppp2pp1/3p1n1p/2bPp1N1/3nP3/2N1BP2/PPP3PP/R2QKB1R w KQ -;g5f7;f8f7
+s16311e;r1bqkb1r/1p3p1p/p1np1np1/4pN2/4P3/2N1B3/PPP2PPP/R2QKB1R w KQkq -;f5d6;f8d6
+s164f16;3r2k1/pp3ppp/2p1b3/8/4P3/2Pr4/PB3PPP/R2R2K1 w - -;d1d3;
+s166266;r1b1kb1r/1pp1pppp/p1n2n2/5qN1/3P4/2NB4/PPP2PPP/R1BQK2R b KQkq -;f5g4;
+s17911b;r2qkbnr/2p2pp1/p1p4p/4p3/4P3/5Q2/PPP2PPP/RNBR2K1 b kq -;d8f6;
+s17ad79;rnbqkb1r/1p2pppp/p4n2/3pP3/3P4/2N2N2/PP3PPP/R1BQKB1R b KQkq -;f6e4;
+s17c27d;r3kb1r/ppp2ppp/2np1n2/1B6/3Pq3/5b2/PPP2PPP/RNBQ1RK1 w kq -;f1e1;f3d1
+s1bf7f8;5rk1/1p2qpp1/1pb4p/2pQP3/8/N1P4P/3B1PP1/4R1K1 w - -;d5d6;
+s1c9439;4rrk1/ppB2p2/2nN2bp/8/8/3B3P/PbP3P1/4RR1K b - -;e8e1;
+s1ca850;5rk1/3qbppp/p2p4/1p1Pp3/1P2P3/P2Q3P/3B1PP1/2R3K1 b - -;f8c8;
+s1d7642;r1bqkb1r/ppp2pp1/3p1n1p/4P3/2BQ4/2N5/PPP2PPP/R1B1K2R b KQkq -;f6g4;
+s1d764d;rn1r2k1/1p2qppp/p3bn2/6N1/BbP5/2N5/PPPB1PPP/R2QR1K1 b - -;b4c3;
+s1f606f;rn1qk2r/ppp1bppp/2bp4/6Pn/2B5/3P1N1P/PPP1QP2/RNB1K2R w KQkq -;f3d4;c6h1
+s201b48;rn2k2r/1pp3p1/p3p1q1/3n1p1p/3PP2P/3B1PB1/PP1Q1P2/R4RK1 b kq -;f5f4;e4d5
+s20e81a;3r1rk1/ppp1bppp/5n2/4N3/8/2N5/PPb2PPP/R1B1R1K1 w - -;e5c6;
+s21d752;1r4k1/1P4pp/4prn1/3p1p2/3Nn3/4P2P/5PP1/2R2RK1 w - -;c1c8;
+s22bdd1;r3k2r/1pp2ppp/p3pn2/3p4/5qP1/3Q1n1B/PPP1NP1P/1K1R3R b kq -;f4e4;
+s23110a;rn2kb1r/pQp2ppp/6q1/4pb2/8/2NP4/PPP2P1P/R1B1K1NR b KQkq -;g6c6;
+s236364;r3k2r/ppp2pnp/2n5/P7/RbP1p3/1P5P/3PNPP1/1N3RK1 w kq -;a4b4;c6b4
+s2518ac;r1bq1rk1/pp3ppp/2nb4/3P3n/2B5/P1N2N1P/1BP2PP1/R2Q1RK1 b - -;c6e5;f3e5
+s277a11;rnbqkbnr/4pppp/2p5/p7/PNpPP3/1p6/1P3PPP/R1BQKBNR w KQkq a6;b4c6;b8c6
+s27eb6e;r2qk2r/p1p2ppp/2p1pn2/3b4/2pPP1P1/P1P2P1P/6B1/R1BQK2R b KQkq -;d5e4;f3e4
+s281776;r4rk1/pp3pp1/5n1p/3pB3/3P4/2q5/P1P2PPP/R2Q1RK1 b - -;f6g4;d1g4
+s282fa3;7r/2N3pp/p2n1k2/2R1b1p1/1P2p1P1/8/3NPPKP/8 w - -;d2e4;d6e4
+s29d133;2kr1r2/Qbp1q3/R3p1p1/3pp2p/B3P1nP/2NP2P1/1PP2P2/5RK1 b - -;d8d6;
+s2abb77;r2qkbnr/ppp2ppp/2n5/3p4/3Pp1b1/2N1PN2/PPP1BPPP/R1BQK2R w KQkq -;d1d2;e4f3
+s2c2283;1r1k1b1r/7p/p1pp1p1N/q3p2Q/2PpP3/Pp1P4/1P2KPPP/R6R b - -;f8h6;
+s2e5360;2r2r2/pp1bppkp/1q1p2p1/8/2nN4/2N4P/PPPQ1PP1/1R3RK1 w - -;d2c1;b6d4
+s2e69f0;r3brk1/pp2b1pp/1qn1ppn1/3pP3/1P3P2/P1PB1NP1/2QB3P/RN2K2R w KQ -;d2e3;b6e3
+s2f7773;r3kbnr/1p1b3p/1p2pPp1/n1ppB3/2P4P/3P4/PP2PP2/RN2KBNR b KQkq -;g8f6;e5f6
+s30011f;rn1q1rk1/ppp1bpp1/3p1n1p/4pP2/2B1P1b1/2N2N1P/PPPP2P1/R1BQ1RK1 b - -;g4f3;
+s3117c0;r4rk1/p3ppbp/2npb1p1/q1pN2Pn/4PP2/P1PP1Q1P/B3N3/R1B1K2R w KQ -;h3h4;e6d5
+s3182cd;r2qkbnr/p1pp2pp/n3p3/1p2PpB1/3P4/2P2N2/PP3PPP/RN1Q1RK1 b kq -;f8e7;
+s31eb95;6kr/5p2/6p1/4Q3/2P5/b3P2r/P1P1KP2/8 b - -;h3h5;
+s324311;r2r2k1/p4p1p/1p2p1p1/4P3/q2nQ2N/8/PP1R2PP/3R2K1 b - -;d4c6;d2d8
+s327eec;r2qr1k1/pppn1ppN/5b1p/4p3/4N1Q1/3B4/PPP2PPP/R3K2R b KQ -;g7g6;g4d7
+s33f4b2;2kr1b1r/ppq2pp1/2npbn1p/1Pp1p3/Q3P2N/2PP4/P3BPPP/RNB2RK1 b - -;c7a5;
+s342013;1r1q2k1/pb5p/2npprp1/1Q4N1/8/1P1B4/P1P2PPP/R4RK1 w - -;g5e6;f6e6
+s3437c9;r1b2r2/1pppnpk1/p4Npp/3Np3/2P5/1P2P3/P1P3PP/R4RK1 b - -;e7d5;
+s3469e1;r1bq2k1/ppp1p1bp/2n2rp1/3p2B1/6P1/1BPP4/PP2Q2P/RN2K1NR b KQ -;f6e6;
+s347a40;r1b1k2r/ppp3p1/2n4p/2b1pp2/2P1N3/P2PB3/1q3PPP/RN1QK2R w KQkq -;b1d2;c5e3
+s35f715;1r1qnrk1/1b3ppp/p1np1b2/1p6/2P1PB2/1B3N2/PP3PPP/RN1QR1K1 w - -;b1c3;
+s3636cb;rnb2rk1/pp1p1pp1/2p2q1p/8/2P1P3/P2B4/4KPPP/R2Q2NR w - -;g1f3;
+s363975;r2qkb1r/2p1nppp/p1n1b3/1p1NN3/B2pP3/5Q2/PPPP1PPP/R1B1K2R w KQkq b6;a4b3;c6e5
+s387c37;r3k1nr/pbppqpp1/1pn4p/2bQP3/1PB1P3/P4N2/2P2PPP/RNB1K2R b KQkq b3;a8b8;b4c5
+s3950f9;r1bq1rk1/3n1pbp/p2p1npB/1p6/2p1P3/2PB1N2/PP2NPPP/R1Q1K2R w KQ -;h6g7;
+s39883a;r2q1rk1/pp3ppp/2n2b2/2pp1b2/8/1BPP1N2/PP2QPPP/RN3RK1 b - -;f8e8;
+s398d8b;rnb1kbnr/pp4pp/2pp1p2/4p3/3PP2B/2NB1N2/PPP2PqP/R2QK2R w KQkq -;h1g1;
+s39a00e;r2qk2r/1pp1ppbp/p1n3p1/3pPb2/P2Pn3/2PB1N2/1PQN1PPP/R1B1K2R b KQkq -;e4d2;
+s3acf28;rn1qk1r1/p4p2/2p2n2/1p1Pp1B1/Pbp1P1bP/2N5/1P1Q1PP1/R3KB1R b KQq -;f6e4;
+s3b90c1;r1bqk1nr/ppp1bppp/2p5/8/4P3/8/PPP2PPP/RNBQKB1R w KQkq -;d1d8;
+s3ca984;r2qk2r/ppp1bppp/2n1pn2/3p1bB1/Q2P4/2P2N1P/PP2PPP1/RN2KB1R w KQkq -;f3e5;
+s3cbe97;1k5r/ppp1p2p/5n1b/2N1r1p1/1P3pB1/P6P/2R2PP1/2B2RK1 b - -;f6g4;
+s3ed405;rnb1k2r/1pp2p1p/pb1p2pn/3Np1N1/P1B1P3/3P4/1PP2PPP/R1B1K2R b KQkq a3;c8e6;d5b6
+s415130;3r2k1/ppprqpp1/1bn1bn1p/4p3/4P1N1/1NP1BB1P/PP2QPP1/R4R1K b - -;f6g4;
+s42990b;r1bb3r/6qp/5pk1/p1Q3p1/2P1PP2/6P1/PP5P/R1BR2K1 b - -;g7a7;
+s43f9e2;r2q2n1/1bpp1k2/p3p2n/5ppr/1pP1P3/1B1P1N1P/PP1N2Q1/2K1R2R w - -;f3g5;h5g5
+s449bd0;r4rk1/3bqppp/p1pb4/1p2pP2/4P2P/1BPQ1NP1/PP6/3RK2R b K -;d6c5;d3d7
+s449fd0;2kr3r/1pqbbpp1/p1n1p2p/3n4/3P4/P1N2N2/1PB2PPP/R1BQ1RK1 w - -;c3d5;
+s453354;r1bqk2r/1pp1npp1/p2p1n1p/2bNp3/2P1P3/3P1N1P/PP2BPP1/R1BQ1RK1 b kq -;f6d5;
+s453bb0;r3kb1r/1p1n1ppp/p4n2/1Nqpp1N1/P7/8/1PPB1PPP/R2QK2R w KQkq -;b5c3;
+s457d04;r1bqkbnr/1pp4p/p2p1pN1/3Pp2Q/4P3/2N5/PPP2PPP/R3KB1R b KQkq -;g8h6;g6f8
+s464300;2r2r2/1pq2ppk/p3p3/1b1pP3/3Q4/8/PP3PPP/RN2R1K1 w - -;b1c3;
+s46514f;r4rk1/pb1q1pp1/2p2b1p/2p5/8/2PP1QN1/PP1N1PPP/R3R1K1 b - -;a8e8;
+s468db7;r2qkbnr/pppb1ppp/2np4/1B6/3QP3/5N2/PPP2PPP/RNB1K2R w KQkq -;b5c6;
+s469738;r1bq1rk1/pp3ppn/2np3p/8/2B1P1PP/2N1PN2/PPP2Q2/2KR2R1 b - -;c8e6;
+s47f6de;r1b1kb1r/pp3ppp/2n1pn2/qBpp4/3P4/1PP1P3/P2N1PPP/R1BQK1NR w KQkq -;b5c6;
+s48bfef;7r/1kpb3p/1pn2p2/1P1Bp1p1/rB6/8/2P2PPP/2R2RK1 w - -;b4e7;
+s48e6f6;r1b1kbnr/ppp2ppp/2n2q2/4p3/8/1P3N2/PBP1PPPP/RN1QKB1R w KQkq -;f3e5;c6e5
+s48eaba;r1b2rk1/p1p1q1pp/2p2p2/3p1P1Q/8/3B1N2/PPP2bPP/R1B4K w - -;c1g5;f6g5
+s4a0d27;r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2N2N1P/PPPP1PP1/R1BQ1RK1 w kq -;f3e5;c6e5
+s4a4491;3q1r1k/4r1pp/p2B2n1/Qp2Pp2/2p2P2/8/PP4PP/R4R1K w - -;a1d1;d8a5
+s4a56c3;rn1qk1nr/ppp1p1bp/5pp1/3pP3/3P2b1/4BN2/PPP1BPPP/RN1QK2R b KQkq -;g4f3;
+s4d20e8;rn2kbnr/ppp2p2/3pbqpp/4p1NQ/4P3/3P3P/PPP2PP1/RNB1KB1R w KQkq -;g5e6;
+s4d9678;rn1k1b1r/pp2q3/2pp1n2/4BPpp/B7/2N5/PPP2PPP/R2QK2R w KQ -;a4b3;e7e5
+s4e4f09;r4rk1/pp3pp1/3p3p/2p1p1q1/1n2P1bN/1B1PPR2/PPP3PP/R3Q1K1 w - -;f3f2;g5h4
+s4fb07b;r3kbnr/ppp2ppp/2n1p3/3pP3/3Pq2N/7P/PPP1QPP1/RNB2RK1 w kq -;e2e4;
+s4fd75d;r1bq1rk1/p1p2pbp/1pn1pnp1/4N3/3P4/P1N1B3/1PPQ1PPP/R3KB1R b KQ -;d8e7;e5c6
+s4ffca4;2r1kb1r/p3q1pp/2p1bp2/2N1p3/2Q2n2/2PP1N2/1P3PPP/R1B2RK1 w k -;c4e6;f4e6
+s50246e;r2k1bnr/pppb1ppp/8/4p3/2B1P3/2N5/PPP2PPP/R1B1K2R b KQ -;d7e6;
+s528211;r3k2r/ppp3pp/5q2/3p4/3nnBb1/P4N2/P1P3PP/R2QKB1R w KQkq -;h2h3;g4f3
+s528afe;2rr2k1/pb3pp1/1p2p2p/8/1P3PqP/P1N4R/3B4/3RKQ2 w - -;h3h2;c8c3
+s52d8ec;4r1k1/pb3ppp/6q1/1p1pn3/3Q4/1B5N/PPP2RPP/6K1 b - -;e5g4;
+s52f425;rnbqk2r/ppp1ppbp/3p2p1/8/3PP1n1/2N1B3/PPPQ1PPP/2KR1BNR b kq -;g4e3;
+s5415f8;r5r1/1bpp1k1p/1pn2N2/p1q1pP1P/2PbP3/P2P1B2/1P4P1/R1BQK2R w KQ -;f6g8;
+s5545a1;rnb1kbnr/pp3ppp/2p1p3/3pP3/3P4/2P5/Pq1B1PPP/RN1QKBNR w KQkq -;f1b5;c6b5
+s56b9a9;r1bq1rk1/ppppbppp/4pn2/6B1/2PnP3/2N5/PPB2PPP/R2QK1NR b KQ -;e7b4;d1d4
+s57304f;r1bqk1nr/1p2bppp/p3p3/n3N3/4p3/2P5/3PBPPP/RNBQ1RK1 w kq -;e5f7;e8f7
+s58aabd;r1bqkb1r/ppp2ppp/3p4/3Pp3/2P1n3/3B1N2/RP3PPP/1NBQK2R b Kkq -;e4f2;e1f2
+s591256;rn1qk2r/pp2bppp/2p1pnb1/3p4/3P2P1/2NBPP2/PPPBQ2P/R3K1NR w KQkq -;d3g6;
+s597fa3;r1b1k1nr/ppp2p1p/2q3p1/3p4/1b1Pp3/2P1P3/3BQPPP/RN2KBNR b KQkq -;b4c3;d2c3
+s5c56f3;rnb1kb1r/pppp2pp/5n2/5P2/3Npq2/2P5/PP1PQ1PP/RNB1KB1R w KQkq -;d2d3;f4c1
+s5c6ce3;r1b2rk1/ppp2ppp/2n1pn2/4N2q/3P4/P1B5/1PP1BPPP/R2Q1RK1 b - -;h5g6;e5g6
+s5e12c5;5b2/p2k4/2np4/4p3/Q1P1q3/4n1Pp/PP3R1P/R5K1 w - -;a4a7;c6a7
+s5e54c8;r1bqk1nr/pp2bppp/2npp3/8/3pPP2/2N2N2/PPP3PP/R1BQKB1R w KQkq -;f3d4;
+s5ee497;rn1qkb1r/ppp2ppp/4pn2/5b2/4p3/2NP3P/PPP2PB1/R1BQK1NR w KQkq -;c3e4;
+s5f2108;1rb2rk1/ppp2p1p/3p1qp1/3Qb3/4P3/2NR4/PPP1BPPP/2K4R b - -;c8e6;
+s5ff15b;2kr1r2/ppp4p/8/3p1N2/3Pn1p1/2P5/PP3PPP/3RR1K1 w - -;g2g3;f8f5
+s602417;rnbqkb1r/ppp2ppp/3p4/8/4n3/3N1Q2/PPPP1PPP/RNB1KB1R b KQkq -;e4d2;c1d2
+s62928d;2r2rk1/2Q1n1n1/pp2q3/3pP2p/3P1pp1/PN1B4/1P2RPPP/2R3K1 w - -;c7d6;
+s6310a0;r1b4r/pppk1ppp/2np4/3Np3/2P1P3/3PnNP1/PP2K2P/R4B1R b - -;c6d4;e2e3
+s63c52b;rnbqk2r/pp1p1ppp/4pn2/8/1b1NP3/2N2P2/PPP3PP/R1BQKB1R b KQkq -;f6e4;f3e4
+s66b900;r3k2r/1ppb1ppp/4pn2/p2p4/1n1P4/5NP1/1R1NPPBP/5RK1 w kq a6;b2b4;a5b4
+s680c51;8/5k2/2p1prp1/p1pq1r1p/3p4/1P1P1N1R/P1P1QPK1/5R2 w - -;e2e4;
+s68974d;r4rk1/pp3ppp/4b3/4q3/2B5/P3P3/5PPP/2RQ1RK1 b - -;a8d8;
+s698a19;4r1k1/p1R4p/1p2p1p1/2b5/2QP4/P6P/1P3rP1/n1BK4 b - -;f2f4;c1f4
+s6a0e26;r3k1nr/pp3ppp/2n5/2q1P3/3p2bP/4BN2/PPP1K2P/RN1Q1B1R w kq -;e3d4;c6d4
+s6ab4e0;r1bqkb1r/pppp2pp/2n1pp2/2n3N1/2B5/3P1Q2/PPP2PPP/RNB1K2R w KQkq -;g5e4;
+s6bb731;r2qk2r/ppp2ppp/2np1n2/2b1p1Bb/2B1P3/2NP2Q1/PPP2PPP/R3K1NR w KQkq -;g5f6;
+s6bd6f9;r1b2r2/1p2qppk/p2p3p/2pB1P1Q/P2pP2b/3P4/1PP3P1/R1B2RK1 w - -;c1h6;g7h6
+s6bfff9;2rqr1k1/pb3pbp/1p2p3/3pN2p/1P1B1P2/P3PR2/1Q1P2PP/1R4K1 b - -;g8h8;e5f7
+s6c3936;r2r1k2/1R1b1ppp/3p2q1/3p4/pQ1Pp3/4B2P/PP3PP1/2R3K1 w - -;b4d6;g6d6
+s6cf4aa;rnb1kb1r/pppp1ppp/7n/2q5/2Bp4/5Q2/PPP1NPPP/RNB1K2R w KQkq -;f3f7;h6f7
+s6df1bd;r1bqk2r/pp3ppp/2N1pn2/3p4/Q1P5/2P1P3/P4PPP/R1B1KB1R b KQkq -;b7c6;
+s6ea561;5rkr/pp5p/2pN2n1/4P1Q1/1q1pn3/P6N/1P2K1PP/1R3B1R b - -;e4g5;
+s6f1908;rn1q1rk1/5ppp/2pbpn2/1p1p4/p3b1PP/2P1P3/PP1PBP2/RNBQK1NR w KQ -;d2d3;e4h1
+s716408;r5k1/5r1p/p3Q1p1/1pp5/3b4/1PpP1qP1/P1P1RP1P/5RK1 w - -;h2h4;f3g3
+s725d78;r3k2r/1pp1b2p/p1nq1pp1/1B2p2b/4P3/2PPB1Q1/PP4PP/R3K1NR w KQkq -;b5c6;
+s730421;r2qk2r/ppp1bpp1/2n1p3/3p2Bp/1P1Pn1b1/P4NP1/2P1PPBP/RN1Q1RK1 w kq -;g5e7;
+s743cf2;rn1qkb1r/pb3ppp/2p1pn2/1p2P3/2pP1P2/2N2N1P/PP4P1/R1BQKB1R b KQkq -;f6d5;
+s766a42;rn2kbnr/ppp2ppp/3p2q1/4p1B1/3PP1b1/5N2/PPP1BPPP/RN1QK2R w KQkq -;b1c3;g4f3
+s76c220;1rb2rk1/5pp1/p1nq1p2/2p2P1p/3pP1RN/1P1P3P/P3B1P1/R2Q2K1 w - h6;g4g7;g8g7
+s76cd8e;5k2/5pp1/p3p2p/1p6/1P3P2/P2bb2P/1B2N1P1/5K2 w - -;b2d4;e3d4
+s77946b;rnb1kbnr/ppp1pppp/8/1N6/8/8/PPPP1PPP/R1B1KBNR b KQkq -;a7a6;b5c7
+s779ccc;5rk1/6pp/4N3/2r5/1n3P2/4P3/PPbR2PP/K6R b - -;f8c8;e6c5
+s77a7a4;3r1b1r/pk3ppp/1p2p3/4p3/6PP/4BP2/PP2N3/2R2RK1 w - -;f1d1;
+s77e8e8;7r/pp3k1p/2npNpp1/8/1PP5/3B4/PB1P2Pb/R4K2 w - -;e6g5;
+s78ae16;1r2kb1r/p1p1ppp1/np6/7p/1P3n2/P3RP2/RB1N3P/5BK1 b k -;a6b4;a3b4
+s78df76;1r3rk1/p2b2pp/1p1p3n/2p1q3/P1P1Pp2/1RPB3P/3Q1PPB/1R4K1 b - -;d7h3;g2h3
+s79148f;2k4r/2p2p1p/p1pr3n/1pb1p3/4P2q/3P2RP/PPP2PNK/R1B1Q3 b - -;h6g4;g3g4
+s796557;rq2kbnr/pp1b1ppp/4p3/3p4/8/2NB4/PP3PPP/R1BQR1K1 w kq -;c3d5;
+s7b1317;r2qk1nr/ppp2pbp/4b1p1/3p4/2nP4/2P1B2P/PPB2PP1/RNQ1K1NR b KQkq -;c4e3;
+s7b96ce;3rkb1r/p3pppp/1pp2q1n/8/3P4/B5P1/PPP2PBP/R2QR1K1 w k -;g2c6;f6c6
+s7da736;r2q2k1/pp2br2/2np1n1Q/2p1pbN1/P7/1PNP4/2P1BPPP/R4RK1 b - -;e7f8;g5f7
+s7db19d;r4rk1/1p6/3b3p/p1p5/P1Pp2pN/1P1P2Pb/3QBq1P/R3R2K b - -;d6g3;h2g3
+s7e2382;1k1r1b1r/ppp5/3p1qpp/3Pp3/4PnB1/2N2QR1/PPPN1P2/R4K2 w - -;c3e2;
+s7e9941;2kr3r/ppbn1pp1/2pp1q2/P3p2p/2BPPnb1/2P1BNNP/1P3PP1/R2Q1RK1 b - -;f4h3;
+s7ee0ff;r2qk2r/pbpn1pbp/1p4p1/3nP3/6P1/1NPBPN1P/PP6/R1BQK1R1 b Qkq -;d7e5;
+s80ee3e;r1b2rk1/p2q2bp/3p2p1/BRpNp3/2P1Pn2/5pNP/PQ1P1P2/5K1R w - -;b5b7;c8b7
+s814bcb;r4rk1/pppnnpp1/3b1q1p/3P4/2PB4/5BP1/PP3P1P/RN1QR1K1 b - -;d6e5;
+s823593;r3qrk1/1p4p1/pPn1p2p/8/1P4N1/4R3/3Q2PP/R5K1 b - -;a8d8;
+s824c74;rnb1kb1r/ppp1nppp/8/2q5/2B1QN2/4P3/PP3PPP/RNB1K2R b KQkq -;c8f5;
+s866b0b;r3k2r/4npbp/2n1p1p1/pBp5/3P4/5N2/PP1B1PPP/2R1K2R b Kkq -;g7d4;f3d4
+s86c848;r2qkbnr/1bpppppp/2n5/pN6/2PP1B2/P3PN2/1P3PPP/R2QKB1R b KQkq -;a8a6;b5c7
+s89e0af;rn2k2r/pp1q1ppp/2p5/4p1B1/4n3/P1PQ1N1P/2P2PP1/R3K2R b KQkq -;e4g5;
+s89f010;3r2k1/5pp1/7p/p3q2P/2R5/P4Q2/5PP1/6K1 w - -;c4e4;
+s8b5504;4r1k1/1pp2pp1/p6p/3n4/3P4/3q1PN1/1P1B2PP/R2Q2K1 w - -;d2e1;
+s8b8ef7;5rk1/pp1nRppp/2p5/q2p4/3P4/2P2Q1P/PP1N1PP1/6K1 b - -;d7f6;
+s8bc331;r1bqk2r/pppp1pQp/3n4/3P4/4n3/2P2N2/P4PPP/R1B2RK1 b kq -;d8f6;
+s8bfe60;r1b1kbnr/1ppqpppp/p1n5/1B1p4/3P4/4PN2/PPP2PPP/RNBQK2R w KQkq -;f3e5;
+s8c3a38;1nb2rk1/5p1p/2p3p1/2Ppq3/8/2N1P2P/4BPP1/3Q1RK1 w - -;d1d4;
+s8cdc66;8/Q4ppk/2p4p/8/7P/Pq6/1P3P2/2K5 w - -;a7f7;b3f7
+s8d0197;rnq2rk1/1p1bbppn/2pp3p/p3pN2/P1B1P3/2NPB2P/1PP2PPK/R2Q1R2 b - -;d7f5;
+s8d1a8b;2b2rk1/1p3ppp/3p4/p3N3/2B5/n3P3/3K1PPP/3R4 w - -;e5g4;a3c4
+s8ddbfc;r2qk1nr/p1pp1pp1/1p5p/n1bNp1N1/4P3/3P4/PPP2PPP/R1BQK2R w KQkq -;g5f7;e8f7
+s8e64e0;2kr2r1/1bp1bp2/pp1p3p/8/P3PpqP/1P1P1NP1/1BPQ1P2/R4RK1 w - -;d2f4;g4f4
+s8f1b6e;r3k2r/3b1pb1/pq2pn1p/1P1pN1p1/3P2P1/1PN1B2P/1P2QP2/R3K2R b KQkq -;d7b5;c3b5
+s8f33dd;rn1q1rk1/pbp2pbp/1p4p1/3pp1P1/4Pn1P/2PP4/PP2B1Q1/RNB1K1NR w KQ -;c1f4;
+s8f3d26;r2qkb1r/pp1n3p/5n2/1Pp1pbN1/P5p1/2N1P3/1BP2PPP/R2QKB1R w KQkq -;c3d5;f6d5
+s901088;r1bqkb1r/pppp1ppp/2n5/4n1N1/2Bp4/8/PPP2PPP/RNBQK2R w KQkq -;c4f7;e5f7
+s90b582;3r1rk1/2p2p2/5n1p/n1q3p1/pp2p3/6BP/P1P2PPN/RQ2R1K1 w - -;g3e5;c5e5
+s9201f8;r2qr1k1/pppb1pbp/2n3p1/6Q1/7P/3B1N2/PPP2PP1/R1B2RK1 b - -;d8g5;
+s92c40b;r6r/1ppk1p2/p1p1q3/6Qn/1P2P1N1/P1NP3p/2P2P2/6RK b - -;a8g8;
+s936fd2;1r3rk1/pbp2ppp/5q2/3p4/1Q6/8/PP3PPP/RNB2RK1 w - -;b4c3;
+s939480;r1bqkb1r/p4p1p/2p1p1pn/2ppP1N1/6Q1/8/PPPP1PPP/RNB1K2R w KQkq -;g4f3;d8g5
+s939b1c;r1b2rk1/pp2qpp1/7p/2B4Q/2B5/2N5/PPn3PP/5R1K b - -;e7e8;c5f8
+s942d4a;r2qk2r/pp1bbppp/2n2n2/1B2N3/5p2/2N5/PPPP2PP/R1BQK2R w KQkq -;d2d3;c6e5
+s949aa5;5rk1/5pp1/p2r3p/2pP4/2P1R2P/3QKP2/7q/R7 w - -;a1g1;h2g1
+s966409;r2qkb1r/pQ1np2p/2p2np1/5b2/1P1Pp3/7P/P1P2P2/RNB1KBNR b KQkq b3;a8b8;
+s968011;3qk2r/5pp1/p1p1p2p/1pb5/4P3/2N1P3/PPB1Q1PP/R5K1 w k -;a1d1;
+s973321;r1bqk1nr/ppppbppp/2n5/8/2PpN3/5N2/PP2PPPP/R1BQKB1R w KQkq -;f3d4;
+s9766f5;r1b1kb1r/ppp1n1pp/5q2/3P1p2/4pB2/5B2/PPP1NPPP/R2Q1RK1 b kq -;e4f3;
+s9867a8;r1bq1rk1/ppp1bpp1/2np4/3Np2p/2B1P1n1/3PBN2/PPP2PPP/R2Q1RK1 w - h6;d5e7;
+s9bf79c;r3k1nr/ppp1bppp/2np2q1/1B2p3/4P3/2PPBN1b/PP3PPP/RN1Q1RK1 w kq -;g2g3;h3f1
+s9bf959;2br2k1/2p1qppp/4p3/4P3/1p1BQ2P/4P3/1PPK1PP1/r2R3R b - -;c7c5;d1a1
+s9c3660;5rk1/1R4p1/3qpn1p/4b3/r1N5/3P2P1/5PBP/3Q1RK1 b - -;d6d4;d1a4
+s9c93b1;r1b1kbnr/ppppqp1p/2n3p1/1B2p2Q/4P3/5N2/PPPP1PPP/RNB1K2R w KQkq -;h5g5;
+s9d0882;3r3r/pp1n1qk1/8/5p2/2Q2Pp1/PN4Pp/1P1N3P/4R1K1 w - -;e1e7;f7e7
+s9dd033;rn1qk2r/ppp3pp/5pb1/2bP1n2/8/P3PQ2/1B1P1PPP/RN2KBNR b KQkq -;g6f7;f3f5
+s9e5d48;rn2k2r/pp2bp1p/3q2p1/2p1p1B1/6n1/2PP1N2/PP3PPP/RN1Q1RK1 w kq -;g5e7;
+s9eb815;r1bqk2r/pppp1p1p/5np1/4p3/1bBnP3/2PP4/PP3PPP/RNBQK1NR b KQkq -;b4c5;c3d4
+s9eee16;rnb1k2r/ppp1qppp/3p4/8/3PnB2/2P2N2/P1P1Q1PP/2KR1B1R b kq -;c8e6;e2e4
+sa0586a;2r2rk1/1pp2p2/p2p1qp1/3P3Q/2P5/3P4/PP5P/1K1R2R1 w - -;d1f1;f6f1
+sa06b28;rnbq1rk1/ppp2ppp/8/3n4/1bB5/1Q3N2/PB1N1PPP/R4RK1 b - -;a7a5;c4d5
+sa1a9dd;2k1rbnr/p1p3p1/2p2pN1/3p3p/3P1Bb1/PNP5/1P3R1P/R5K1 b - -;f8d6;g6h8
+sa21173;r1bqkb1r/ppp2ppp/2n1pn2/3p4/3P1B2/3BPN2/PPP2PPP/RN1QK2R b KQkq -;f8d6;
+sa2a131;r1bk3r/pp3Bp1/2p5/4p1p1/4n3/2P5/PP4PP/RN3RK1 w - -;b1d2;e4d2
+sa2fae4;r3kb1r/pp3p1p/3pb3/2p3p1/1P2PpPq/PnPP1P2/3NN1QP/R2K1B1R w kq -;d2b3;
+sa38959;r1bqk2r/pp2np2/3pp1pp/4b1N1/8/3B4/PP3PPP/RNBQ1RK1 w kq -;g5f7;e8f7
+sa58541;r2k1b1r/p1p3pp/bNn2n2/8/P2Pp2q/1BQ1B2P/1PP2PP1/4RRK1 b - -;f8b4;c3c6
+sa5bf70;r1bq1rk1/ppp2ppp/3p1n2/4p3/3bP3/P2P3P/1PPNBPP1/R1BQ1RK1 b - -;c8h3;g2h3
+sa605da;3q1rk1/4bppp/pNrp1n2/4p3/8/7P/PPP2PP1/R2QK1NR w KQ -;g1f3;d8b6
+sa60b8f;r1bqk2r/ppp2ppp/8/1N1Pp3/2Bb2n1/3P4/PPP2PPP/R1BQ1RK1 b kq -;g4h2;g1h2
+sa6533e;2kr2nr/p1pp2p1/1p3p1p/n7/3P1P1P/P7/B1P2P2/1RB1R1K1 b - -;g8e7;e1e7
+saa0e76;rn2r1k1/pp1q1pp1/5n1p/3p4/5P2/5NPb/PPP1NQBP/R3K2R b KQ -;d7a4;g2h3
+saa9435;6rk/B1p1b3/5pr1/4p3/1p2b2P/5N2/P1P2RP1/R4K2 b - -;e4c2;f2c2
+sab03c1;r2k3r/p1p1qpp1/bpQ1p2p/3p4/3Pn3/P1P4P/1P2PPP1/RN2KB1R b KQ -;e7f6;c6a8
+sad96e0;2r2rk1/p4p1p/1p1b2p1/4q3/P1B5/1P3QP1/5P2/1R3R1K w - -;b1e1;
+sadb325;3r1rk1/2p2pbp/p1n3p1/Pp2p3/1P6/2P1NN1P/1B1n1PP1/R4RK1 w - -;f3d2;
+sae7776;1k1r3r/p1p3pp/Bpnb4/5PB1/6n1/P4N2/1PP2PPP/3R1RK1 b - -;d6h2;f3h2
+saf324c;5rnr/pppk4/2np1b1p/8/4P3/2N2N2/PP3PPP/R1B1R1K1 w - -;c1f4;f6c3
+sb0614d;r1bk1b1r/1pppq3/p1n3Bp/3pP3/3P4/1PP2Q2/P4P1P/RNB1K1R1 w Q -;c1g5;h6g5
+sb0fe9b;r1bqkbnr/1pp2ppp/p1np4/1B2p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 w kq -;b5c6;
+sb15963;r3k1r1/1R4pp/2NB4/2P5/p3P3/3n1P2/b5PP/6K1 w - -;b7e7;
+sb17806;5rk1/1r1n2pp/4N3/p1q2p2/4nP2/P1P5/3PQ1PP/R4R1K b - -;c5d6;e6f8
+sb1cedc;3rr1k1/p4p1p/4n1p1/2R5/5N2/P2PP2P/PB6/3K4 w - -;d3d4;e6c5
+sb1d376;rn2r1k1/1p4pp/p1p5/5p2/3PNb1P/PPN2q2/1BK5/3RQR2 b - -;f3e4;c3e4
+sb32481;rn3rk1/1ppqbpp1/p2p1n1p/4p3/4P3/P1NP2QP/1PP1BPP1/R1B2RK1 w - -;c1h6;
+sb39a86;1nkr4/1ppb4/4p3/PP1pP1p1/1q3rPp/2N1Q3/2P3BP/3RR1K1 w - -;g2d5;e6d5
+sb413eb;r2qr1k1/pp4bp/3p2p1/2p2p2/7R/3PPQ2/PPP3P1/2KR1B2 w - -;d1e1;d8h4
+sb454f0;r2qkb1r/ppp1pppp/2n5/3PP3/2p1N1b1/5N2/PP3PPP/R1BQKB1R b KQkq -;c6e5;
+sb5854a;r1bqk1nr/ppp2pp1/3p3p/2b1p3/2BnP3/2NP1N2/PPP2PPP/R1BQ1RK1 w kq -;f3d4;
+sb6ecbd;rq4k1/p1b2pp1/1pn2n1p/1b1p1N2/3P1N2/1PP1Q3/B4PPP/R1B3K1 w - -;e3h3;c7f4
+sb77c80;r3k2r/2p2pp1/p1pbp3/3pP2p/3P2nq/2N4P/PPP2PP1/R1BQR1K1 b kq -;h4f2;
+sb800eb;3r3k/1bq3pp/p1n5/2pBpP2/Np2P3/P3Q1P1/1PP4P/5RK1 b - -;d8d5;e4d5
+sb84f45;r6k/pp4pp/5r2/2pqnQ2/8/2PP4/PP1N1PPP/R1B3K1 w - -;f5e4;
+sb91c51;r2qk2r/ppp1bppp/2n1pn2/3pN1B1/3P2b1/6P1/PPP1PPBP/RN1Q1RK1 b kq -;c6e5;
+sb91d24;rnbqkb1r/ppp2ppp/8/3p2P1/3Pn3/8/PPP2PBP/RNBQK1NR b KQkq -;e4g5;
+sb9615a;r1b1k1nr/2p2ppp/2p2q2/3p4/1P5P/6P1/P4P2/RNBQKB1R w KQkq -;c1g5;f6a1
+sba157f;rnbqk2r/pp3ppp/2p5/4P3/1PpbP2P/P2Qn3/R5P1/1NB1KBNR w Kkq -;d3c4;e3c4
+sbc1645;1r2k3/3p2pp/p2q1b2/8/2Rpb3/PQ1P1N2/5PPP/5RK1 w - -;c4d4;f6d4
+sbe50e6;r2qkbnr/2p2ppp/p1np4/1p2p3/4P1b1/1B3N2/PPPP1PPP/RNBQR1K1 b kq -;c6d4;
+sbed888;2kr1b1r/ppp1q2p/2b5/4PpB1/8/2NP2Q1/PPP3PP/R3K1R1 b Q -;e7e6;g5d8
+sbef563;4r1k1/p1pq2pp/2pb4/8/4N3/3P1Q2/PPP3PP/5RK1 b - -;e8f8;
+sbfc8bc;r3kbnr/p3ppp1/Q1p4p/5b2/6q1/2N2N2/PPPP1PPP/R1B1R1K1 b kq -;g8f6;a6c6
+sc0184b;3rr2k/p5q1/5b2/4pBpp/pP2Q3/P7/5PPP/1R2R1K1 b - -;d8d4;e4d4
+sc0cc5b;rn2kb1r/pQp2ppp/2q5/4pb2/8/2NP4/PPP2P1P/R1B1K1NR w KQkq -;b7c6;
+sc176f6;rnb1kbnr/pppp1ppp/8/4p3/3Pq3/5N2/PPP1QPPP/RNB1KB1R b KQkq -;e4e2;
+sc26f07;r2q1rk1/1ppbbpp1/p1np1n1p/3Np3/2P3P1/3PBN1P/PPQ2P2/R3KB1R b KQ -;f6d5;
+sc27f67;1r1q1r2/1ppbnkbp/p5p1/4p3/3nP2Q/1PN3P1/PBPPN1B1/2KR3R b - -;d4e2;
+sc3148d;r1b3k1/ppR2rpp/2p5/8/3N3n/3P1P1P/PPP3P1/R6K w - -;c7f7;
+sc38cbb;r2q1rk1/pb1n1ppp/1p2p3/6P1/1b5P/2BP1N2/2PQBP2/2KR3R b - -;b4c3;
+sc41997;rnb1kbnr/pppp1ppp/8/4p3/3P4/2P2N2/PP2BPqP/RNBQK2R w KQkq -;h1g1;
+sc99b6c;1k1r1bnr/ppqn1ppp/2p5/3bB3/3PN3/5NP1/PPP2PBP/R2Q1RK1 b - -;d7e5;
+sca944b;5rk1/p1r2ppp/4p3/4R3/4N3/5P2/PP2K2P/6R1 w - -;e5c5;
+scafc4d;r1b2rk1/ppN2p1p/4p2p/2ppn1b1/6P1/3P1N2/PPP1BPP1/R3K2R b KQ -;e5f3;
+scb07cc;r2q1rk1/pbp2ppp/1p1bpn2/3p4/3P1P2/P1NBPN1P/1nQB2P1/R4RK1 b - -;b2d3;
+scb7c4e;2rr4/pbp2pk1/1p4pp/4n3/2B1P3/P2P4/1PP1NPPP/R3K2R w KQ -;d3d4;e5c4
+scd09a4;r2qr1k1/3b1pp1/5n1p/pB6/Pn3N2/3p3P/3B1PP1/R2Q1RK1 b - -;d7b5;
+scea269;rn1qkb1r/ppp2ppp/3pbn2/4p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq -;c4e6;
+sced1fd;r4rk1/p1R1b2p/1p6/5pp1/4N3/P1P2PBb/1P3P2/R5K1 w - -;e4g5;e7g5
+sceebb3;1rr3k1/ppN1R1pp/2pP1nn1/3p4/3P1p2/1P5P/PB3PP1/4R1K1 w - -;e7e8;f6e8
+scfe45f;2r2rk1/p4p1p/1q2p1p1/2p3Rb/Q1PpBb2/BP1P4/P4P2/R3K3 w Q -;g5c5;c8c5
+scff611;r1b2rk1/p4ppp/1qn2n2/1pP1p3/3pP3/B2P1N2/P1P1BPPP/R2Q1RK1 b - -;b5b4;c5b6
+sd191c9;r1b2rk1/ppp2p1p/4pnp1/8/2Pn1q2/P1BB4/1PQ2PPP/R3K1NR w KQ -;c3d2;d4c2
+sd4a387;r2qkb1r/pppb1ppp/2np1n2/1B1N4/3NP3/5P2/PPP3PP/R1BQK2R b KQkq -;f6d5;
+sd4ba0e;4r3/2k2p2/5p2/1rpP2pp/p3P3/P1K2P1P/5P2/3RR3 w - -;d1b1;
+sd5a08a;r3k2r/1p3pp1/p2b3p/2pP3n/2P3P1/PP1b1N1P/4NR2/R3B1K1 b kq -;d3e2;f2e2
+sd811a0;r2q2k1/2p3pp/4r3/pPB1b3/P7/5Q1P/5PP1/3R1RK1 b - -;d8g5;f3a8
+sd8f6e9;r1bqk2r/pp2npbp/2np2p1/1Bp1p1Q1/8/1P2PN2/PBPP1PPP/RN2K2R w KQkq -;b5c6;
+sd9081e;r4rk1/pbbn1pp1/2pqp2p/1p6/1P1P2n1/P4NP1/B1P1QP1P/R1BNR1K1 w - -;c1f4;
+sda5439;2r2rk1/1p1bpp1p/3p2p1/q2P4/3Qn3/P4N1P/1P2BPP1/R4RK1 b - -;e4f6;
+sdae9d0;r5k1/p1p2pp1/1b5p/1N6/2P3b1/1P4P1/PB2rP2/R4RK1 w - -;b2d4;
+sdd2c3b;2r1k2r/1q2bpp1/p1b1pn1p/1p6/1P1P1P2/P1PB2N1/1BQ3PP/R4RK1 b k -;c6g2;c2g2
+sde7a1b;r1bqk2r/pppp1p1p/2n1pnp1/8/1b1PP3/2NB1N2/PPP2PPP/R1BQ1RK1 b kq -;c6d4;f3d4
+sde957b;r1bqk1nr/ppp2ppp/2np4/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq -;c5f2;e1f2
+sdf7883;2kr2nr/1pp2pp1/p1pb3p/8/4N3/P2P1P2/1PP2P2/R1B1RK2 b - -;g8e7;e4d6
+sdfe5bf;r1bqkb1r/ppp1n1pp/3p1p2/3Pp3/1nB1PP2/P4N2/1PP3PP/RNBQK2R b KQkq -;b4a6;
+se04867;r1k3nr/1p1q2p1/p1p1Qp1p/3pP3/1B6/8/PPP2PPP/2KR3R w - -;e6d6;
+se0e5ac;r3rb1k/1bp2ppp/p6N/1p1qP3/1P1n1P2/P2P2QP/1B4P1/R4RK1 w - -;b2d4;d5d4
+se16974;rnb1kb1r/pp2pppp/3p1n2/2NqN3/2PP1P2/4B3/P3P1PP/R2QKB1R b KQkq -;d5e5;f4e5
+se19fa2;2kr3r/pppqbNpp/3p4/4p2P/1nQ3P1/3PB3/PPP2P2/R3K1R1 b Q -;d7c6;c4b4
+se1c1ee;r6r/p3R1pp/b1k2p2/8/4PN2/8/PPP2PPP/4K2R b K -;h8e8;
+se21cd8;r1bq1rk1/4ppbp/p1np1np1/1ppB4/4P3/2NPBQ1P/PPP1NPP1/R3K2R b KQ -;f6d5;
+se2a399;r1bqk2r/pp1p1p2/2n2p1p/4p3/1b2P3/1NN5/PPP1BPPP/R2QK2R b KQkq -;d8a5;b3a5
+se39ffe;r1b1kb1r/ppp2pp1/2nq1n1p/4p3/3pN3/1P1P2P1/PBP1PPBP/RN1QK2R b KQkq -;d6d5;e4f6
+se40635;4r1k1/pbppq2p/1p3rp1/2b2PN1/5B2/2Q5/PP4PP/R4R1K w - -;a1e1;
+se61e36;r2q1rk1/ppp1bppp/2n2n2/3p2B1/5N2/3P2P1/PPP1P2P/RN1QK2R w KQ -;f4d5;d8d5
+se67e83;2kr3r/ppp5/6pp/4n3/2P1p2P/P1RbB3/3NpPP1/4R1K1 b - -;e5c4;d2c4
+se6b353;5rk1/p3p1bp/bp2q1p1/2p5/4pP2/1P1P2P1/P2B3P/R2QK1R1 w Q -;d3e4;e6e4
+se79a6d;r1b2r1k/pp1p1pp1/1q2pn1n/5BN1/7Q/7R/P2N1PPP/R5K1 w - -;g5h7;f6h7
+se80588;rnbqkb1r/1p3ppp/4pn2/2Pp4/1P6/4P3/1BP2PPP/RN1QKBNR b KQkq -;a8a1;
+se9741f;r4rk1/1nq2ppp/1Q1b1n2/4p3/1pP1P1b1/3BBN2/P2N1PPP/R4RK1 b - -;b7c5;b6c7
+seaa1cd;2kr1b1r/pppqpppp/4bn2/4n3/P3P3/2P1QP2/1P1NB1PP/R1B1K1NR b KQ -;e6c4;d2c4
+sec4395;r2q1rk1/ppp1bppp/2n2n2/4p3/P1B1P1b1/2N2N2/1PP1QPPP/R1B2RK1 b - -;c6d4;
+see4587;rn2kb1r/pp2pppp/2p5/4P3/4n1b1/2N1BN2/PPP2PPP/R2K1B1R b kq -;e4c3;
+see5c3a;5qk1/p2b3p/4p1p1/3pb3/7Q/2N5/PPP3PP/R5K1 w - -;a1f1;
+seec025;rnbq3r/3knQb1/p1pp3p/1p2p1p1/4P3/1BN5/PPPN1PPP/R1B2RK1 b - -;d8f8;
+sf0d6d5;r1bqkbnr/1pp2ppp/p1npp3/1B2P3/3P4/8/PPP2PPP/RNBQK1NR w KQkq -;b5c6;
+sf2823e;2kr1b1r/p1p2ppp/1p2q3/nPPp1b2/Q2B4/P3P2P/3N1PP1/R3KB1R b KQ -;f8c5;d4c5
+sf4e76e;5rk1/5pp1/1p2q2p/2n1n3/3Q4/4N1P1/5PBP/5RK1 w - -;d4c5;b6c5
+sf71d81;r4rk1/pb2qpbp/6p1/3p4/3pNB2/5PP1/PPP1Q2P/R4RK1 w - -;e4g5;e7e2
+sf9b3ce;r4rk1/pQ1nn1pp/5p2/q1bp4/6b1/2N1PN2/PPP2PPP/R1B1KB1R w KQ -;b7d7;g4d7
+sf9ed74;r2nk1r1/1bp1bp2/p3pq1p/1p3p1Q/8/P2P1PN1/BPPNR1PP/5RK1 b q -;g8g5;
+sfa3be3;3k3r/pp1p1ppp/1b2p1q1/1Q1n4/3R4/P1P2P2/1P2P1PP/4KB1R b K -;b6d4;
+sfa3f63;q3r1k1/n5pp/5b2/3p1p2/3PnB2/2PB1Q2/1P4PP/1N2R1K1 w - -;b1d2;
+sfa4a57;r2kr3/pbp3bp/np3p2/8/5B2/2N2P2/PPP2PBP/R2K3R w - -;h1e1;
+sfb2fa3;2kr3r/1ppbqppp/p1nbpn2/1N6/Q1BP4/P3PN2/1P3PPP/R1B2RK1 w - -;b5a7;c6a7
+sfb9a82;r1b1k2r/ppqpbp2/2n1pn1p/2p3p1/3P3B/P1P1PN1P/1P3PP1/RN1QKB1R w KQkq g6;h4g3;
+sfc2703;rnbqk1nr/ppp2ppp/3p1b2/5N2/2B1P3/8/PPP2PPP/RNBQK2R b KQkq -;c8f5;
+sfd6a66;r1bqk2r/pppp1pp1/3b1nnp/1B1Pp3/4P2B/2N2N2/PPP2PPP/R2QK2R b KQkq -;g6h4;
+sfd8709;3r4/pp2Q1bk/1qp2np1/7p/2p5/3PB3/PPP2PPP/1R2R1K1 b - -;d8e8;e7e8
+sfecef0;rn3rk1/ppp2ppp/3p3n/2b1pbN1/8/2NBPP2/PPPP1P1P/R1B1K1R1 b Q -;f5d3;
+sffad20;5r1k/6p1/3bnqp1/1Q2p2p/1PP1p3/4P2P/4BPP1/B4RK1 b - -;f8b8;
+sffec0b;r2q1bnr/pp1n1Bpp/k1p5/8/N1PpP1Q1/8/PP1B1PPP/R3K2R b KQ c3;d8f6;g4d7
+`;
+let SI=null,sicV=null;const sic=()=>sicV??=SICURE.trim().split('\n').map(x=>{const[id,fen,m,r]=x.split(';');return{id,fen,m,r}}),PER_SIC=10;
+const rigaS=()=>`<button class="riga" data-a="sicura"><span><b>Sicura o no?</b></span><em>${store.get('sic.'+exU(),{}).d===giorno()?'✓ Ancora':'Inizia'}</em></button>`;
+/* Prima quelle sbagliate nei giorni scorsi, poi le mai viste; sicure e no mescolate, circa meta' e meta' */
+function apriS(){const v=store.get('sic.'+exU(),{}).v||{},oggi=giorno(),caso=L=>L.map(z=>[Math.random(),z]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),n=z=>(v[z.id]||{n:0}).n,rip=caso(sic().filter(z=>v[z.id]&&!v[z.id].ok&&v[z.id].due<=oggi)).slice(0,3),no=4+Math.floor(Math.random()*3),prendi=(k,q)=>{const R=rip.filter(z=>!z.r===k);return R.concat(caso(sic().filter(z=>!z.r===k&&!R.includes(z))).sort((a,b)=>n(a)-n(b))).slice(0,q)};
+  SI={L:caso(prendi(false,no).concat(prendi(true,PER_SIC-no))),res:[]};carteS();disegna()}
+function carteS(){const z=SI.L[SI.res.length];if(!z){SI.z=null;return}const s=fromFen(z.fen),m=moves(s).find(x=>uci(x)===z.m),n=make(s,m);Object.assign(SI,{z,s,m,dopo:n,re:z.r?moves(n).find(x=>uci(x)===z.r):null,st:'gioca'})}
+function percheS({s,m,dopo:n,re}){const w=s.w,dif=attackers(n.b,m.t,w).length;
+  if(re){const x=san(n,re),c=col(n,re.t);if(re.t!==m.t)return`Resta in presa ${c}: lui gioca ${x}.`;return m.cap?`Prendi ${{p:'un pedone',n:'un Cavallo',b:'un Alfiere',r:'una Torre',q:'la Donna'}[ty(m.cap)]}, ma lui prende ${c} con ${x}: ci perdi.`:`Lui prende ${c} con ${x}${dif?': anche se riprendi, ci perdi.':', e non puoi riprendere.'}`}
+  if(m.cap){if(-q(n,-99,99,DEPTH)-mat(s.b,w)>=1)return'Ci guadagni: anche se riprende, hai preso di più.';return VAL[ty(m.cap)]===VAL[ty(s.b[m.f])]?'È un cambio alla pari: se riprende, i punti restano uguali.':'Se riprende, i punti restano pari.'}
+  return`Lui attacca la casa ${nm(m.t)}, ma ${dif?'se prende puoi riprendere, e non perdi niente.':'non può prendere senza rimetterci.'}`}
+function rispS(sicura){const S=SI;if(!S||S.st!=='gioca')return;const ok=sicura===!S.z.r,k='sic.'+exU(),d=store.get(k,{}),v=d.v||{},x=v[S.z.id]||{n:0};x.n++;x.ok=ok;x.due=giorno(1);v[S.z.id]=x;d.v=v;S.res.push(ok);if(S.res.length===S.L.length)d.d=giorno();store.set(k,d);S.ok=ok;S.st='fatta';disegna()}
+function disegnaS(){const S=SI,g=S.st==='gioca',n=S.res.length,ora=g?n:n-1;
+  if(!S.z){const k=S.res.filter(Boolean).length;$('esercizi').innerHTML=`<div class="card focus"><h2>Fatte tutte e ${n}</h2><p>${k===n?'Nessun errore.':n-k===1?'Una torna domani.':n-k+' tornano nei prossimi giorni.'} In partita fatti la stessa domanda a ogni mossa: se vado lì, chi mi prende?</p><div class="row"><button class="pri" data-a="saltre">Altre ${PER_SIC}</button><button data-a="sesci">Fine</button></div></div>`;return}
+  $('esercizi').innerHTML=`<div class="card"><div class="passi" aria-hidden="true">${S.L.map((_,i)=>`<i class="${i<n?(S.res[i]?'si':'no'):i===ora?'ora':''}"></i>`).join('')}</div><p class="sm mut">Mossa ${ora+1} di ${S.L.length}. Hai il ${S.s.w?'Bianco':'Nero'}</p><div class="ex"><div class="pb">${g?board(S.s,S.s.w,[[S.m,'#4de8f4']]):board(S.dopo,S.s.w,S.re?[[S.re,ROSSO]]:[],S.m,S.re?'ko':'ok')}</div><div><div role="status"><h2>${g?esc(san(S.s,S.m))+': sicura o no?':(S.ok?'Giusto: ':'No: ')+(S.re?'lascia qualcosa':'è sicura')}</h2>
+    ${g?'':`<p>${esc(percheS(S))}</p><p><b>Regola:</b> ${S.m.cap?'prima di cambiare conta chi può riprendere, e chi ha più punti alla fine.':'se vado lì, chi mi prende? E cosa resta senza difesa?'}</p>`}</div>
+    <div class="row">${g?'<button data-a="ssi">Sicura</button><button data-a="sno">Lascia qualcosa</button>':`<button class="pri" data-a="sav">${n<S.L.length?'Prossima':'Risultato'}</button>`}<button data-a="sesci">Esci</button></div></div></div></div>`}
+function clicS(e){const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a,fuoco=q=>{const b=$('esercizi').querySelector(q);if(b)b.focus({preventScroll:true})};if(k==='sesci'){SI=null;disegna();return $('esercizi').scrollIntoView()}if(k==='saltre'){apriS();return $('esercizi').scrollIntoView()}if(k==='ssi'||k==='sno'){rispS(k==='ssi');return fuoco('.pri')}if(k==='sav'){carteS();disegna();fuoco(SI.z?'[data-a=ssi]':'.pri')}}
 const v1='ibDX4ReEikQ',v2='K82MVHQjmZ4',v3='dptb79elO04',T=(v,s)=>`<a target="_blank" rel="noopener" href="https://youtu.be/${v}?t=${s}">${s/60|0}:${String(s%60).padStart(2,'0')}</a>`;
 const D=[['La posizione ideale',`Episodio 0-500, da ${T(v1,70)}`,'Un pedone al centro e tutti i pezzi fuori.'],['Arrocco subito',`Episodio 0-500, da ${T(v1,606)}; episodio 500-600, da ${T(v2,885)}`,'Arrocca appena puoi, entro la mossa 10.'],['Cosa stava difendendo?',`Episodio 0-500, da ${T(v1,698)}`,'Prima di muovere: questo pezzo difende qualcosa?'],['Contare i cambi',`Episodio 0-500, da ${T(v1,3000)}`,'Chi può riprendere? Alla fine chi ha più punti?'],['Prendere i pezzi gratis',`Episodio 0-500, da ${T(v1,2099)}`,'Dopo ogni sua mossa: cosa ha lasciato indifeso?'],['Casa di fuga e matto del corridoio',`Episodio 0-500, da ${T(v1,1441)} e da ${T(v1,716)}`,'Dopo l\'arrocco, h3 o h6 quando non c\'è niente di urgente.'],
 ['Ripasso',null,'Apri Esercizi e fai quelli di oggi. Per ognuno di\' ad alta voce la regola. Partita facoltativa.'],

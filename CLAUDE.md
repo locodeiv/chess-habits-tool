@@ -32,7 +32,8 @@ GitHub Pages pubblica da `main`: ciò che arriva lì va online in un paio di min
 - L'assistente commenta anche le mosse dell'avversario: cosa fa e cosa minaccia. Se l'avversario ha sbagliato lo dice, ma non svela come approfittarne; mentre si rigioca non lo dice.
 - La voce legge giudizio e principio delle proprie mosse e il commento a quelle dell'avversario, con le mosse per intero ("Cavallo in f3"), e solo a controllo del motore finito. Si ferma cambiando mossa, scheda o uscendo. Solo voci italiane già sul dispositivo, mai in rete: se mancano, il pulsante è nascosto. Niente volume o velocità. Deve provare a farsi sentire anche con l'iPhone in silenzioso.
 - Tattica del giorno: una sola riga in cima a Esercizi, 3 posizioni brevi. Una dall'errore più frequente delle ultime partite, una posizionale, le altre tattiche del livello. Dopo le 3, "Ancora una" senza limiti. Il livello delle tattiche si sceglie a parte e non cambia quello dell'app. Sotto le righe restano i 5 esercizi dai propri errori.
-- Partita di abitudini: una riga in Esercizi, sotto la Tattica del giorno. Dalla prima mossa contro l'avversario simulato, Bianco e Nero a turno. Bilancio alla mossa 10 e alla fine: habits rispettati e no, senza voti. Poi arriveranno "Sicura o no?" (posizioni veloci, anche sui cambi) e la domanda da farsi nell'obiettivo in Partite, una alla volta.
+- Partita di abitudini: una riga in Esercizi, sotto la Tattica del giorno. Dalla prima mossa contro l'avversario simulato, Bianco e Nero a turno. Bilancio alla mossa 10 e alla fine: habits rispettati e no, senza voti.
+- Sicura o no?: una riga in Esercizi, sotto la Partita di abitudini. 10 mosse da giudicare con un tocco, cambi compresi, circa metà sicure e metà no. Alla fine niente punteggio, solo quante tornano nei giorni dopo. Poi arriverà la domanda da farsi nell'obiettivo in Partite.
 - Sotto i 700 anche mosse posizionali e tatticismi di base (attacco doppio, inchiodatura, infilata), perché preparano fino a 1100. In partita restano vietati gambetti e sacrifici.
 - Niente account, notifiche, punteggi o pubblicità.
 
@@ -45,7 +46,7 @@ GitHub Pages pubblica da `main`: ciò che arriva lì va online in un paio di min
 
 ## Attenzione
 
-- Le posizioni di `TATTICHE` sono controllate una per una con Stockfish: se ne aggiungi, controllale allo stesso modo. Devono venire da partite vere, mai simulate: quelle simulate sembrano improbabili. Niente link alle partite di origine.
+- Le posizioni di `TATTICHE` e `SICURE` sono controllate una per una con Stockfish: se ne aggiungi, controllale allo stesso modo. Devono venire da partite vere, mai simulate: quelle simulate sembrano improbabili. Niente link alle partite di origine.
 - Al motore non vanno mai mandate posizioni senza mosse legali: si blocca.
 - Ogni testo che arriva da chess.com o da un PGN passa da `esc()`.
 - I progressi stanno in `localStorage` con chiavi `coach.*`: non cambiarne il formato senza convertire i dati vecchi.
