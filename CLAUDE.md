@@ -27,7 +27,8 @@ GitHub Pages pubblica da `main`: ciò che arriva lì va online in un paio di min
 - Se una mossa lascia un pezzo in presa, l'assistente dice quale pezzo e chi lo attacca. Mai solo "può prenderti qualcosa".
 - La Donna mossa presto che chiude i propri pezzi (per esempio De2) non è una buona mossa: si suggerisce di difendere sviluppando un pezzo. Vale fino a 1550.
 - Voce: un pulsante altoparlante nel fumetto, spento all'inizio, ciano se acceso. La scelta resta sul dispositivo (`coach.voce`, esclusa da "Copia i progressi"). Il testo resta sempre visibile.
-- La voce legge solo giudizio e principio delle mosse di chi usa l'app, con le mosse per intero ("Cavallo in f3"), e solo a controllo del motore finito. Si ferma cambiando mossa, scheda o uscendo. Solo voci italiane già sul dispositivo, mai in rete: se mancano, il pulsante è nascosto. Niente volume o velocità.
+- L'assistente commenta anche le mosse dell'avversario: cosa fa e cosa minaccia. Se l'avversario ha sbagliato lo dice, ma non svela come approfittarne; mentre si rigioca non lo dice.
+- La voce legge giudizio e principio delle proprie mosse e il commento a quelle dell'avversario, con le mosse per intero ("Cavallo in f3"), e solo a controllo del motore finito. Si ferma cambiando mossa, scheda o uscendo. Solo voci italiane già sul dispositivo, mai in rete: se mancano, il pulsante è nascosto. Niente volume o velocità. Deve provare a farsi sentire anche con l'iPhone in silenzioso.
 - Niente account, notifiche, punteggi o pubblicità.
 
 ## Principi scacchistici
