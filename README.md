@@ -2,7 +2,7 @@
 
 Uno strumento gratuito che rilegge le tue partite di chess.com e ti dice **quale abitudine hai saltato**, in base al tuo livello, da 0 a 2000.
 
-**[Apri il tool](https://locodeiv.github.io/coach-abitudini/)**: funziona dal browser, su telefono e PC. Non c'è niente da installare.
+**[Apri il tool](https://locodeiv.github.io/chess-habits-tool/)**: funziona dal browser, su telefono e PC. Non c'è niente da installare.
 
 ## L'idea
 
