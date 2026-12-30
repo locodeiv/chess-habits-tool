@@ -38,7 +38,7 @@ Alcune regole valgono solo ai livelli bassi e poi spariscono, per esempio "cambi
 2. Gioca una partita con tempo lungo, meglio 15+10.
 3. Leggi solo il riquadro **"Una sola cosa per la prossima partita"**.
 4. Fai i 5 esercizi del giorno.
-5. Se un errore non ti è chiaro, **Rigiocala** ti fa giocare 5 mosse da quella posizione e le giudica con le regole del tuo livello, non con la mossa perfetta. **Chiedi al motore** la apre su Lichess. **Analizza tutta la partita** rivede ogni mossa con Stockfish, accanto al giudizio del tuo livello.
+5. Se un errore non ti è chiaro, **Rigiocala** ti fa giocare 5 mosse da quella posizione e le giudica con le regole del tuo livello, non con la mossa perfetta. **Chiedi al motore** la apre su Lichess. **Tutta la partita** è una scacchiera da scorrere mossa per mossa: ogni tua mossa è giudicata con le regole del tuo livello, anche quando un attacco piacerebbe al motore. Il parere di Stockfish si aggiunge con un pulsante.
 
 Sul telefono puoi scegliere "Aggiungi a schermata Home" dal menu del browser e aprirlo come un'app.
 
