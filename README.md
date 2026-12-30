@@ -28,8 +28,8 @@ Alcune regole valgono solo ai livelli bassi e poi spariscono, per esempio "cambi
 | Sezione | A cosa serve |
 | --- | --- |
 | **Partite** | Le ultime 20 partite, con le abitudini rispettate e quelle saltate |
-| **Esercizi** | 5 posizioni al giorno prese dai tuoi errori, da rigiocare. Quelle sbagliate tornano il giorno dopo |
-| **Andamento** | Quanti pezzi lasci in presa a partita. È il numero da guardare, al posto dell'Elo |
+| **Esercizi** | 5 posizioni al giorno prese dai tuoi errori, da rigiocare. Quelle sbagliate tornano il giorno dopo. In più, un finale da giocare contro il motore |
+| **Andamento** | Il grafico del tuo Elo e quanti pezzi lasci in presa a partita, il numero che dipende da te |
 | **Programma** | Regole, video, lezioni di Lichess e due settimane guidate per ogni livello |
 
 ## Come si usa
@@ -38,7 +38,7 @@ Alcune regole valgono solo ai livelli bassi e poi spariscono, per esempio "cambi
 2. Gioca una partita con tempo lungo, meglio 15+10.
 3. Leggi solo il riquadro **"Una sola cosa per la prossima partita"**.
 4. Fai i 5 esercizi del giorno.
-5. Se un errore non ti è chiaro, **Rigiocala** ti fa giocare 5 mosse da quella posizione e le giudica con le regole del tuo livello, non con la mossa perfetta. **Chiedi al motore** la apre su Lichess. **Tutta la partita** è una scacchiera da scorrere mossa per mossa: ogni tua mossa è giudicata con le regole del tuo livello, anche quando un attacco piacerebbe al motore. Il parere di Stockfish si aggiunge con un pulsante.
+5. Se un errore non ti è chiaro, **Rigiocala** ti fa giocare 5 mosse da quella posizione e le giudica con le regole del tuo livello, non con la mossa perfetta. **Chiedi al motore** mostra la mossa di Stockfish e come può continuare. **Tutta la partita** è una scacchiera da scorrere mossa per mossa: ogni tua mossa è giudicata con le regole del tuo livello, anche quando un attacco piacerebbe al motore. Il parere di Stockfish si aggiunge con un pulsante.
 
 Sulla scacchiera le **caselle gialle** sono la mossa giocata, la **freccia arancione** è la mossa consigliata e la **freccia rossa** è la risposta dell'avversario.
 
