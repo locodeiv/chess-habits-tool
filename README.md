@@ -29,7 +29,7 @@ Alcune regole valgono solo ai livelli bassi e poi spariscono, per esempio "cambi
 | --- | --- |
 | **Partite** | Le ultime 20 partite, con le abitudini rispettate e quelle saltate |
 | **Esercizi** | 5 posizioni al giorno prese dai tuoi errori, da rigiocare. Prima di muovere rispondi a una domanda: cosa può prendere lui? Quelle sbagliate tornano il giorno dopo. In più, **Chiudi la partita**: dare matto con la Donna o la Torre in 3 minuti, e un finale al giorno. E la **Tattica del giorno** |
-| **Andamento** | Il grafico del tuo Elo e quanti pezzi lasci in presa a partita, il numero che dipende da te |
+| **Andamento** | Il grafico del tuo Elo, quanti pezzi lasci in presa a partita, il numero che dipende da te, e in quale fase sbagli di più: apertura, mediogioco o finale |
 | **Programma** | Il compito di oggi in cima, poi regole, video, lezioni di Lichess e due settimane guidate per ogni livello |
 
 ## Come si usa
@@ -45,7 +45,7 @@ Alcune regole valgono solo ai livelli bassi e poi spariscono, per esempio "cambi
 **Voce:** tocca l'altoparlante nel fumetto per farti leggere il commento alle tue mosse e a quelle dell'avversario, tocca di nuovo per spegnerla. È ciano quando è accesa, grigio con una croce quando è spenta. Usa la voce italiana del dispositivo, che ricorda la tua scelta: se manca, il pulsante non compare. Su iPhone l'app chiede di farsi sentire anche in silenzioso, ma dipende dalla versione di iOS. Con la voce accesa la musica di altre app può fermarsi.
 
 **Rigioca questa mossa** ti fa continuare la partita vera contro Stockfish, che sbaglia più o meno come un giocatore del tuo punteggio: è tarato su partite vere intorno a 600, agli altri livelli è una stima. I pezzi si trascinano o si toccano. Puoi annullare una mossa o chiedere un suggerimento, e se cambi scheda la partita ti aspetta.
-Sulla scacchiera le **caselle gialle** sono la mossa giocata, la **freccia arancione** è la mossa consigliata e la **freccia rossa** è la risposta dell'avversario.
+La scacchiera ha colori e segni come su chess.com e sul telefono arriva ai bordi. Le **caselle gialle** sono la mossa giocata, la **freccia arancione** è la mossa consigliata e la **freccia rossa** è la risposta dell'avversario.
 
 **Tattica del giorno**, in cima alla scheda Esercizi: 3 posizioni brevi. Finite quelle, con **Ancora una** ne fai quante vuoi. Il menu in alto cambia il livello delle sole tattiche. Una parte dal tuo errore più frequente nelle ultime partite, una è una mossa posizionale (fino a 1550), le altre sono tattiche. Fino a 700 trovi pezzi gratis, pezzi da salvare, matto in una mossa, attacco doppio, inchiodatura e infilata, che preparano al livello dopo. Salendo arrivano matto in due, attacco di scoperta e difensori da togliere. Se sbagli, la risposta resta coperta finché non la chiedi e la posizione torna un altro giorno.
 
