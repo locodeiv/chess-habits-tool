@@ -2833,8 +2833,16 @@ const rigaS=()=>`<button class="riga" data-a="sicura"><span><b>Sicura o no?</b><
 function apriS(){const v=store.get('sic.'+exU(),{}).v||{},oggi=giorno(),caso=L=>L.map(z=>[Math.random(),z]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),n=z=>(v[z.id]||{n:0}).n,rip=caso(sic().filter(z=>v[z.id]&&!v[z.id].ok&&v[z.id].due<=oggi)).slice(0,3),no=4+Math.floor(Math.random()*3),prendi=(k,q)=>{const R=rip.filter(z=>!z.r===k);return R.concat(caso(sic().filter(z=>!z.r===k&&!R.includes(z))).sort((a,b)=>n(a)-n(b))).slice(0,q)};
   SI={L:caso(prendi(false,no).concat(prendi(true,PER_SIC-no))),res:[]};carteS();disegna()}
 function carteS(){const z=SI.L[SI.res.length];if(!z){SI.z=null;return}const s=fromFen(z.fen),m=moves(s).find(x=>uci(x)===z.m),n=make(s,m);Object.assign(SI,{z,s,m,dopo:n,re:z.r?moves(n).find(x=>uci(x)===z.r):null,st:'gioca'})}
+/* Dopo la sua presa: cosa succede se riprendi? null = non puoi riprendere */
+function seRiprendi(n,re){const d=make(n,re),w=d.w,R=moves(d).filter(y=>y.cap&&y.t===re.t);if(!R.length)return null;const v=y=>-q(make(d,y),-99,99,DEPTH),y=R.sort((a,b)=>v(b)-v(a))[0],k=make(d,y),fermo=mat(k.b,!w),P=moves(k).filter(z=>z.cap).map(z=>[z,-q(make(k,z),-99,99,DEPTH)]).sort((a,b)=>b[1]-a[1])[0],pr=san(d,y);
+  const A=VAL[ty(re.cap)],B=VAL[ty(n.b[re.f])],dopo=P&&P[1]>=fermo+1,altro=dopo&&P[0].t!==re.t;
+  /* prima il pezzo che cade altrove, poi il cambio sfavorevole, poi la seconda ripresa */
+  if(altro&&VAL[ty(P[0].cap)]>=3)return`Se riprendi con ${pr}, poi prende ${col(k,P[0].t)} con ${san(k,P[0])}.`;
+  if(A>B)return`Puoi riprendere con ${pr}, ma perdi più di quanto prendi.`;
+  return dopo?`Se riprendi con ${pr}, poi ${altro?'prende '+col(k,P[0].t):'riprende ancora'} con ${san(k,P[0])}.`:''}
 function percheS({s,m,dopo:n,re}){const w=s.w,dif=attackers(n.b,m.t,w).length;
-  if(re){const x=san(n,re),c=col(n,re.t);if(re.t!==m.t)return`Resta in presa ${c}: lui gioca ${x}.`;return m.cap?`Prendi ${{p:'un pedone',n:'un Cavallo',b:'un Alfiere',r:'una Torre',q:'la Donna'}[ty(m.cap)]}, ma lui prende ${c} con ${x}: ci perdi.`:`Lui prende ${c} con ${x}${dif?': anche se riprendi, ci perdi.':', e non puoi riprendere.'}`}
+  if(re){const x=san(n,re),c=col(n,re.t),r=seRiprendi(n,re),poi=r===null?' Non puoi riprendere.':r?' '+r:' Anche se riprendi, ci perdi.';
+    return(m.cap&&re.t===m.t?`Prendi ${{p:'un pedone',n:'un Cavallo',b:'un Alfiere',r:'una Torre',q:'la Donna'}[ty(m.cap)]}, ma lui prende ${c} con ${x}.`:`Lui prende ${c} con ${x}.`)+poi}
   if(m.cap){if(-q(n,-99,99,DEPTH)-mat(s.b,w)>=1)return'Ci guadagni: anche se riprende, hai preso di più.';return VAL[ty(m.cap)]===VAL[ty(s.b[m.f])]?'È un cambio alla pari: se riprende, i punti restano uguali.':'Se riprende, i punti restano pari.'}
   return`Lui attacca la casa ${nm(m.t)}, ma ${dif?'se prende puoi riprendere, e non perdi niente.':'non può prendere senza rimetterci.'}`}
 function rispS(sicura){const S=SI;if(!S||S.st!=='gioca')return;const ok=sicura===!S.z.r,k='sic.'+exU(),d=store.get(k,{}),v=d.v||{},x=v[S.z.id]||{n:0};x.n++;x.ok=ok;x.due=giorno(1);v[S.z.id]=x;d.v=v;S.res.push(ok);if(S.res.length===S.L.length)d.d=giorno();store.set(k,d);S.ok=ok;S.st='fatta';disegna()}
