@@ -1,30 +1,27 @@
-# Coach Abitudini
+# Chess Habits Tool
 
-Uno strumento gratuito che rilegge le tue partite di chess.com e ti dice **quale abitudine hai saltato**, non quale mossa avrebbe giocato il computer.
+Uno strumento gratuito che rilegge le tue partite di chess.com e ti dice **quale abitudine hai saltato**, in base al tuo livello, da 0 a 2000.
 
-**[Apri il Coach](https://locodeiv.github.io/coach-abitudini/)**: funziona dal browser, su telefono e PC. Non c'è niente da installare.
+**[Apri il tool](https://locodeiv.github.io/coach-abitudini/)**: funziona dal browser, su telefono e PC. Non c'è niente da installare.
 
 ## L'idea
 
-Nasce da **Building Habits**, la serie YouTube di [ChessBrah](https://www.youtube.com/@chessbrah). Il concetto è semplice: ai livelli bassi non si perde perché mancano tattiche brillanti o aperture a memoria. Si perde perché si lasciano pezzi in presa, si sviluppa tardi e si gioca di fretta.
+Nasce da **Building Habits**, la serie YouTube del GM Aman Hambleton sul canale [ChessBrah](https://www.youtube.com/@chessbrah). Il concetto è semplice: si scelgono poche regole adatte al proprio livello, si applicano **in ogni partita** e se ne aggiungono altre solo quando le prime sono diventate automatiche.
 
-Quindi si scelgono poche regole, si applicano **in ogni partita** e se ne aggiungono altre solo quando le prime sono diventate automatiche.
+I motori di analisi indicano la mossa migliore, spesso impossibile da trovare da soli. Questo tool prova a rispondere a una domanda più utile: **qual è la sola cosa da fare meglio nella prossima partita?**
 
-I motori di analisi fanno il contrario: indicano la mossa migliore, spesso impossibile da trovare per un principiante. Questo Coach prova a rispondere a una domanda più utile: **qual è la sola cosa da fare meglio nella prossima partita?**
+## I quattro livelli
 
-## Le abitudini che controlla
+Il livello si sceglie da solo, in base al punteggio della tua ultima partita. Puoi anche cambiarlo a mano.
 
-Sono quelle del primo livello, fino a circa 700 Elo:
+| Livello | Cosa conta | Cosa controlla il tool, oltre ai livelli prima |
+| --- | --- | --- |
+| **0-700** | Poche regole, niente tattiche | Pezzi in presa, pezzi gratis, arrocco, sviluppo, attacchi prematuri, cambi, Re nel finale, premosse |
+| **700-1100** | Le tattiche semplici | Tattiche brevi mancate o concesse, pedoni verso il centro, Torri dietro ai pedoni passati |
+| **1100-1550** | Gioco attivo e aperture | Apertura giocata, con il link a chess.com |
+| **1550-2000** | Strutture, finali, sacrifici ragionati | Cambi giusti in base al materiale, pedoni deboli, Torri sulle colonne |
 
-- Non lasciare pezzi in presa
-- Prendere i pezzi gratis
-- Arroccare appena possibile
-- Raggiungere la posizione ideale: pedoni al centro, pezzi fuori, torri collegate
-- Sviluppare prima di attaccare
-- Cambiare i pezzi quando il cambio è alla pari
-- Portare il Re verso il centro nel finale
-- Non usare le premosse
-- Giocare fino alla fine
+Alcune regole valgono solo ai livelli bassi e poi spariscono, per esempio "cambia sempre i pezzi". Altre, come "gioca attivo", non si possono misurare in automatico: il tool le elenca e le lascia a te.
 
 ## Cosa trovi dentro
 
@@ -33,11 +30,11 @@ Sono quelle del primo livello, fino a circa 700 Elo:
 | **Partite** | Le ultime 20 partite, con le abitudini rispettate e quelle saltate |
 | **Esercizi** | 5 posizioni al giorno prese dai tuoi errori, da rigiocare. Quelle sbagliate tornano il giorno dopo |
 | **Andamento** | Quanti pezzi lasci in presa a partita. È il numero da guardare, al posto dell'Elo |
-| **Programma** | Due settimane guidate: un video breve, una partita e una regola al giorno |
+| **Programma** | Regole, video, lezioni di Lichess e due settimane guidate per ogni livello |
 
 ## Come si usa
 
-1. Apri il Coach e scrivi il tuo nome utente di chess.com.
+1. Apri il tool e scrivi il tuo nome utente di chess.com.
 2. Gioca una partita con tempo lungo, meglio 15+10.
 3. Leggi solo il riquadro **"Una sola cosa per la prossima partita"**.
 4. Fai i 5 esercizi del giorno.
@@ -50,15 +47,18 @@ Non servono registrazione né password. Le partite arrivano dall'API pubblica di
 
 ## Limiti
 
-- Il controllo delle mosse è volutamente semplice e ogni tanto segnala come errore una mossa giusta.
-- Le regole sono pensate per principianti. Più in alto servono anche le eccezioni.
-- Le partite nuove possono comparire con qualche minuto di ritardo.
+- Il controllo delle mosse vede fino a due mosse avanti: ogni tanto segnala come errore una mossa giusta, o ne perde uno.
+- Dal livello 700 in su l'analisi è più lunga: su un telefono può richiedere diversi secondi a partita.
+- Piani, sacrifici posizionali e combinazioni lunghe restano al tuo giudizio.
+- Alcune soglie, come "arrocco entro la mossa 10", e i programmi di 14 giorni sono scelte di questo progetto, non di ChessBrah.
 
 ## Dettagli tecnici
 
 Un solo file `index.html`, in HTML e JavaScript senza librerie. Per provarlo in locale basta aprirlo nel browser.
 
-## Crediti
+## Fonti e crediti
 
-- Metodo: Building Habits di ChessBrah. Questo è un progetto personale **non affiliato** a ChessBrah, Chess.com o Lichess: per imparare il metodo, guarda i loro video.
+- Metodo: [Building Habits V2](https://www.youtube.com/playlist?list=PLUjxDD7HNNThwCNW3f36RZcMxPwQIjYae) di ChessBrah. Questo è un progetto personale **non affiliato** a ChessBrah, Chess.com o Lichess: per imparare il metodo, guarda i loro video.
+- Regole per livello: i quattro regolamenti della serie originale, raccolti negli [appunti di lavantien](https://www.chess.com/blog/lavantien/my-study-notes-extracted-from-chessbrahs-building-habits-and-bullet-habits-series) su chess.com e da [The Chess Journal](https://www.chessjournal.com/chessbrah-habits/).
+- Lezioni interattive: [Lichess Practice](https://lichess.org/practice).
 - Pezzi: basati sul set di Colin M.L. Burnett, da Wikimedia Commons.
