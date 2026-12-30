@@ -36,7 +36,7 @@ Alcune regole valgono solo ai livelli bassi e poi spariscono, per esempio "cambi
 
 1. Apri il tool e scrivi il tuo nome utente di chess.com.
 2. Gioca una partita con tempo lungo, meglio 15+10.
-3. Leggi la riga in alto (toccala per i dettagli): **un solo obiettivo per 5 partite**, scelto dai tuoi errori più frequenti. Con almeno 4 partite buone su 5 si passa al prossimo, altrimenti si ripete. Le partite bullet non contano.
+3. Leggi la riga in alto (toccala per i dettagli): **un solo obiettivo per 5 partite**, scelto dai tuoi errori più frequenti. Sotto c'è la domanda da farti mentre giochi, per esempio "Cosa può prendere?". Con almeno 4 partite buone su 5 si passa al prossimo, altrimenti si ripete. Le partite bullet non contano.
 4. Fai i 5 esercizi del giorno.
 5. Apri una partita e scorrila dall'inizio: i punti sulla linea sono le mosse da rivedere. Sugli errori la risposta resta coperta, così **prima provi tu** con **Rigioca questa mossa**. Poi puoi scoprirla.
 
