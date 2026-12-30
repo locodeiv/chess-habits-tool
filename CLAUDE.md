@@ -21,7 +21,7 @@ GitHub Pages pubblica da `main`: ciò che arriva lì va online in un paio di min
 - Scacchiera più simile possibile a chess.com: caselle verde `#739552` e crema `#ebecd0`, evidenziazione gialla, coordinate dentro le caselle, puntini e cerchi per le mosse possibili, a tutta larghezza sul telefono. I pezzi restano di Burnett: quelli di chess.com sono protetti.
 - Andamento: una frase "Dove sbagli di più" (apertura, mediogioco, finale), calcolata sugli errori rispetto alle mosse giocate in ogni fase. Niente percentuali.
 - Frecce come chess.com: arancione = mossa consigliata, rosso = risposta dell'avversario, caselle gialle = mossa giocata. Il Cavallo va a L.
-- Menu in alto, fisso, con quattro schede. Obiettivo di 5 partite in una riga sola.
+- Menu in alto, fisso, con quattro schede. Obiettivo di 5 partite in una riga sola, con sotto in piccolo la domanda da farsi mentre si gioca ("Chiediti: cosa può prendere?").
 - Barra delle mosse: linea sottile, cursore tondo, punti solo sulle mosse da rivedere.
 - La partita si apre sempre dalla prima mossa.
 - Sugli errori la risposta resta coperta finché non viene chiesta.
@@ -33,7 +33,7 @@ GitHub Pages pubblica da `main`: ciò che arriva lì va online in un paio di min
 - La voce legge giudizio e principio delle proprie mosse e il commento a quelle dell'avversario, con le mosse per intero ("Cavallo in f3"), e solo a controllo del motore finito. Si ferma cambiando mossa, scheda o uscendo. Solo voci italiane già sul dispositivo, mai in rete: se mancano, il pulsante è nascosto. Niente volume o velocità. Deve provare a farsi sentire anche con l'iPhone in silenzioso.
 - Tattica del giorno: una sola riga in cima a Esercizi, 3 posizioni brevi. Una dall'errore più frequente delle ultime partite, una posizionale, le altre tattiche del livello. Dopo le 3, "Ancora una" senza limiti. Il livello delle tattiche si sceglie a parte e non cambia quello dell'app. Sotto le righe restano i 5 esercizi dai propri errori.
 - Partita di abitudini: una riga in Esercizi, sotto la Tattica del giorno. Dalla prima mossa contro l'avversario simulato, Bianco e Nero a turno. Bilancio alla mossa 10 e alla fine: habits rispettati e no, senza voti.
-- Sicura o no?: una riga in Esercizi, sotto la Partita di abitudini. 10 mosse da giudicare con un tocco, cambi compresi, circa metà sicure e metà no. Alla fine niente punteggio, solo quante tornano nei giorni dopo. Poi arriverà la domanda da farsi nell'obiettivo in Partite.
+- Sicura o no?: una riga in Esercizi, sotto la Partita di abitudini. 10 mosse da giudicare con un tocco, cambi compresi, circa metà sicure e metà no. Alla fine niente punteggio, solo quante tornano nei giorni dopo.
 - Sotto i 700 anche mosse posizionali e tatticismi di base (attacco doppio, inchiodatura, infilata), perché preparano fino a 1100. In partita restano vietati gambetti e sacrifici.
 - Niente account, notifiche, punteggi o pubblicità.
 
