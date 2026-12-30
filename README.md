@@ -38,6 +38,7 @@ Alcune regole valgono solo ai livelli bassi e poi spariscono, per esempio "cambi
 2. Gioca una partita con tempo lungo, meglio 15+10.
 3. Leggi solo il riquadro **"Una sola cosa per la prossima partita"**.
 4. Fai i 5 esercizi del giorno.
+5. Se un errore non ti è chiaro, **Chiedi al motore** apre la posizione su Lichess con Stockfish e **Rigiocala** te la fa giocare contro il computer.
 
 Sul telefono puoi scegliere "Aggiungi a schermata Home" dal menu del browser e aprirlo come un'app.
 
