@@ -11,33 +11,33 @@
 <link rel="apple-touch-icon" href="icon.png">
 <title>Chess Habits Tool</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700&family=Saira:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#101014;--up:#1b1c22;--fill:#26272f;--ink:#f3f3ee;--mut:#a5a8b3;--line:#33353f;--y:#fce300;--c:#4de8f4;--r:#ff5470;--k:#101014;--l:#d3e2e6;--d:#3f8799;--tit:"Saira Condensed","Arial Narrow",sans-serif}
+:root{color-scheme:dark;--bg:#101014;--up:#1b1c22;--fill:#26272f;--ink:#f3f3ee;--mut:#a5a8b3;--line:#33353f;--y:#fce300;--c:#4de8f4;--r:#ff5470;--k:#101014;--l:#d3e2e6;--d:#3f8799;--f:-apple-system,BlinkMacSystemFont,Inter,"Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Saira,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
 main{max-width:1160px;margin:0 auto;padding:0 24px 64px}
-h1,h2,h3{font-family:var(--tit);font-weight:700;line-height:1.05;margin:0}
-h1{font-size:26px}h2{font-size:32px;margin-bottom:14px}h3{font-size:24px;margin-bottom:6px}
+h1,h2,h3{font-weight:700;line-height:1.1;letter-spacing:-.022em;margin:0}
+h1{font-size:20px}h2{font-size:28px;margin-bottom:14px}h3{font-size:21px;margin-bottom:6px}
 p{margin:0 0 10px;max-width:66ch}.mut{color:var(--mut)}.sm{font-size:14px;line-height:1.45}
 a{color:var(--c);text-underline-offset:3px}
-button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
-button,.btn,a.pri{display:inline-block;background:var(--fill);color:var(--ink);border:0;padding:10px 18px;min-height:44px;font-weight:600;line-height:24px;text-decoration:none;cursor:pointer}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn,a.pri{display:inline-block;background:var(--fill);color:var(--ink);border:0;border-radius:99px;padding:11px 20px;min-height:46px;font-size:16px;font-weight:600;line-height:24px;text-decoration:none;cursor:pointer}
+button:active,.btn:active,a.pri:active{transform:scale(.97)}
 button:hover,.btn:hover{background:#343640}
-button.pri,a.pri{background:var(--y);color:var(--k);padding-right:26px;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+button.pri,a.pri{background:var(--y);color:var(--k)}
 button.pri:hover,a.pri:hover{background:#fff27a}
 :focus-visible{outline:3px solid var(--c);outline-offset:2px}
-button.pri:focus-visible,a.pri:focus-visible{outline-color:var(--k);outline-offset:-6px}
-input,textarea,select{background:var(--up);border:1px solid #5a5d6b;padding:9px 12px;min-height:44px}
+input,textarea,select{background:var(--fill);border:1px solid #5a5d6b;border-radius:14px;padding:10px 14px;min-height:46px}
 textarea{width:100%;min-height:120px}
 summary{cursor:pointer;color:var(--c);padding:10px 0}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 /* testata */
 header.top{display:flex;align-items:center;gap:28px;padding:16px 0}
-.marca{display:flex;align-items:center;gap:12px;white-space:nowrap}.marca svg{width:36px;height:36px;background:var(--y);flex:none}
-nav.tabs{display:flex;gap:4px;margin-right:auto}
-nav.tabs button{display:flex;align-items:center;gap:8px;background:none;color:var(--mut);padding:10px 14px}
+.marca{display:flex;align-items:center;gap:12px;white-space:nowrap}.marca svg{width:36px;height:36px;border-radius:10px;background:var(--y);flex:none}
+nav.tabs{display:flex;gap:2px;margin-right:auto;padding:4px;border-radius:99px;background:var(--up)}
+nav.tabs button{display:flex;align-items:center;gap:8px;background:none;color:var(--mut);padding:8px 16px;min-height:40px;font-size:15px}
 nav.tabs button:hover{color:var(--ink)}
 nav.tabs button[aria-selected=true]{color:var(--k);background:var(--y)}
 nav.tabs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;flex:none}
@@ -45,60 +45,67 @@ nav.tabs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2
 .chi{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;align-items:baseline;border-top:1px solid var(--line)}
 .chi details{flex:1 1 300px}.chi #status{padding:10px 0}
 #conf[open]{flex-basis:100%;padding-bottom:16px}
-#list{display:flex;gap:2px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--fill) transparent;padding-bottom:2px}
-.game{flex:0 0 218px;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;text-align:left;padding:12px 14px;background:var(--up);font-weight:400;scroll-snap-align:start}
+#list{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--fill) transparent;padding-bottom:12px}
+.game{flex:0 0 218px;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:20px;background:var(--up);font-weight:400;scroll-snap-align:start}
 .game b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
-.game[aria-selected=true]{background:var(--y);color:var(--k)}.game[aria-selected=true] .mut{color:#3b3700}
-.res{font:700 30px/1 var(--tit);text-align:center;color:var(--mut)}.res.W{color:var(--c)}.res.L{color:var(--r)}
+.game[aria-selected=true]{background:var(--ink);color:var(--k)}.game[aria-selected=true] .mut{color:#3b3700}
+.res{font-size:24px;font-weight:700;line-height:1;text-align:center;color:var(--mut)}.res.W{color:var(--c)}.res.L{color:var(--r)}
 .game[aria-selected=true] .res{color:var(--k)}
 /* sezioni */
 .card{padding:36px 0;border-top:1px solid var(--line)}
 .card:first-child,.focus+.card{border-top:0}
-.focus{background:var(--y);color:var(--k);border:0;margin-inline:calc(50% - 50vw);padding:40px max(24px,calc(50vw - 556px))}
-.focus h2{font-size:clamp(38px,6vw,64px);line-height:.98;margin:4px 0 12px;text-wrap:balance}
+.focus{background:var(--y);color:var(--k);border:0;border-radius:32px;padding:40px}
+.focus h2{font-size:clamp(34px,5vw,54px);line-height:1.02;letter-spacing:-.035em;margin:4px 0 12px;text-wrap:balance}
 .focus .mut{color:#3b3700}.focus .btn{background:var(--k);color:var(--y)}.focus .btn:hover{background:#2c2c33}
 .focus .tag{background:var(--k);color:var(--y)}.focus :focus-visible{outline-color:var(--k)}
 .capo{display:grid;grid-template:"a b" auto "c b" 1fr/minmax(0,1fr) minmax(0,420px);gap:4px 56px}
 .capo>.a{grid-area:a}.capo>.b{grid-area:b}.capo>.c{grid-area:c}
 .capo .regola{font-size:20px;line-height:1.35;font-weight:500}
-.capo .c{border-top:2px solid var(--k);padding-top:16px;margin-top:12px}
-.voto{display:flex;align-items:baseline;gap:14px;margin-bottom:20px}.voto h2{margin:0}.voto b{font:700 64px/.8 var(--tit);color:var(--y)}
+.capo .c{padding-top:16px;margin-top:4px}
+.voto{display:flex;align-items:baseline;gap:14px;margin-bottom:20px}.voto h2{margin:0}.voto b{font-size:56px;font-weight:700;line-height:.8;letter-spacing:-.04em;color:var(--y)}
 .abit{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
 .hab{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
-.hab>b{font-size:20px;line-height:1.25;text-align:center;color:var(--mut)}.hab>.ok{color:var(--c)}.hab>.ko{color:var(--r)}
+.hab>b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:14px;background:var(--fill);color:var(--mut)}.hab>.ok{background:var(--c);color:var(--k)}.hab>.ko{background:var(--r);color:var(--k)}
 .hab div b{font-weight:600}
 .err{display:grid;grid-template-columns:320px 1fr;gap:32px;padding:28px 0;border-top:1px solid var(--line)}
 h2+.err{border-top:0;padding-top:4px}
-.tag{display:inline-block;padding:2px 10px;font-size:14px;font-weight:600;background:var(--r);color:var(--k);margin-bottom:10px}.tag.w{background:var(--fill);color:var(--ink)}
+.tag{display:inline-block;border-radius:99px;padding:3px 12px;font-size:14px;font-weight:600;background:var(--r);color:var(--k);margin-bottom:10px}.tag.w{background:var(--fill);color:var(--ink)}
 .lic{margin:14px 0 8px}
-svg.bd{width:100%;display:block}
+svg.bd{width:100%;display:block;border-radius:16px;overflow:hidden}
 .tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:11px 16px 11px 0;border-top:1px solid var(--line);white-space:nowrap}th{color:var(--mut);font-weight:500;border-top:0}
 ul{margin:4px 0 14px;padding-left:20px}li{margin:5px 0}
 .voci{list-style:none;padding:0;margin:0;columns:2;column-gap:48px}.voci li{margin:0;padding:11px 0;border-top:1px solid var(--line);break-inside:avoid}
 .chip{white-space:nowrap;font-size:14px;font-weight:600;color:var(--c);margin-left:6px}
-.scelta{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}.scelta button{background:var(--up);padding:12px 2px;font-size:14px;white-space:nowrap;color:var(--mut)}.scelta button[aria-pressed=true]{background:var(--ink);color:var(--k)}
+.scelta{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:4px;border-radius:99px;background:var(--up);margin-bottom:16px}.scelta button{background:none;padding:8px 2px;min-height:40px;font-size:14px;white-space:nowrap;color:var(--mut)}.scelta button[aria-pressed=true]{background:var(--ink);color:var(--k)}
 .day{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line);cursor:pointer}.day:first-child{border-top:0}
-.day input{width:24px;height:24px;min-height:0;margin:0;accent-color:var(--y)}.day.done{opacity:.6}
+.day input{appearance:none;width:26px;height:26px;min-height:0;padding:0;margin:0;border:2px solid #6c6f7d;border-radius:50%;background:none}.day input:checked{border-color:var(--y);background:radial-gradient(circle,var(--k) 0 26%,var(--y) 30%)}.day.done{opacity:.6}
 /* esercizi */
-.passi{display:flex;gap:4px;margin-bottom:14px}.passi i{flex:1;height:8px;background:var(--fill)}.passi i.si{background:var(--c)}.passi i.no{background:var(--r)}.passi i.ora{background:var(--y)}
-.ex{display:grid;grid-template-columns:minmax(0,540px) 1fr;gap:48px;align-items:start}.ex h2{font-size:40px}
+.passi{display:flex;gap:4px;margin-bottom:14px}.passi i{flex:1;height:8px;border-radius:4px;background:var(--fill)}.passi i.si{background:var(--c)}.passi i.no{background:var(--r)}.passi i.ora{background:var(--y)}
+.ex{display:grid;grid-template-columns:minmax(0,540px) 1fr;gap:48px;align-items:start}.ex h2{font-size:34px}
 .pb{position:relative}
-.cas{position:absolute;inset:0;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);touch-action:manipulation}
-.cas button,.cas button:hover{background:none;padding:0;min-height:0}.cas button:disabled{cursor:default}
+.cas{position:absolute;inset:0;border-radius:16px;overflow:hidden;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);touch-action:manipulation}
+.cas button,.cas button:hover{background:none;border-radius:0;padding:0;min-height:0;transform:none}.cas button:disabled{cursor:default}
 .cas button.sel{background:rgba(252,227,0,.62)}.cas button.to{background:radial-gradient(circle,rgba(16,16,20,.55) 0 17%,transparent 19%)}
 .cas button:focus-visible{outline:3px solid var(--k);outline-offset:-3px}
+.tag.ok{background:var(--c)}.tag.me{background:var(--y)}
+button:disabled{opacity:.4;cursor:default}
+#mossa .row button{padding-inline:14px;font-size:15px}#mossa .row{gap:8px}
+.barra{height:8px;border-radius:4px;background:var(--fill);overflow:hidden}.barra i{display:block;height:100%;width:0;background:var(--y);transition:width .2s}
+.graf{position:relative;height:88px;margin:16px 0 10px;border-radius:16px;overflow:hidden;background:var(--fill)}.graf svg{position:absolute;inset:0;width:100%;height:100%}
+.graf input{appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:16px;background:none;cursor:pointer}.graf input:focus-visible{outline-offset:-3px}
+.graf input::-webkit-slider-thumb{appearance:none;width:6px;height:88px;border-radius:3px;background:var(--y);box-shadow:0 0 0 2px var(--k)}.graf input::-moz-range-thumb{width:6px;height:88px;border:0;border-radius:3px;background:var(--y);box-shadow:0 0 0 2px var(--k)}
 footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:20px}footer p{margin:0}
 @media(max-width:820px){
-main{padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+main{padding:0 16px calc(112px + env(safe-area-inset-bottom))}
 header.top{justify-content:space-between;padding:12px 0}
-nav.tabs{position:fixed;z-index:5;inset:auto 0 0;margin:0;gap:0;background:var(--up);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs button{flex:1;flex-direction:column;gap:3px;padding:9px 2px 8px;font-size:13px;line-height:1.2}nav.tabs svg{width:22px;height:22px}
-.focus{padding:28px 16px}.card{padding:28px 0}.focus.card{padding:28px 16px}
+nav.tabs{position:fixed;z-index:5;inset:auto 12px calc(12px + env(safe-area-inset-bottom));margin:0;gap:0;padding:5px;border-radius:32px;background:rgba(38,39,47,.82);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:0 8px 28px rgba(0,0,0,.5)}
+nav.tabs button{flex:1;flex-direction:column;gap:3px;padding:8px 2px 7px;border-radius:27px;font-size:12px;line-height:1.2;color:#d3d5dc}nav.tabs svg{width:22px;height:22px}
+.card{padding:28px 0}.focus.card{padding:26px 18px;margin-inline:-6px;border-radius:28px}
 .capo{grid-template:"a" "b" "c"/minmax(0,1fr);gap:14px}.capo .c{border:0;padding:0;margin:0}
-.err,.ex,.abit{grid-template-columns:minmax(0,1fr)}.err{gap:16px}.ex{gap:20px}.ex h2{font-size:32px}.voci{columns:1}
+.err,.ex,.abit{grid-template-columns:minmax(0,1fr)}.err{gap:16px}.ex{gap:20px}.ex h2{font-size:28px}.voci{columns:1}
 .utente{width:100%}.utente input,.utente select{flex:1}
 }
-@media(prefers-reduced-motion:no-preference){button,.btn,a.pri{transition:background-color .12s}}
+@media(prefers-reduced-motion:no-preference){button,.btn,a.pri{transition:background-color .15s,transform .15s}.cas button{transition:none}}
 </style>
 </head>
 <body>
@@ -133,6 +140,7 @@ nav.tabs button{flex:1;flex-direction:column;gap:3px;padding:9px 2px 8px;font-si
   <div id="list"></div><div id="report"></div>
 </section>
 <section id="esercizi" hidden></section>
+<section id="rigioca" hidden></section>
 <section id="andamento" hidden></section>
 <section id="programma" hidden></section>
 <footer><p>Progetto personale ispirato a Building Habits di ChessBrah. Non affiliato a ChessBrah, Chess.com o Lichess. I dati restano su questo dispositivo.</p></footer>
@@ -199,7 +207,7 @@ const passati=(b,w)=>b.map((p,i)=>i).filter(i=>b[i]===(w?'P':'p')&&!b.some((p,j)
 function analyse(g,white,lv=1){let verso=0,scelteP=0,cattivi=0,tDietro=0,tDavanti=0,medio=null,nTatt=0;const {H,plies,end}=g,errs=[],inc=+((H.TimeControl||'').split('+')[1]||0),base=+((H.TimeControl||'').split('+')[0]||0);
   const home=white?[1,2,5,6]:[57,58,61,62],hp=white?['N','B','B','N']:['n','b','b','n'],undev=b=>home.filter((h,i)=>b[h]===hp[i]).length;
   const rel=r=>white?r:7-r, me=[];let castled=0,firstCan=0,premoves=0,trades=0,tradeMiss=0,lastTrade='',endM=0,kingOut=0,attacchi=0,early=[],fermi=[],prev=base,snap=null,lastHang=-1;
-  plies.forEach((p,i)=>{const s=p.s,m=p.m,no=(i>>1)+1;if(s.w!==white)return;
+  plies.forEach((p,i)=>{const s=p.s,m=p.m,no=(i>>1)+1+(+H.da||0);if(s.w!==white)return;
     const spent=p.clk!==undefined&&prev!==undefined?Math.max(0,prev-p.clk+inc):null;if(p.clk!==undefined)prev=p.clk;
     const pc=s.b[m.f],t=ty(pc),m0=mat(s.b,white),after=make(s,m),L=moves(s),opp=plies[i+1]&&plies[i+1].m;
     if(no>1&&spent!==null&&spent<=.11&&L.length>1&&(lv===1||lv<4&&p.clk>10))premoves++;
@@ -274,7 +282,7 @@ function analyse(g,white,lv=1){let verso=0,scelteP=0,cattivi=0,tDietro=0,tDavant
   const won=H.Result===(white?'1-0':'0-1'),lost=H.Result===(white?'0-1':'1-0'),term=H.Termination||'',stale=!inCheck(end)&&!moves(end).length,fin=mat(end.b,white);
   const n=k=>errs.filter(e=>e.k===k&&!e.again).length;
   if(lv===4)for(const e of errs)if(e.k==='presa')e.txt+=' Se era un sacrificio voluto, chiediti quale compenso avevi.';
-  const res={lv,verso,scelteP,cattivi,tDietro,tDavanti,medio,white,H,errs,moves:me.length,won,lost,castled,firstCan,trades,tradeMiss,premoves,endM,kingOut,snap,resigned:lost&&/resign/i.test(term),timeout:lost&&/time/i.test(term),stale:stale&&fin>=3,
+  const res={plies,lv,verso,scelteP,cattivi,tDietro,tDavanti,medio,white,H,errs,moves:me.length,won,lost,castled,firstCan,trades,tradeMiss,premoves,endM,kingOut,snap,resigned:lost&&/resign/i.test(term),timeout:lost&&/time/i.test(term),stale:stale&&fin>=3,
     left:prev,n:{presa:n('presa'),matto:n('matto'),concesso:errs.filter(e=>e.k==='matto'&&e.bad).length,gratis:n('gratis'),tattica:nTatt,centro:n('centro'),attacco:attacchi,fermo:fermi.length,sviluppo:early.length}};
   return res}
 /* Restituisce una mossa di sviluppo o l'arrocco se la mossa giocata era un attacco non necessario, altrimenti null */
@@ -314,7 +322,7 @@ function board(s,white,arrows){const X=i=>(white?F(i):7-F(i))*40,Y=i=>(white?7-R
   return o+'</svg>'}
 function focusOf(r){const lim=r.lv===1?10:12;if(r.n.concesso||r.n.matto&&!r.n.presa)return['Guardare i matti in una mossa','Prima di muovere: posso dare matto? Può darlo lui?'];if(r.n.presa)return['Non lasciare pezzi in presa',r.errs.filter(x=>x.k==='presa').sort((a,b)=>b.sev-a.sev)[0].rule];if(r.n.gratis)return['Prendere i pezzi gratis','Dopo ogni sua mossa: cosa ha lasciato indifeso?'];if(r.n.tattica)return['Cercare le tattiche','Prima di muovere: scacchi, catture, attacchi doppi. I tuoi e i suoi.'];if(r.n.attacco)return['Prima lo sviluppo, poi l\'attacco','Ho arroccato? Cavalli e Alfieri sono tutti fuori?'];if(r.n.fermo)return['Nel finale, prima il Re','Senza Donne: porta il Re verso il centro, poi spingi i pedoni.'];if(!r.castled||r.castled>lim)return['Arroccare prima',(r.lv===1?'Arrocco appena possibile, entro la mossa ':'Arrocco presto, entro la mossa ')+lim+'.'];if(r.n.sviluppo)return['Sviluppare prima dei pedoni laterali','Prima tutti i pezzi fuori, poi le mosse di pedone.'];if(r.resigned)return['Giocare fino alla fine','Non abbandonare: anche nelle posizioni perse capitano stalli e regali.'];if(r.cattivi)return['Tenere i pezzi quando sei sotto','Sotto di materiale evita i cambi, avanti cercali.'];if(r.lv<3&&r.tradeMiss>r.trades)return['Cambiare i pezzi','Se i punti sono pari, cambia.'];if(r.tDavanti>r.tDietro)return['Torre dietro al pedone passato','La Torre spinge il pedone da dietro, non lo blocca davanti.'];if(r.verso)return['Catturare verso il centro','Se puoi riprendere con due pedoni, scegli quello che si avvicina al centro.'];return['Continua così','Ripeti la stessa partita: abitudini, non invenzioni.']}
 function habits(r){const s=r.snap,okN=s?s.items.filter(x=>x[1]).length:0;const h=[];const a=(st,t,d)=>h.push([st,t,d]);
-  a(!r.n.presa&&!r.n.matto,'Non lasciare pezzi in presa',r.n.presa+r.n.matto?`${r.n.presa===1?'1 volta':r.n.presa+' volte'} un pezzo in presa${r.n.matto?`, ${r.n.matto} matti in una mossa mancati o concessi`:''}`:'Nessun pezzo regalato');
+  a(!r.n.presa&&!r.n.matto,'Non lasciare pezzi in presa',[r.n.presa&&(r.n.presa===1?'1 pezzo':r.n.presa+' pezzi')+' in presa',r.n.matto&&(r.n.matto===1?'1 matto in una mossa mancato o concesso':r.n.matto+' matti in una mossa mancati o concessi')].filter(Boolean).join(', ')||'Nessun pezzo regalato');
   a(!r.n.gratis,'Prendere i pezzi gratis',r.n.gratis?`${r.n.gratis} occasioni mancate`:'Nessuna occasione mancata');
   if(r.lv>1)a(!r.n.tattica,'Vedere le tattiche',r.n.tattica?`${r.n.tattica===1?'1 tattica mancata o concessa':r.n.tattica+' tattiche mancate o concesse'}`:'Nessuna tattica breve persa');
   a(r.castled?r.castled<=(r.lv===1?10:12):false,r.lv===1?'Arroccare appena possibile':'Arroccare presto',r.castled?`Arrocco alla mossa ${r.castled}${r.firstCan&&r.castled>r.firstCan?`, possibile dalla ${r.firstCan}`:''}`:r.firstCan?`Mai arroccato, era possibile dalla mossa ${r.firstCan}`:'Mai arroccato');
@@ -329,20 +337,60 @@ function habits(r){const s=r.snap,okN=s?s.items.filter(x=>x[1]).length:0;const h
   a(r.n.fermo?false:r.endM>=6?!!r.kingOut:null,'Re attivo nel finale',r.n.fermo?`${r.n.fermo===1?'1 pedone spinto':r.n.fermo+' pedoni spinti'} con il Re fermo${r.kingOut?`, Re attivo solo dalla mossa ${r.kingOut}`:''}`:r.endM>=6?(r.kingOut?`Re attivo dalla mossa ${r.kingOut}`:'Il Re è rimasto fermo'):'Finale non raggiunto o troppo breve');
   if(r.lv<4)a(!r.premoves,r.lv===1?'Nessuna premossa':'Premosse solo sotto i 10 secondi',r.premoves?`${r.premoves} mosse giocate in 0,1 secondi${r.lv>1?' con più di 10 secondi sull\'orologio':''}`:'Rispettata');
   a(!r.resigned&&!r.stale,'Giocare fino alla fine',r.resigned?'Hai abbandonato: secondo il metodo si gioca sempre fino al matto':r.stale?'Stallo con materiale in più':'Rispettata');return h}
-/* Apre la posizione prima dell'errore su Lichess: analisi con Stockfish, oppure partita contro il computer */
-const suLichess=s=>{const f=(toFen(s)+' 0 1').replace(/ /g,'_'),lato=s.w?'Bianco':'Nero';return`<div class="row lic"><a class="btn" target="_blank" rel="noopener" href="https://lichess.org/analysis/standard/${f}?color=${s.w?'white':'black'}">Chiedi al motore</a><a class="btn" target="_blank" rel="noopener" href="https://lichess.org/?fen=${f}#ai">Rigiocala</a></div><p class="sm mut">Si aprono su Lichess. Se il motore è spento, accendi l'interruttore sotto la scacchiera. Per rigiocarla scegli Lato ${lato}.</p>`};
+/* Rigioca la posizione nel tool con le regole del livello, oppure la apre su Lichess con Stockfish */
+const suLichess=(s,no)=>{const f=(toFen(s)+' 0 1').replace(/ /g,'_');return`<div class="row lic"><button data-r="${toFen(s)}" data-n="${no||20}">Rigiocala</button><a class="btn" target="_blank" rel="noopener" href="https://lichess.org/analysis/standard/${f}?color=${s.w?'white':'black'}">Chiedi al motore</a></div>`};
+const contro=s=>`https://lichess.org/?fen=${(toFen(s)+' 0 1').replace(/ /g,'_')}#ai`;
 const oppo=r=>r.white?r.H.Black:r.H.White,dt=H=>(H.EndDate||H.Date||'').split('.').reverse().slice(0,2).join('/');
 /* Errore che illustra il consiglio principale */
 const ESEMPIO={'Guardare i matti in una mossa':'matto','Non lasciare pezzi in presa':'presa','Prendere i pezzi gratis':'gratis','Cercare le tattiche':'tattica','Prima lo sviluppo, poi l\'attacco':'attacco','Nel finale, prima il Re':'refermo','Sviluppare prima dei pedoni laterali':'sviluppo','Catturare verso il centro':'verso','Cambiare i pezzi':'cambio','Tenere i pezzi quando sei sotto':'cambio'};
 function show(r){const f=focusOf(r),big=r.errs.filter(e=>e.k!=='cambio').sort((a,b)=>b.sev-a.sev||a.no-b.no),tutti=r.errs.filter(e=>e.k===ESEMPIO[f[0]]).sort((a,b)=>b.sev-a.sev),top=(f[1]&&tutti.find(e=>e.rule===f[1]))||tutti[0],altri=big.filter(e=>e!==top),tr=r.errs.filter(e=>e.k==='cambio'&&e!==top);
   const B=e=>board(e.s,r.white,[[e.m,'#ff2f50'],[e.alt,'#fce300']]);
-  const T=(e,reg)=>`<span class="tag ${e.sev<3?'w':''}">${esc(e.tag||'Matto in una mossa')}${e.again?' (ancora)':''}</span><h3>${esc(e.mv)}</h3><p>${esc(e.txt)}</p>${e.line?`<p class="sm"><b>Cosa può succedere:</b> ${esc(e.line)}</p>`:''}${e.alt?`<p><b>Mossa semplice:</b> ${esc(san(e.s,e.alt))}, freccia gialla. La rossa è la tua.</p>`:''}${reg?`<p><b>Regola:</b> ${esc(e.rule)}</p>`:''}${e.spent!==null&&e.spent!==undefined?`<p class="sm mut">Hai mosso in ${Math.round(e.spent)} secondi.</p>`:''}${suLichess(e.s)}`;
+  const T=(e,reg)=>`<span class="tag ${e.sev<3?'w':''}">${esc(e.tag||'Matto in una mossa')}${e.again?' (ancora)':''}</span><h3>${esc(e.mv)}</h3><p>${esc(e.txt)}</p>${e.line?`<p class="sm"><b>Cosa può succedere:</b> ${esc(e.line)}</p>`:''}${e.alt?`<p><b>Mossa semplice:</b> ${esc(san(e.s,e.alt))}, freccia gialla. La rossa è la tua.</p>`:''}${reg?`<p><b>Regola:</b> ${esc(e.rule)}</p>`:''}${e.spent!==null&&e.spent!==undefined?`<p class="sm mut">Hai mosso in ${Math.round(e.spent)} secondi.</p>`:''}${suLichess(e.s,e.no)}`;
   const E=e=>`<div class="err"><div>${B(e)}</div><div>${T(e,1)}</div></div>`;
   const H=habits(r),val=H.filter(h=>h[0]!==null),ord=h=>h[0]===null?2:h[0]?1:0;H.sort((a,b)=>ord(a)-ord(b));
   $('report').innerHTML=`<div class="card focus ${top?'capo':''}"><div class="a"><p class="sm">Contro ${esc(oppo(r))}: ${r.won?'vinta':r.lost?'persa':'patta'}${r.timeout?' per il tempo':''}. ${r.white?'Bianco':'Nero'}, ${r.moves} mosse, ${esc(dt(r.H))}.</p><p style="margin:18px 0 0;font-weight:600">Una sola cosa per la prossima partita</p><h2>${esc(f[0])}</h2><p class="regola">${esc(f[1])}</p></div>${top?`<div class="b">${B(top)}</div><div class="c">${T(top,0)}</div>`:''}</div>
+  <div class="card" id="tutta"></div>
   <div class="card"><div class="voto"><b>${val.filter(h=>h[0]).length}/${val.length}</b><h2>abitudini rispettate</h2></div><div class="abit">${H.map(([o,t,d])=>`<div class="hab"><b class="${o===null?'na':o?'ok':'ko'}" role="img" aria-label="${o===null?'non valutata':o?'rispettata':'da migliorare'}">${o===null?'–':o?'✓':'✗'}</b><div><b>${t}</b><br><span class="sm mut">${esc(d)}</span></div></div>`).join('')}</div></div>
   <div class="card"><h2>${top?'Altri errori':'Errori'}</h2>${altri.length?altri.slice(0,2).map(E).join('')+(altri.length>2?`<details><summary>Mostra gli altri ${altri.length-2}</summary>${altri.slice(2).map(E).join('')}</details>`:''):`<p>${top?'Nessun altro errore contro le regole.':'Nessun errore contro le regole. Ottima partita.'}</p>`}${tr.length?`<details><summary>${r.lv===4?'Cambi da rivedere':'Cambi alla pari non fatti'} (${tr.length})</summary>${tr.map(E).join('')}</details>`:''}</div>
-  <div class="card">${r.lv>2?apertura(r.H):''}${r.lv<3&&/^\d+$/.test(r.H.TimeControl||'')?'<p>Era senza incremento: per il programma gioca 15+10.</p>':''}<p class="sm mut">Regole del livello ${LIV[r.lv-1].nome}. ${r.lv===1?'Il controllo guarda pezzi in presa e matti in una mossa. Non segnala combinazioni più lunghe, di proposito.':'Il controllo vede le tattiche fino a due mosse. Piani, sacrifici posizionali e combinazioni lunghe restano al tuo giudizio.'}</p></div>`}
+  <div class="card">${r.lv>2?apertura(r.H):''}${r.lv<3&&/^\d+$/.test(r.H.TimeControl||'')?'<p>Era senza incremento: per il programma gioca 15+10.</p>':''}<p class="sm mut">Regole del livello ${LIV[r.lv-1].nome}. ${r.lv===1?'Il controllo guarda pezzi in presa e matti in una mossa. Non segnala combinazioni più lunghe, di proposito.':'Il controllo vede le tattiche fino a due mosse. Piani, sacrifici posizionali e combinazioni lunghe restano al tuo giudizio.'}</p></div>`;mostraTutta(r)}
+/* ---------- Tutta la partita: Stockfish nel browser, piu' il giudizio del livello ---------- */
+const SF='https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js';let sf=null,attesa=null,CUR=null;
+function motore(){if(!sf){sf=new Worker(URL.createObjectURL(new Blob([`importScripts('${SF}')`],{type:'text/javascript'})));sf.onmessage=e=>attesa&&attesa.riga(String(e.data));sf.onerror=()=>{sf=null;attesa&&attesa.no(Error('motore'))}}return sf}
+/* Valore in centesimi di pedone per chi muove, e mossa migliore */
+function valuta(s,ms){return new Promise((si,no)=>{let c=0;const t=setTimeout(()=>{if(sf)sf.terminate();sf=null;attesa=null;no(Error('tempo'))},20000);
+  attesa={no:e=>{clearTimeout(t);attesa=null;no(e)},riga:l=>{const m=l.match(/ score (cp|mate) (-?\d+)(?! (?:upper|lower)bound)/);if(m)c=m[1]==='cp'?Math.max(-2000,Math.min(2000,+m[2])):+m[2]>0?10000:-10000;const b=l.match(/^bestmove (\S+)/);if(b){clearTimeout(t);attesa=null;si({c,b:b[1]})}}};
+  const w=motore();w.postMessage('position fen '+toFen(s)+' 0 1');w.postMessage('go movetime '+ms)})}
+const uci=m=>nm(m.f)+nm(m.t)+(m.pr||''),vin=c=>50+50*(2/(1+Math.exp(-.00368208*c))-1);
+const GIUD=[['Mossa migliore','ok'],['Buona','ok'],['Imprecisione','me'],['Errore','ko'],['Errore grave','ko']];
+function voto(r,i){const p=r.plies[i],a=r.an.ev[i],b=r.an.ev[i+1],w=p.s.w?1:-1,perso=Math.max(0,vin(w*a.c)-vin(w*b.c));return a.b===uci(p.m)?0:perso<5?1:perso<10?2:perso<15?3:4}
+function mostraTutta(r){CUR=r;const el=$('tutta');if(r.an&&r.an.fatto)return montaTutta(r);
+  el.innerHTML='<h2>Tutta la partita</h2><p>Rivedi ogni mossa con il motore: quella migliore, e se la tua rispettava le regole del tuo livello.</p><button class="pri" data-t="via">Analizza tutta la partita</button>'}
+async function analizzaTutta(r){const el=$('tutta'),P=r.plies,S=P.map(p=>p.s).concat(make(P[P.length-1].s,P[P.length-1].m)),ev=[];
+  el.innerHTML='<h2>Tutta la partita</h2><p role="status">Carico il motore...</p><div class="barra"><i></i></div>';
+  try{for(let k=0;k<S.length;k++){const w=S[k].w?1:-1;if(!moves(S[k]).length)ev.push({c:inCheck(S[k])?-w*10000:0,b:''});else{const v=await valuta(S[k],170);ev.push({c:w*v.c,b:v.b})}
+      if(CUR!==r||!el.isConnected)return;el.querySelector('p').textContent=`Analizzo la mossa ${Math.min((k>>1)+1,(P.length+1)>>1)} di ${(P.length+1)>>1}`;el.querySelector('i').style.width=100*(k+1)/S.length+'%'}
+    r.an={ev,i:0};
+    /* le mosse sospette vengono ricontrollate con piu' tempo, per ridurre i falsi allarmi */
+    const sosp=P.map((p,i)=>i).filter(i=>P[i].s.w===r.white&&voto(r,i)>1),visti=new Set();
+    for(let n=0;n<sosp.length;n++){el.querySelector('p').textContent=`Ricontrollo i dubbi, ${n+1} di ${sosp.length}`;for(const k of[sosp[n],sosp[n]+1])if(!visti.has(k)&&moves(S[k]).length){visti.add(k);const v=await valuta(S[k],600);if(CUR!==r||!el.isConnected){r.an=null;return}ev[k]={c:(S[k].w?1:-1)*v.c,b:v.b}}}
+    r.an.fatto=true;const g=P.map((p,i)=>p.s.w===r.white?voto(r,i):0),pg=Math.max(...g);r.an.i=pg>1?g.indexOf(pg):0;montaTutta(r)}
+  catch{if(el.isConnected)el.innerHTML='<h2>Tutta la partita</h2><p>Il motore non si è caricato. Controlla la connessione e riprova.</p><button class="pri" data-t="via">Riprova</button>'}}
+function montaTutta(r){const P=r.plies,N=P.length,mie=P.map((p,i)=>i).filter(i=>P[i].s.w===r.white),n=[0,0,0,0,0];mie.forEach(i=>n[voto(r,i)]++);const y=i=>100-vin((r.white?1:-1)*r.an.ev[i].c);
+  $('tutta').innerHTML=`<h2>Tutta la partita</h2><p>Le tue mosse secondo il motore: migliori <b>${n[0]}</b>, buone <b>${n[1]}</b>, imprecisioni <b>${n[2]}</b>, errori <b>${n[3]}</b>, errori gravi <b>${n[4]}</b>.</p>
+  <div class="graf"><svg viewBox="0 0 ${N} 100" preserveAspectRatio="none" aria-hidden="true"><polygon fill="#a5a8b3" points="0,100 ${r.an.ev.map((_,i)=>i+','+y(i).toFixed(1)).join(' ')} ${N},100"/><path d="M0 50H${N}" stroke="#101014" stroke-width="1" vector-effect="non-scaling-stroke"/>${mie.filter(i=>voto(r,i)>2).map(i=>`<path d="M${i+.5} 0V100" stroke="#ff5470" stroke-width="3" vector-effect="non-scaling-stroke"/>`).join('')}</svg><input type="range" id="punto" min="0" max="${N-1}" value="${r.an.i}" aria-label="Mossa della partita"></div>
+  <p class="sm mut">In alto stai meglio tu, in basso lui. Le righe rosse sono i tuoi errori. Trascina per scorrere.</p><div id="mossa"></div>`;
+  $('punto').oninput=e=>{r.an.i=+e.target.value;mossaTutta(r)};mossaTutta(r)}
+function mossaTutta(r){const i=r.an.i,P=r.plies,p=P[i],s=p.s,mio=s.w===r.white,g=voto(r,i),no=(i>>1)+1,best=moves(s).find(m=>uci(m)===r.an.ev[i].b),c=(r.white?1:-1)*r.an.ev[i+1].c,E=mio?r.errs.filter(e=>e.m===p.m):[],
+    val=Math.abs(c)>=9999?(c>0?'matto per te':'matto per lui'):Math.abs(c)<50?'pari':(Math.abs(c)/100).toFixed(1).replace('.',',')+(c>0?' punti per te':' punti per lui');
+  $('punto').value=i;
+  $('mossa').innerHTML=`<div class="ex"><div class="pb">${board(s,r.white,[g?[best,'#fce300']:[null],[p.m,g>1?'#ff2f50':'#4de8f4']])}</div><div>
+    <div class="row" style="margin-bottom:16px"><button data-t="-1"${i?'':' disabled'}>Indietro</button><button data-t="1"${i<P.length-1?'':' disabled'}>Avanti</button><button data-t="err">Prossimo errore</button></div>
+    <span class="tag ${GIUD[g][1]}">${GIUD[g][0]}</span><h3>${mio?'Tu':'Lui'}: ${no}${s.w?'.':'...'}${esc(san(s,p.m))}</h3>
+    <p><b>Motore:</b> ${g&&best?`preferiva ${esc(san(s,best))}, freccia gialla.`:'non c\'era di meglio.'} Dopo la mossa: ${val}.</p>
+    ${mio?`<p><b>Regole del tuo livello:</b> ${E.length?esc(E[0].txt):'rispettate.'+(g>1?' Il motore vede qualcosa di più difficile: per ora va bene così.':'')}</p><div class="row lic"><button data-r="${toFen(s)}" data-n="${no}">Rigiocala</button></div>`:''}</div></div>`}
+$('report').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||!CUR)return;const k=b.dataset.t,r=CUR;if(k==='via')return analizzaTutta(r);
+  if(k==='err'){const P=r.plies,ok=j=>P[j].s.w===r.white&&voto(r,j)>1,n=P.length;for(let d=1;d<=n;d++){const j=(r.an.i+d)%n;if(ok(j)){r.an.i=j;break}}}else r.an.i=Math.max(0,Math.min(r.plies.length-1,r.an.i+ +k));
+  mossaTutta(r);const f=$('mossa').querySelector(`[data-t="${k}"]`);if(f)f.focus({preventScroll:true})});
 /* Prima visita */
 function benvenuto(){const s=fromFen('r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq -');$('report').innerHTML=`<div class="card focus capo"><div class="a"><h2>Una sola cosa da migliorare, partita dopo partita</h2><p class="regola">Scrivi il tuo nome utente di chess.com. Leggo le tue ultime partite e ti dico quale abitudine del tuo livello hai saltato.</p></div><div class="b">${board(s,true,[[{f:4,t:6},'#fce300']])}</div><div class="c"><p>Funziona da 0 a 2000 punti. Niente registrazione, niente password: i progressi restano su questo dispositivo.</p></div></div>`}
 const apertura=H=>{const m=(H.ECOUrl||'').match(/^https:\/\/www\.chess\.com\/openings\/([\w.%-]+)/);return m?`<p class="sm">Apertura: <a target="_blank" rel="noopener" href="${esc(m[0])}">${esc(m[1].split(/-\d/)[0].replace(/-/g,' '))}</a></p>`:''};
@@ -395,12 +443,41 @@ function raccogli(r){const ok=r.errs.filter(e=>['presa','matto','gratis','tattic
 function giudica(x,s,mv){const w=s.w,ug=y=>y.f===mv.f&&y.t===mv.t&&y.pr===mv.pr,m=moves(s).find(ug),best=ab(s,4,-99,99),v=prof(s,m),m0=mat(s.b,w),n=make(s,m),t=ty(s.b[m.f]);
   const om=mates(s);if(om.length)return om.some(ug)?{ok:1,msg:'Matto!'}:{ok:0,msg:'Qui avevi matto in una mossa. Cercalo.'};
   const thr=mates(n);if(thr.length&&best>-50)return{ok:0,msg:'Attento: ora può dare matto subito.',re:thr[0]};
+  /* Mossa sicura che rispetta le regole del livello: va bene anche se il motore preferisce altro */
+  const partita=m.f===x.gio[0]&&m.t===x.gio[1];
+  if(v<best-.99&&v>=m0-.5&&!partita&&!regole(s,m,parseInt(x.mv)).some(e=>e.k!=='cambio'))return{ok:1,msg:'Giusto per il tuo livello: rispetta le regole.'+(best-v>=2?' C\'era anche una tattica più forte, ma ora non serve cercarla.':'')};
   if(v<best-.99){if(v>=m0-.5)return{ok:0,msg:x.k==='gratis'?'Non perdi nulla, ma c\'era di meglio: cosa ha lasciato indifeso?':'Non perdi nulla, ma c\'è una mossa che rende di più.'};
     const re=moves(n).map(y=>[y,ab(make(n,y),2,-99,99)]).sort((a,b)=>a[1]-b[1])[0];return{ok:0,msg:v<-50?'Così finisci sotto matto. Guarda la sua risposta.':'Così perdi materiale. Guarda la sua risposta.',re:re&&re[0]}}
   if(m.f===x.gio[0]&&m.t===x.gio[1])return{ok:0,msg:'È la mossa che hai giocato in partita. Cercane un\'altra.'};
   if(x.k==='attacco'){const casa=(w?[1,2,5,6]:[57,58,61,62]).includes(m.f)&&'nb'.includes(t),pari=m.cap&&t!=='p'&&VAL[ty(m.cap)]===VAL[t];return m.ca||casa||pari?{ok:1,msg:m.ca?'Giusto: Re al sicuro.':pari?'Giusto: cambio alla pari.':'Giusto: prima lo sviluppo.'}:{ok:0,msg:'Non perdi nulla, ma lo sviluppo non è finito. Arrocca o porta fuori un pezzo.'}}
   if(x.k==='refermo'){const c=y=>Math.abs(F(y)-3.5)+Math.abs(R(y)-3.5);return t==='k'&&c(m.t)<c(m.f)?{ok:1,msg:'Giusto: il Re va verso il centro.'}:{ok:0,msg:'Non perdi nulla subito, ma nel finale prima si muove il Re, verso il centro.'}}
   return{ok:1,msg:x.k==='matto'?'Giusto: niente matto in una mossa.':x.k==='gratis'?'Giusto: materiale guadagnato.':x.k==='tattica'?'Giusto: tattica vista.':'Giusto: niente in presa.'}}
+/* ---------- Rigioca: 5 mosse contro un avversario semplice, giudicate con le regole del livello ---------- */
+/* Usa lo stesso controllo delle partite su una mossa sola */
+function regole(s,m,no,prima){const plies=prima?[prima,{s,m}]:[{s,m}];return analyse({H:{da:(no||20)-1},plies,end:make(s,m)},s.w,livello()).errs.sort((a,b)=>b.sev-a.sev)}
+function lode(s,m){const w=s.w,t=ty(s.b[m.f]),c=y=>Math.abs(F(y)-3.5)+Math.abs(R(y)-3.5),v=-q(make(s,m),-99,99,DEPTH),m0=mat(s.b,w);
+  if(m.ca)return'Re al sicuro.';if(v>=m0+2)return'Hai guadagnato materiale.';if(m.cap&&VAL[ty(m.cap)]>=3&&VAL[ty(m.cap)]===VAL[t])return'Cambio alla pari.';
+  if('nb'.includes(t)&&R(m.f)===(w?0:7))return'Pezzo sviluppato.';if(t==='k'&&!s.b.includes('Q')&&!s.b.includes('q')&&c(m.t)<c(m.f))return'Il Re va verso il centro.';return'Niente in presa.'}
+/* L'avversario gioca mosse semplici; dal livello 2 evita anche le tattiche brevi */
+function rispondi(s,no,ult){const L=moves(s);if(!L.length)return null;const mt=mates(s);if(mt.length)return mt[0];const V=new Map(L.map(x=>[x,livello()>1?prof(s,x):-q(make(s,x),-99,99,DEPTH)])),top=Math.max(...V.values()),C=L.filter(x=>V.get(x)>=top-.5),D=C.filter(x=>!ult||x.f!==ult.t||x.t!==ult.f);return pick(s,D.length?D:C,V,null,s.w,no)}
+const TURNI=5;let G=null,torna='partite';
+function rigioca(fen,no){const v=['partite','esercizi'].find(k=>!$(k).hidden);if(v)torna=v;const s=fromFen(fen);G={fen,no0:no,s,w:s.w,no,prima:null,sel:null,esiti:[],st:'gioca',msg:'',nota:[],primo:true};['partite','esercizi','andamento','programma'].forEach(k=>$(k).hidden=true);$('rigioca').hidden=false;tavolo();scrollTo(0,0)}
+function chiudi(){$('rigioca').hidden=true;$(torna).hidden=false;G=null;scrollTo(0,0)}
+function fineG(){const L=moves(G.s);if(!L.length){G.st='fine';G.esito=inCheck(G.s)?(G.s.w===G.w?'Matto: hai perso.':'Matto! Hai vinto.'):'Stallo: patta.'}else if(G.esiti.length>=TURNI&&G.s.w===G.w)G.st='fine';return G.st==='fine'}
+function prosegui(){G.s=G.dopo;G.dopo=null;G.sel=null;G.primo=true;G.st='gioca';if(!fineG()){const m=rispondi(G.s,G.no,G.ult);G.ult=m;G.prima={s:G.s,m};G.s=make(G.s,m);if(!G.w)G.no++;else G.no++;fineG()}tavolo()}
+function giocaG(m){const s=G.s,E=regole(s,m,G.no,G.prima),e=E.find(x=>x.k!=='cambio'),c=E.find(x=>x.k==='cambio'),nome=san(s,m);if(G.primo){G.esiti.push(!e);if(e)G.nota.push([nome,e.txt])}G.dopo=make(s,m);G.m=m;
+  if(e){G.st='male';G.primo=false;G.msg=nome+'. '+e.txt;G.reg=e.rule;G.re=e.bad||null;tavolo()}else{G.msg=nome+'. '+(moves(G.dopo).length?lode(s,m):'')+(c?' Nota: '+c.txt:'');prosegui()}}
+function tavolo(){const g=G,liv=LIV[livello()-1].nome,b=g.st==='male'?g.dopo:g.s,ar=g.st==='male'?[[g.m,'#ff2f50'],g.re&&[g.re,'#9a5cff']].filter(Boolean):g.prima&&g.st!=='fine'?[[g.prima.m,'#9a5cff']]:[],L=g.st==='gioca'?moves(g.s):[],cas=[];
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const i=g.w?sq(c,7-r):sq(7-c,r),p=b.b[i],to=g.sel!==null&&L.some(m=>m.f===g.sel&&m.t===i);cas.push(`<button data-c="${i}" class="${g.sel===i?'sel':''}${to?' to':''}" aria-label="${nm(i)}${p?' '+NOME[ty(p)]+(isW(p)?' bianco':' nero'):''}${to?', mossa possibile':''}"${g.st==='gioca'?'':' disabled'}></button>`)}
+  const ok=g.esiti.filter(Boolean).length,n=g.esiti.length;
+  $('rigioca').innerHTML=`<div class="card"><div class="passi" aria-hidden="true">${Array.from({length:TURNI},(_,i)=>`<i class="${i<n?(g.esiti[i]?'si':'no'):i===n&&g.st==='gioca'?'ora':''}"></i>`).join('')}</div><p class="sm mut">${g.st==='fine'?'Rigiocata finita':`Mossa ${Math.min(n+(g.st==='gioca'&&g.primo?1:0),TURNI)} di ${TURNI}`}. Giudizio con le regole del livello ${liv}.</p><div class="ex"><div class="pb">${board(b,g.w,ar)}<div class="cas">${cas.join('')}</div></div><div>
+    <h2>${g.st==='fine'?`${ok} su ${n} ${n===1?'mossa segue':'mosse seguono'} le regole`:g.st==='male'?'Contro le regole':'Tocca a te, con il '+(g.w?'Bianco':'Nero')}</h2>
+    <div role="status">${g.esito?`<p><b>${g.esito}</b></p>`:''}${g.st!=='gioca'||g.msg?`<p>${g.st!=='male'&&g.msg?'<b>Bene.</b> ':''}${esc(g.msg)}</p>`:'<p>Gioca 5 mosse. Non cerco la mossa migliore: guardo se segui le abitudini del tuo livello.</p>'}${g.st==='male'?`<p><b>Regola:</b> ${esc(g.reg)}</p>`:g.st==='gioca'&&g.prima?`<p>Lui ha giocato <b>${esc(san(g.prima.s,g.prima.m))}</b>, freccia viola.</p>`:''}</div>
+    ${g.st==='fine'&&g.nota.length?`<ul class="voci" style="columns:1;margin-bottom:16px">${g.nota.map(([a,t])=>`<li><b>${esc(a)}</b><br><span class="sm mut">${esc(t)}</span></li>`).join('')}</ul>`:''}
+    <div class="row">${g.st==='male'?'<button class="pri" data-g="riprova">Riprova</button><button data-g="avanti">Vai avanti</button>':''}${g.st==='fine'?`<button class="pri" data-g="dacapo">Rigioca da capo</button>${moves(g.s).length?`<a class="btn" target="_blank" rel="noopener" href="${contro(g.s)}">Continua su Lichess</a>`:''}`:''}<button data-g="chiudi">Chiudi</button></div></div></div></div>`}
+$('rigioca').onclick=e=>{const a=e.target.closest('[data-g]'),c=e.target.closest('[data-c]');if(!G)return;if(a){const k=a.dataset.g;if(k==='chiudi')chiudi();if(k==='dacapo'){const t=torna;rigioca(G.fen,G.no0);torna=t}if(k==='avanti'){G.msg='';prosegui()}if(k==='riprova'){G.st='gioca';G.sel=null;G.dopo=null;G.msg='';tavolo()}return}
+  if(!c||G.st!=='gioca')return;const i=+c.dataset.c,m=G.sel!==null&&moves(G.s).find(y=>y.f===G.sel&&y.t===i&&(!y.pr||y.pr==='q'));if(m)return giocaG(m);G.sel=G.s.b[i]&&isW(G.s.b[i])===G.w&&G.sel!==i?i:null;tavolo();const b=$('rigioca').querySelector(`[data-c="${i}"]`);if(b)b.focus({preventScroll:true})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)rigioca(b.dataset.r,+b.dataset.n)});
 let X=null,exBusy=false;
 const exU=()=>$('user').value.trim().toLowerCase();
 /* Finali vinti, controllati con motore o tablebase */
@@ -425,7 +502,7 @@ function disegna(){const el=$('esercizi'),u=exU(),d=store.get('exday.'+u,{ids:[]
     <h2>${st==='gioca'?'Tocca a te, con il '+(white?'Bianco':'Nero'):st==='bene'?'Giusto':st==='male'?'Non ancora':'Una soluzione: '+esc(san(s,alt))}</h2>
     <div role="status">${st==='gioca'?`<p>${x.pv?'La freccia viola è la sua ultima mossa. ':''}Prima di muovere chiediti:</p><ul><li>Cosa attacca adesso?</li>${livello()>1?'<li>Ci sono scacchi, catture o attacchi doppi?</li>':''}<li>Se vado lì, chi mi prende?</li></ul>`:`<p>${esc(X.msg)}</p>`}</div>
     ${X.aiuto&&st==='gioca'?`<p><b>Regola:</b> ${esc(x.rule)}</p>`:''}
-    ${fine?`<p><b>In partita:</b> ${esc(x.mv)}. ${esc(x.txt)}</p><p><b>Regola:</b> ${esc(x.rule)}</p>${suLichess(s)}`:''}
+    ${fine?`<p><b>In partita:</b> ${esc(x.mv)}. ${esc(x.txt)}</p><p><b>Regola:</b> ${esc(x.rule)}</p>${suLichess(s,parseInt(x.mv))}`:''}
     <div class="row">${st==='gioca'?(X.aiuto?'':'<button data-a="aiuto">Aiuto</button>')+(X.tries?'<button data-a="soluzione">Mostra soluzione</button>':''):st==='male'?'<button class="pri" data-a="riprova">Riprova</button><button data-a="soluzione">Mostra soluzione</button>':'<button class="pri" data-a="avanti">'+(X.n<X.tot?'Prossimo':'Fine')+'</button>'}</div></div></div></div>`+extra}
 $('esercizi').onclick=e=>{const a=e.target.closest('[data-a]'),c=e.target.closest('[data-c]');if(!X)return;
   if(a){const k=a.dataset.a;if(k==='avanti'){apri()}else{if(k==='aiuto')X.aiuto=true;if(k==='riprova'){X.st='gioca';X.sel=null}if(k==='soluzione'){segna(false);X.st='soluzione';X.msg='La freccia gialla mostra una mossa che rispetta le regole.'}disegna()}const b=$('esercizi').querySelector('.pri');if(b)b.focus({preventScroll:true});return}
@@ -468,7 +545,7 @@ function prog(){const L=LIV[vista-1],mio=games.length?punti():-1,ch='days'+(vist
   <div class="card"><h2>Per approfondire</h2><ul class="voci"><li>${link('https://www.youtube.com/playlist?list=PLUjxDD7HNNThwCNW3f36RZcMxPwQIjYae','Building Habits V2, tutti i video')}<br><span class="sm mut">Canale ufficiale di ChessBrah</span></li><li>${link('https://www.chess.com/blog/chessbrah','Il blog di ChessBrah su chess.com')}<br><span class="sm mut">Notizie del canale, non le regole</span></li>${vista===1?`<li>${link('https://www.chess.com/blog/jarviswu/building-habits-study-notes-ep-1','Appunti sul video 0-500')}, ${link('https://www.chess.com/blog/hotlychee/building-habits-study-notes-ep-2-500-600-elo','500-600')} e ${link('https://www.chess.com/blog/hotlychee/building-habits-study-notes-ep-3-600-700-elo','600-700')}<br><span class="sm mut">Blog di appassionati su chess.com, in inglese</span></li>`:''}<li>${link('https://www.chess.com/blog/lavantien/my-study-notes-extracted-from-chessbrahs-building-habits-and-bullet-habits-series','I 4 regolamenti originali e altri appunti')}<br><span class="sm mut">Blog di un appassionato su chess.com, in inglese</span></li></ul></div>`}
 $('programma').onclick=e=>{const b=e.target.closest('[data-v]');if(b){vista=+b.dataset.v;prog();$('programma').querySelector(`[data-v="${vista}"]`).focus({preventScroll:true})}};
 $('programma').onchange=e=>{const i=e.target.dataset.d;if(i===undefined)return;const ch='days'+(vista>1?vista:''),d=store.get(ch,{});d[i]=e.target.checked;store.set(ch,d);e.target.closest('.day').classList.toggle('done',e.target.checked)};
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>{x.setAttribute('aria-selected',x===b);$(x.dataset.tab).hidden=x!==b});if(b.dataset.tab==='andamento')trend();if(b.dataset.tab==='esercizi')esercizi()});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>{x.setAttribute('aria-selected',x===b);$(x.dataset.tab).hidden=x!==b});$('rigioca').hidden=true;G=null;if(b.dataset.tab==='andamento')trend();if(b.dataset.tab==='esercizi')esercizi()});
 $('liv').onchange=e=>{store.set('liv',+e.target.value);mostraLiv();if(games.length)open_(aperta)};
 $('share').onclick=async()=>{const url=location.origin+location.pathname,b=$('share');try{if(navigator.share)await navigator.share({title:'Chess Habits Tool',url});else{await navigator.clipboard.writeText(url);b.textContent='Link copiato';setTimeout(()=>b.textContent='Condividi',2000)}}catch{}};
 $('user').value=store.get('user','');mostraLiv();if($('user').value){$('conf').open=false;load()}else benvenuto();

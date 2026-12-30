@@ -38,7 +38,7 @@ Alcune regole valgono solo ai livelli bassi e poi spariscono, per esempio "cambi
 2. Gioca una partita con tempo lungo, meglio 15+10.
 3. Leggi solo il riquadro **"Una sola cosa per la prossima partita"**.
 4. Fai i 5 esercizi del giorno.
-5. Se un errore non ti è chiaro, **Chiedi al motore** apre la posizione su Lichess con Stockfish e **Rigiocala** te la fa giocare contro il computer.
+5. Se un errore non ti è chiaro, **Rigiocala** ti fa giocare 5 mosse da quella posizione e le giudica con le regole del tuo livello, non con la mossa perfetta. **Chiedi al motore** la apre su Lichess. **Analizza tutta la partita** rivede ogni mossa con Stockfish, accanto al giudizio del tuo livello.
 
 Sul telefono puoi scegliere "Aggiungi a schermata Home" dal menu del browser e aprirlo come un'app.
 
@@ -62,5 +62,6 @@ Un solo file `index.html`, in HTML e JavaScript senza librerie. Per provarlo in 
 - Metodo: [Building Habits V2](https://www.youtube.com/playlist?list=PLUjxDD7HNNThwCNW3f36RZcMxPwQIjYae) di ChessBrah. Questo è un progetto personale **non affiliato** a ChessBrah, Chess.com o Lichess: per imparare il metodo, guarda i loro video.
 - Regole per livello: i quattro regolamenti della serie originale, raccolti negli [appunti di lavantien](https://www.chess.com/blog/lavantien/my-study-notes-extracted-from-chessbrahs-building-habits-and-bullet-habits-series) su chess.com e da [The Chess Journal](https://www.chessjournal.com/chessbrah-habits/).
 - Lezioni interattive: [Lichess Practice](https://lichess.org/practice).
-- Caratteri: Saira e Saira Condensed, caricati da Google Fonts.
+- Carattere: Inter, caricato da Google Fonts.
+- Motore dell'analisi completa: [Stockfish.js](https://github.com/nmrugg/stockfish.js) 10, licenza GPL, caricato da cdnjs. Gira nel browser.
 - Pezzi: basati sul set di Colin M.L. Burnett, da Wikimedia Commons.
