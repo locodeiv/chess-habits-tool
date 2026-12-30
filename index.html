@@ -104,7 +104,7 @@ button:disabled{opacity:.4;cursor:default}
 .rigaP{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;margin:0}.rigaP button{padding:0 16px;min-height:44px;font-size:15px;flex:none}
 /* comandi sotto la scacchiera */
 .play{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px}.play svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;display:block}
-.da{display:block;width:100%;margin-top:14px}.gioco{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.gioco button{padding:11px 8px}.gioco button:last-child:nth-child(odd){grid-column:1/-1}
+.da{display:block;width:100%;margin-top:14px}.gioco{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.gioco button{padding:11px 8px}.gioco button:last-child{grid-column:1/-1}.libera{min-height:100vh;scroll-margin-top:16px}.libera>.card{padding-top:0}
 .tondo{display:grid;place-items:center;width:58px;height:58px;padding:0;border-radius:50%;background:var(--ink);color:var(--k);flex:none}.tondo:hover{background:#fff}
 .salta{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:0 22px;border-radius:29px}.salta svg{width:18px;height:18px;color:var(--r)}
 /* barra delle mosse */
@@ -131,7 +131,7 @@ main{padding:0 16px 40px}
 header.top{position:sticky;top:calc(-66px + env(safe-area-inset-top));z-index:5;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:12px 0 8px;background:var(--bg)}.marca,header.top>button{height:46px}
 nav.tabs{order:3;flex:0 0 100%;margin:0;gap:0;padding:4px}
 nav.tabs button{flex:1 1 auto;justify-content:center;padding:8px 4px;min-height:44px;font-size:14px;color:#d3d5dc}nav.tabs svg{display:none}
-#mossa,#report .card{scroll-margin-top:72px}
+#mossa,#report .card,.libera{scroll-margin-top:72px}
 .card{padding:28px 0}.focus.card{padding:20px 18px;border-radius:24px}
 .capo{grid-template:"a" "b" "c"/minmax(0,1fr);gap:14px}.capo .c{border:0;padding:0;margin:0}
 .err,.ex,.abit{grid-template-columns:minmax(0,1fr)}.err{gap:16px}.ex{gap:20px}.ex h2{font-size:28px}.voci{columns:1}
@@ -419,7 +419,7 @@ async function scegliMeta(giro,evita){const lv=livello(),v={};for(const g of gam
 async function aggiornaMeta(nuova){const giro=++giroM,u=loadedFor,lv=livello();if(!games.length||!u)return;let m=store.get('meta.'+u,null);
   if(nuova||!metaOk(m,lv)){m=nuova&&metaOk(m,lv)&&buone(m)<4?{k:m.k,da:games[0].end_time,es:[]}:await scegliMeta(giro,nuova&&m?m.k:null);if(!m||giro!==giroM)return}
   for(const g of games.filter(g=>g.end_time>m.da).reverse()){if(finita(m))break;if(m.es.some(x=>x[0]===g.url)||(m.no||[]).includes(g.url))continue;await new Promise(r=>setTimeout(r,8));if(giro!==giroM)return;let r;try{r=run(g,u)}catch{continue}const ok=r.moves<10?null:METE[m.k].ok(r);if(ok===null)(m.no=m.no||[]).push(g.url);else m.es.push([g.url,ok])}
-  store.set('meta.'+u,m);META={...m,u};if(CUR&&CUR.id&&$('capo')&&$('capo').dataset.meta!==firmaMeta()&&scrollY<200){CUR.i=0;show(CUR)}if(!$('programma').hidden)prog()}
+  store.set('meta.'+u,m);META={...m,u};const cp=$('capo');if(CUR&&CUR.id&&cp&&cp.dataset.meta!==firmaMeta()){if(!G&&libero())show(CUR);else if(metaDi(CUR)){cp.dataset.meta=firmaMeta();cp.innerHTML=testoMeta(CUR,META)}}if(!$('programma').hidden)prog()}
 const firmaMeta=()=>META&&META.u===loadedFor?META.k+META.da+'-'+META.es.length:'';
 const metaDi=r=>r.id&&firmaMeta()&&metaOk(META,r.lv)?META:null;
 const pallini=m=>`<div class="pallini" role="img" aria-label="${buone(m)} partite buone su ${m.es.length} giocate, ${QUANTE} in tutto">${Array.from({length:QUANTE},(_,i)=>{const x=m.es[i];return`<i class="${x?(x[1]?'si':'no'):''}">${x?(x[1]?'✓':'✗'):i+1}</i>`}).join('')}</div>`;
@@ -699,16 +699,18 @@ function scegliU(s,no,ult,tutte,e){const L=moves(s).filter(m=>uci(m) in tutte),m
   const P=C.map(m=>gusto(m)*Math.exp(-(vin(top)-vin(tutte[uci(m)]))/T));let x=Math.random()*P.reduce((a,b)=>a+b,0);for(let i=0;i<C.length;i++)if((x-=P[i])<=0)return C[i];return C[0]}
 async function avversario(g){const s=g.s;try{const[v]=await Promise.all([valuta(s,300,20,500),new Promise(r=>setTimeout(r,650))]);const m=scegliU(s,g.no,g.ult,v.tutte,g.elo);if(m){g.val=-v.tutte[uci(m)];return m}}catch{g.val=null}return rispondi(s,g.no,g.ult)}
 function indietro(){const x=G.storia.pop();if(!x)return;Object.assign(G,x,{visti:{...x.visti},st:'gioca',esito:'',sel:null,sug:null,msg:'',avv:null,dopo:null});tavolo()}
-const barraL=g=>{if(!conMotore()||g.val===null)return'';const v=g.val,[f,l]=v===undefined?['valuto...',50]:dicePos(Math.abs(v)<500?v-30:v);return`<p class="rigaP" style="min-height:36px"><span><b>Posizione:</b> <span id="fraseG">${f}</span></span></p><div class="forza"><i style="width:${l}%"></i></div><div style="height:12px"></div>`};
+const barraL=g=>{if(!conMotore()||g.val===null)return'';const v=g.val,[f,l]=v===undefined?['valuto...',50]:dicePos(Math.abs(v)<500?v-30:v);return`<p class="rigaP"><span><b>Posizione:</b> <span id="fraseG">${f}</span></span></p><div class="forza"><i style="width:${l}%"></i></div><div style="height:12px"></div>`};
 /* Prima valutazione: aggiorna solo la barra, senza ridisegnare la scacchiera sotto il dito */
 async function primaVal(g){let v;try{v=(await valuta(g.s,300)).c}catch{v=null}if(G!==g||g.val!==undefined)return;g.val=v;const i=$('rigioca').querySelector('.forza i');if(i&&v!==null){const[f,l]=dicePos(Math.abs(v)<500?v-30:v);$('fraseG').textContent=f;i.style.width=l+'%'}}
 function tavoloL(){const g=G,box=$('rigioca'),da=visibP(box),ar=g.st==='gioca'&&g.sug&&g.sug.st===2?[[g.sug.m,ARANCIO]]:[],hl=g.s.w!==g.w?g.m:g.prima&&g.prima.m;
   box.innerHTML=`<div class="card"><div class="ex"><div>${barraL(g)}<div class="pb">${board(g.s,g.w,ar,hl)}<div class="cas">${caselle(g,g.s)}</div></div>
-    <div class="gioco">${g.st==='gioca'?bottoneSug(g.sug):''}${g.st!=='pensa'&&g.storia.length?'<button data-g="indietro">Annulla mossa</button>':''}${g.st==='fine'?'<button class="pri" data-g="dacapo">Rigioca da capo</button>':''}<button data-g="chiudi">Torna all'analisi</button></div></div><div>
+    <div class="gioco">${g.st==='fine'?'<button class="pri" data-g="dacapo">Rigioca da capo</button>':g.st==='gioca'&&bottoneSug(g.sug)||'<button disabled>Suggerimento</button>'}<button data-g="indietro"${g.st!=='pensa'&&g.storia.length?'':' disabled'}>Annulla mossa</button><button data-g="chiudi">Torna all'analisi</button></div></div><div>
     <h2>${g.st==='fine'?g.esito:g.st==='pensa'?'Sta pensando...':'Tocca a te'}</h2>
-    <div role="status">${g.msg?`<p>${g.avv?'<b style="color:var(--y)">Attento.</b> ':''}${esc(g.msg)}</p>${g.avv?`<p class="sm mut">Regola: ${esc(g.avv)}</p>`:''}`:''}${g.st!=='pensa'&&g.prima?`<p>Lui ha giocato <b>${esc(san(g.prima.s,g.prima.m))}</b>, caselle gialle.</p>`:''}${g.st==='gioca'?testoSug(g.s,g.sug):''}</div>
-    <p class="sm mut">${g.val===null?'Il motore non risponde: l\'avversario gioca mosse semplici.':`Avversario da circa ${g.elo} punti: ogni tanto sbaglia, come una persona.`}</p></div></div></div>`;scorriP(da,box)}
-function rigioca(fen,no,fin,lib){const v=['partite','esercizi'].find(k=>!$(k).hidden);if(v){torna=v;doveY=scrollY}const s=fromFen(fen);G={fen,no0:no,fin,turni:TURNI,visti:{},quiete:0,s,w:s.w,no,prima:null,sel:null,esiti:[],st:'gioca',msg:'',nota:[],primo:true,libera:lib||null,storia:[],elo:eloG()};if(lib){G.prima=lib.prima;primaVal(G)}['partite','esercizi','andamento','programma'].forEach(k=>$(k).hidden=true);$('rigioca').hidden=false;tavolo();scrollTo(0,0)}
+    <div role="status">${!g.storia.length&&g.libera.fatta?`<p>Nella partita hai giocato <b>${esc(g.libera.fatta)}</b>. Scegli tu cosa giocare adesso.</p>`:''}${g.msg?`<p>${g.avv?'<b style="color:var(--y)">Attento.</b> ':''}${esc(g.msg)}</p>${g.avv?`<p class="sm mut">Regola: ${esc(g.avv)}</p>`:''}`:''}${g.st!=='pensa'&&g.prima?`<p>Lui ha giocato <b>${esc(san(g.prima.s,g.prima.m))}</b>, caselle gialle.</p>`:''}${g.st==='gioca'?testoSug(g.s,g.sug):''}</div>
+    <p class="sm mut">${g.val===null?'Il motore non risponde: l\'avversario gioca mosse semplici.':`Avversario da circa ${g.elo} punti: ogni tanto sbaglia, come una persona.`}</p></div></div></div>`;scorriP(da,box);scivola(g,box)}
+/* Il pezzo appena mosso scivola dalla casa di partenza a quella di arrivo */
+function scivola(g,box){const m=g.anim;g.anim=null;if(!m||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const e=box.querySelector(`[data-p="${m.t}"]`);if(!e||!e.animate)return;const k=g.w?40:-40,dx=(F(m.f)-F(m.t))*k,dy=(R(m.t)-R(m.f))*k;e.parentNode.append(e);try{e.animate([{translate:dx+'px '+dy+'px'},{translate:'0px 0px'}],{duration:240,easing:'cubic-bezier(.3,.1,.2,1)'})}catch{}}
+function rigioca(fen,no,fin,lib){const v=['partite','esercizi'].find(k=>!$(k).hidden);if(v){torna=v;doveY=scrollY}const s=fromFen(fen);G={fen,no0:no,fin,turni:TURNI,visti:{},quiete:0,s,w:s.w,no,prima:null,sel:null,esiti:[],st:'gioca',msg:'',nota:[],primo:true,libera:lib||null,storia:[],elo:eloG()};if(lib){G.prima=lib.prima;G.val=lib.val;if(G.val===undefined)primaVal(G)}['partite','esercizi','andamento','programma'].forEach(k=>$(k).hidden=true);const box=$('rigioca');box.hidden=false;box.classList.toggle('libera',!!lib);box.innerHTML='';tavolo();if(lib)box.scrollIntoView();else scrollTo(0,0)}
 function chiudi(){$('rigioca').hidden=true;$(torna).hidden=false;G=null;scrollTo(0,doveY)}
 function fineG(){const L=moves(G.s);if(!L.length){G.st='fine';G.esito=inCheck(G.s)?(G.s.w===G.w?'Matto: hai perso.':'Matto! Hai vinto.'):'Stallo: patta.'}else if(G.fin||G.libera){const k=toFen(G.s),p=G.s.b.filter(Boolean).map(ty).filter(x=>x!=='k');G.visti[k]=(G.visti[k]||0)+1;const pt=G.visti[k]>=3?'Patta: la posizione si è ripetuta tre volte.':!p.length||p.length===1&&'nb'.includes(p[0])?'Patta: non ci sono abbastanza pezzi per dare matto.':G.quiete>=100?'Patta: 50 mosse senza catture né pedoni.':'';if(pt){G.st='fine';G.esito=pt}}
   else if(!G.libera&&G.esiti.length>=G.turni&&G.s.w===G.w)G.st='fine';return G.st==='fine'}
@@ -717,9 +719,9 @@ const calma=(s,m)=>{G.quiete=m.cap||ty(s.b[m.f])==='p'?0:G.quiete+1};
 async function prosegui(){const g=G;calma(g.s,g.m);g.s=g.dopo;g.dopo=null;g.sel=null;g.primo=true;g.st='gioca';if(!fineG()){let m=null;
     if(g.fin){g.st='pensa';tavolo();try{const v=await valuta(g.s,120,[1,3,5,8][livello()-1]);m=moves(g.s).find(y=>uci(y)===v.b)}catch{}if(G!==g)return;g.st='gioca'}
     if(g.libera){g.st='pensa';tavolo();m=await avversario(g);if(G!==g)return;g.st='gioca'}
-    m=m||rispondi(g.s,g.no,g.ult);g.ult=m;g.prima={s:g.s,m};calma(g.s,m);g.s=make(g.s,m);g.no++;fineG()}tavolo()}
+    m=m||rispondi(g.s,g.no,g.ult);g.ult=m;g.prima={s:g.s,m};if(g.libera)g.anim=m;calma(g.s,m);g.s=make(g.s,m);g.no++;fineG()}tavolo()}
 function giocaG(m){G.sug=null;const s=G.s,E=regole(s,m,G.no,G.prima),e=E.find(x=>x.k!=='cambio'),c=E.find(x=>x.k==='cambio'),nome=san(s,m);
-  if(G.libera){const{no,prima,ult,quiete,val}=G;G.storia.push({s,no,prima,ult,quiete,val,visti:{...G.visti}});G.dopo=make(s,m);G.m=m;G.avv=e?e.rule:null;G.msg=nome+'. '+(e?e.txt:moves(G.dopo).length?lode(s,m):'');return prosegui()}
+  if(G.libera){const{no,prima,ult,quiete,val}=G;G.storia.push({s,no,prima,ult,quiete,val,visti:{...G.visti}});G.dopo=make(s,m);G.m=m;G.anim=Date.now()-fermaClic<150?null:m;G.avv=e?e.rule:null;G.msg=nome+'. '+(e?e.txt:moves(G.dopo).length?lode(s,m):'');return prosegui()}
   if(G.primo){G.esiti.push(!e);if(e)G.nota.push([nome,e.txt])}G.dopo=make(s,m);G.m=m;
   if(e){G.st='male';G.primo=false;G.msg=nome+'. '+e.txt;G.reg=e.rule;G.re=e.bad||null;tavolo()}else{G.msg=nome+'. '+(moves(G.dopo).length?lode(s,m):'')+(c?' Nota: '+c.txt:'');prosegui()}}
 function caselle(g,b){const L=g.st==='gioca'?moves(g.s):[],cas=[];
@@ -733,7 +735,7 @@ function tavolo(){if(G.libera)return tavoloL();const g=G,liv=LIV[livello()-1].no
     <div class="row">${g.st==='gioca'?bottoneSug(g.sug):''}${g.st==='male'?'<button class="pri" data-g="riprova">Riprova</button><button data-g="avanti">Vai avanti</button>':''}${g.st==='fine'?`<button class="pri" data-g="dacapo">Rigioca da capo</button>${!g.fin&&!g.esito?'<button data-g="ancora">Altre 5 mosse</button>':''}`:''}<button data-g="chiudi">Chiudi</button></div></div></div></div>`}
 $('rigioca').onclick=e=>{const a=e.target.closest('[data-g]'),c=e.target.closest('[data-c]');if(!G)return;if(a){const k=a.dataset.g;if(k==='chiudi')chiudi();if(k==='dacapo'){const t=torna;rigioca(G.fen,G.no0,G.fin,G.libera);torna=t}if(k==='indietro')indietro();if(k==='ancora'){G.turni+=5;G.st='gioca';G.msg='';tavolo()}if(k==='avanti'){G.msg='';prosegui()}if(k==='riprova'){G.st='gioca';G.sel=null;G.dopo=null;G.msg='';tavolo()}return}
   if(!c||G.st!=='gioca')return;const i=+c.dataset.c,m=G.sel!==null&&moves(G.s).find(y=>y.f===G.sel&&y.t===i&&(!y.pr||y.pr==='q'));if(m)return giocaG(m);G.sel=G.s.b[i]&&isW(G.s.b[i])===G.w&&G.sel!==i?i:null;tavolo();const b=$('rigioca').querySelector(`[data-c="${i}"]`);if(b)b.focus({preventScroll:true})};
-document.addEventListener('click',e=>{if(!e.target.closest('[data-da]')||!CUR)return;const P=CUR.plies,i=CUR.i,p=P[i],mio=p.s.w===CUR.white,j=mio?i:i+1;rigioca(toFen(mio?p.s:make(p.s,p.m)),(j>>1)+1,null,{prima:j?P[j-1]:null})});
+document.addEventListener('click',e=>{if(!e.target.closest('[data-da]')||!CUR)return;const P=CUR.plies,i=CUR.i,p=P[i],mio=p.s.w===CUR.white,j=mio?i:i+1,ev=((CUR.an&&CUR.an.fatto?CUR.an.ev:CUR.vivo)||[])[j];rigioca(toFen(mio?p.s:make(p.s,p.m)),(j>>1)+1,null,{prima:j?P[j-1]:null,fatta:mio?san(p.s,p.m):'',val:ev?(CUR.white?1:-1)*ev.c:undefined})});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)rigioca(b.dataset.r,+b.dataset.n,b.dataset.f)});
 let X=null,exBusy=false;
 const exU=()=>loadedFor||$('user').value.trim().toLowerCase();
