@@ -38,7 +38,7 @@ Alcune regole valgono solo ai livelli bassi e poi spariscono, per esempio "cambi
 2. Gioca una partita con tempo lungo, meglio 15+10.
 3. Leggi solo il riquadro **"Una sola cosa per la prossima partita"**.
 4. Fai i 5 esercizi del giorno.
-5. Se un errore non ti è chiaro, **Rigiocala** ti fa giocare 5 mosse da quella posizione e le giudica con le regole del tuo livello, non con la mossa perfetta. **Chiedi al motore** mostra la mossa di Stockfish e come può continuare. **Tutta la partita** è una scacchiera da scorrere mossa per mossa: ogni tua mossa è giudicata con le regole del tuo livello, anche quando un attacco piacerebbe al motore. Il parere di Stockfish si aggiunge con un pulsante.
+5. Se un errore non ti è chiaro, **Rigiocala** ti fa giocare 5 mosse da quella posizione e le giudica con le regole del tuo livello, non con la mossa perfetta. I pezzi si trascinano o si toccano, e **Suggerimento** propone una mossa adatta al tuo livello e controllata da Stockfish. **Chiedi al motore** mostra la mossa di Stockfish e come può continuare. **Tutta la partita** è una scacchiera da scorrere mossa per mossa: ogni tua mossa è giudicata con le regole del tuo livello, anche quando un attacco piacerebbe al motore. Una barra mostra chi sta meglio in ogni posizione, e un pulsante fa analizzare al motore tutta la partita.
 
 Sulla scacchiera le **caselle gialle** sono la mossa giocata, la **freccia arancione** è la mossa consigliata e la **freccia rossa** è la risposta dell'avversario.
 
