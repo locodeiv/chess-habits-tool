@@ -44,7 +44,7 @@ Sulla scacchiera le **caselle gialle** sono la mossa giocata, la **freccia aranc
 
 ## Installarlo come app
 
-- **iPhone:** apri il link in Safari, tocca Condividi e poi "Aggiungi alla schermata Home".
+- **iPhone:** apri il link in Safari o Chrome, tocca Condividi e poi "Aggiungi alla schermata Home". In Chrome il pulsante Condividi sta accanto all'indirizzo.
 - **Android:** apri il link in Chrome, poi menu con i tre puntini e "Aggiungi a schermata Home" o "Installa app".
 
 Si apre a tutto schermo con la sua icona e si aggiorna da solo. Serve la connessione per caricare le partite.

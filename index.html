@@ -115,7 +115,8 @@ button:disabled{opacity:.4;cursor:default}
 .conta{display:flex;flex-wrap:wrap;gap:4px 22px}.conta b{font-size:24px;margin-right:4px}
 #parere{margin-top:20px}
 
-footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:20px}footer p{margin:0}#app{font-size:16px;margin-bottom:16px}#app p{color:var(--ink);margin:0 0 12px}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:20px}footer p{margin:0}#app{margin-bottom:20px}
+dialog{border:0;border-radius:28px;padding:26px;width:min(440px,calc(100vw - 32px));background:var(--up);color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.7)}dialog ol{margin:0 0 16px;padding-left:24px}dialog li{margin:12px 0}dialog li svg{width:22px;height:22px;vertical-align:-5px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:820px){
 main{padding:0 16px calc(112px + env(safe-area-inset-bottom))}
 header.top{justify-content:space-between;padding:12px 0}
@@ -164,8 +165,9 @@ nav.tabs button{flex:1;flex-direction:column;gap:3px;padding:8px 2px 7px;border-
 <section id="rigioca" hidden></section>
 <section id="andamento" hidden></section>
 <section id="programma" hidden></section>
-<footer><details id="app"><summary>Installa come app sul telefono</summary><p id="come"></p><button class="pri" id="installa" hidden>Installa</button></details><p>Progetto personale ispirato a Building Habits di ChessBrah. Non affiliato a ChessBrah, Chess.com o Lichess. I dati restano su questo dispositivo.</p></footer>
+<footer><button class="pri" id="app">Installa come app</button><p>Progetto personale ispirato a Building Habits di ChessBrah. Non affiliato a ChessBrah, Chess.com o Lichess. I dati restano su questo dispositivo.</p></footer>
 </main>
+<dialog id="guida" aria-labelledby="guidaT"></dialog>
 
 <script>
 "use strict";
@@ -649,9 +651,20 @@ $('liv').onchange=e=>{store.set('liv',+e.target.value);mostraLiv();if(games.leng
 $('share').onclick=async()=>{const url=location.origin+location.pathname,b=$('share');try{if(navigator.share)await navigator.share({title:'Chess Habits Tool',url});else{await navigator.clipboard.writeText(url);b.textContent='Link copiato';setTimeout(()=>b.textContent='Condividi',2000)}}catch{}};
 /* App sul telefono */
 const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;let invito=null;
-$('app').hidden=app;$('come').textContent=ios?'Apri questa pagina in Safari, tocca Condividi e poi "Aggiungi alla schermata Home". La prima volta riscrivi il tuo nome utente: l\'app ha una memoria separata da Safari.':'In Chrome apri il menu con i tre puntini e tocca "Aggiungi a schermata Home" o "Installa app".';
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();invito=e;$('installa').hidden=false;$('come').textContent='Si apre a tutto schermo, con la sua icona. Niente negozio di app.'});
-$('installa').onclick=async()=>{if(!invito)return;invito.prompt();await invito.userChoice;invito=null;$('installa').hidden=true};
+$('app').hidden=app;addEventListener('beforeinstallprompt',e=>{e.preventDefault();invito=e});
+/* Passi per il browser in uso: solo Android e PC permettono di installare con un tocco dalla pagina */
+function guida(ua=navigator.userAgent,iph=ios){const ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>',fine='Tocca <b>Aggiungi</b> per confermare.',home='Scorri e tocca <b>Aggiungi alla schermata Home</b>.',dentro=['l\'app in cui sei',['Questo è il browser interno di un\'altra app e non può installare nulla.','Tocca <b>Copia il link</b> qui sotto.','Incollalo in '+(iph?'Safari o Chrome':'Chrome')+' e tocca di nuovo <b>Installa come app</b>.'],1];
+  if(/Instagram|FBAN|FBAV|Line\/|TikTok|musical_ly|; wv\)/.test(ua))return dentro;
+  if(iph){const b=/CriOS/.test(ua)?'Chrome':/EdgiOS/.test(ua)?'Edge':/FxiOS/.test(ua)?'Firefox':/OPT\/|OPiOS|DuckDuckGo|Brave/.test(ua)?'il tuo browser':/Safari\//.test(ua)?'Safari':'';if(!b)return dentro;
+    return[b,[b==='Chrome'?`Tocca Condividi ${ICO} <b>in alto, accanto all'indirizzo</b>. È quello di Chrome, non quello di questa pagina.`:b==='Safari'?`Tocca Condividi ${ICO} nella barra di Safari. Se non lo vedi, tocca prima i tre puntini.`:`Apri il menu del browser e tocca Condividi ${ICO}.`,home,fine],0,(b==='Safari'?'':'Se la voce non c\'è, aggiorna iOS oppure apri il link in Safari. ')+'La prima volta riscrivi il tuo nome utente: l\'app ha una memoria separata dal browser.']}
+  if(/Android/.test(ua)){if(/SamsungBrowser/.test(ua))return['Samsung Internet',['Tocca il menu con le tre linee, in basso.','Tocca <b>Aggiungi pagina a</b>, poi <b>Schermata Home</b>.',fine]];if(/Firefox/.test(ua))return['Firefox',['Tocca il menu con i tre puntini.','Tocca <b>Aggiungi a schermata Home</b> o <b>Installa</b>.',fine]];
+    return[/EdgA/.test(ua)?'Edge':'Chrome',['Tocca il menu con i tre puntini.','Tocca <b>Aggiungi a schermata Home</b> o <b>Installa app</b>.',fine]]}
+  if(/Firefox/.test(ua))return['PC',['Firefox su PC potrebbe non installare i siti: aprilo in Chrome o Edge.'],1];if(/Mac/.test(ua)&&!/Chrome|Edg/.test(ua))return['Safari su Mac',['Apri il menu <b>File</b>.','Scegli <b>Aggiungi al Dock</b>.']];
+  return['PC',['Cerca l\'icona di installazione a destra nella barra dell\'indirizzo.','Clicca <b>Installa</b>.','Per averla sul telefono, apri questo link dal telefono.'],1]}
+$('app').onclick=async()=>{if(invito){const i=invito;invito=null;i.prompt();await i.userChoice;return}
+  const[b,P,link,nota]=guida();$('guida').innerHTML=`<h2 id="guidaT">Installa con ${b}</h2><ol>${P.map(p=>`<li>${p}</li>`).join('')}</ol>${nota?`<p class="sm mut">${nota}</p>`:''}<div class="row">${link?'<button id="copia">Copia il link</button>':''}<button class="pri" id="chiudiG">Ho capito</button></div>`;
+  $('chiudiG').onclick=()=>$('guida').close();if($('copia'))$('copia').onclick=async()=>{const u=location.origin+location.pathname;try{await navigator.clipboard.writeText(u);$('copia').textContent='Link copiato'}catch{$('copia').outerHTML=`<p class="sm">${esc(u)}</p>`}};$('guida').showModal()};
+$('guida').onclick=e=>{if(e.target===$('guida'))$('guida').close()};
 addEventListener('appinstalled',()=>{$('app').hidden=true});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 $('user').value=store.get('user','');mostraLiv();if($('user').value){$('conf').open=false;load()}else benvenuto();
