@@ -62,4 +62,5 @@ Un solo file `index.html`, in HTML e JavaScript senza librerie. Per provarlo in 
 - Metodo: [Building Habits V2](https://www.youtube.com/playlist?list=PLUjxDD7HNNThwCNW3f36RZcMxPwQIjYae) di ChessBrah. Questo è un progetto personale **non affiliato** a ChessBrah, Chess.com o Lichess: per imparare il metodo, guarda i loro video.
 - Regole per livello: i quattro regolamenti della serie originale, raccolti negli [appunti di lavantien](https://www.chess.com/blog/lavantien/my-study-notes-extracted-from-chessbrahs-building-habits-and-bullet-habits-series) su chess.com e da [The Chess Journal](https://www.chessjournal.com/chessbrah-habits/).
 - Lezioni interattive: [Lichess Practice](https://lichess.org/practice).
+- Caratteri: Saira e Saira Condensed, caricati da Google Fonts.
 - Pezzi: basati sul set di Colin M.L. Burnett, da Wikimedia Commons.
