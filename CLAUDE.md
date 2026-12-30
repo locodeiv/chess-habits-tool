@@ -42,7 +42,7 @@ GitHub Pages pubblica da `main`: ciò che arriva lì va online in un paio di min
 
 ## Attenzione
 
-- Le posizioni di `TATTICHE` sono controllate una per una con Stockfish: se ne aggiungi, controllale allo stesso modo. Niente link alle partite di origine.
+- Le posizioni di `TATTICHE` sono controllate una per una con Stockfish: se ne aggiungi, controllale allo stesso modo. Devono venire da partite vere, mai simulate: quelle simulate sembrano improbabili. Niente link alle partite di origine.
 - Al motore non vanno mai mandate posizioni senza mosse legali: si blocca.
 - Ogni testo che arriva da chess.com o da un PGN passa da `esc()`.
 - I progressi stanno in `localStorage` con chiavi `coach.*`: non cambiarne il formato senza convertire i dati vecchi.
