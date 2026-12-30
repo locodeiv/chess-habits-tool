@@ -32,8 +32,8 @@ GitHub Pages pubblica da `main`: ciò che arriva lì va online in un paio di min
 - L'assistente commenta anche le mosse dell'avversario: cosa fa e cosa minaccia. Se l'avversario ha sbagliato lo dice, ma non svela come approfittarne; mentre si rigioca non lo dice.
 - La voce legge giudizio e principio delle proprie mosse e il commento a quelle dell'avversario, con le mosse per intero ("Cavallo in f3"), e solo a controllo del motore finito. Si ferma cambiando mossa, scheda o uscendo. Solo voci italiane già sul dispositivo, mai in rete: se mancano, il pulsante è nascosto. Niente volume o velocità. Deve provare a farsi sentire anche con l'iPhone in silenzioso.
 - Tattica del giorno: una sola riga in cima a Esercizi, 3 posizioni brevi. Una dall'errore più frequente delle ultime partite, una posizionale, le altre tattiche del livello. Dopo le 3, "Ancora una" senza limiti. Il livello delle tattiche si sceglie a parte e non cambia quello dell'app. Sotto le righe restano i 5 esercizi dai propri errori.
-- Partita di abitudini: una riga in Esercizi, sotto la Tattica del giorno. Dalla prima mossa contro l'avversario simulato, Bianco e Nero a turno. Bilancio alla mossa 10 e alla fine: habits rispettati e no, senza voti.
-- Sicura o no?: una riga in Esercizi, sotto la Partita di abitudini. 10 mosse da giudicare con un tocco, cambi compresi, circa metà sicure e metà no. Alla fine niente punteggio, solo quante tornano nei giorni dopo.
+- Partita di abitudini: una riga in Esercizi, sotto la Tattica del giorno. Dalla prima mossa contro l'avversario simulato, Bianco e Nero a turno. L'avversario gioca le aperture più usate al suo livello, mai mosse iniziali a caso: sotto i 700 niente Siciliana. Bilancio alla mossa 10 e alla fine: habits rispettati e no, senza voti.
+- Sicura o no?: una riga in Esercizi, sotto la Partita di abitudini. 10 mosse da giudicare con un tocco, cambi compresi, circa metà sicure e metà no. Alla fine niente punteggio, solo quante tornano nei giorni dopo. La spiegazione dice sempre cosa succede se riprendi: mai "resta in presa" per un pezzo difeso.
 - Sotto i 700 anche mosse posizionali e tatticismi di base (attacco doppio, inchiodatura, infilata), perché preparano fino a 1100. In partita restano vietati gambetti e sacrifici.
 - Niente account, notifiche, punteggi o pubblicità.
 
@@ -42,7 +42,7 @@ GitHub Pages pubblica da `main`: ciò che arriva lì va online in un paio di min
 - Contano le abitudini del livello, non la mossa migliore del motore. Stockfish serve da controllo: nessun consiglio deve perdere materiale.
 - Fino a 1550: e4, Cf3, Cc3, Ac4, arrocco, d3. Col Nero e5 contro e4, d5 contro d4. Cambi alla pari sempre, pezzi gratis sempre, niente gambetti.
 - RPM = mossa di pedone a caso, quando non c'è niente di urgente.
-- L'avversario simulato (`scegliU`, `caldo`) è tarato su partite vere intorno a 600. Se cambi motore o numero di nodi, va ricontrollato.
+- L'avversario simulato (`scegliU`, `caldo`) è tarato su partite vere intorno a 600. Se cambi motore o numero di nodi, va ricontrollato. Le prime mosse vengono da partite vere (`APERTURE`, `USUALI`): nelle prime 10 la perdita media deve restare intorno a 6 punti di probabilità di vittoria.
 
 ## Attenzione
 
