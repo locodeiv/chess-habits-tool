@@ -1,0 +1,45 @@
+# Chess Habits Tool: regole per chi lavora sul codice
+
+Rispondi in italiano, con testi brevi e semplici. Spiega le modifiche senza gergo tecnico.
+
+## Cos'è
+
+App web gratuita che rilegge le partite di chess.com e le giudica con le abitudini di Building Habits (ChessBrah), in base al livello, da 0 a 2000. Si usa soprattutto dal telefono. Deve restare **funzionale e semplice**.
+
+## File
+
+- `index.html`: tutta l'app, HTML, CSS e JavaScript senza librerie né passaggi di build.
+- `sw.js`, `manifest.webmanifest`, `icon*.png`: installazione come app. Se cambi le icone, aumenta `?v=` e il nome della copia in `sw.js`.
+- `README.md`: guida per chi usa l'app. Aggiornala quando cambia una funzione.
+
+GitHub Pages pubblica da `main`: ciò che arriva lì va online in un paio di minuti.
+
+## Scelte già fatte, da non cambiare senza richiesta
+
+- Poche cose sullo schermo. Niente blocchi grandi o rumorosi, niente testi lunghi.
+- Colori: nero `#101014`, giallo `#fce300`, ciano `#4de8f4`, rosso `#ff5470`. Forme morbide, stile Apple.
+- Frecce come chess.com: arancione = mossa consigliata, rosso = risposta dell'avversario, caselle gialle = mossa giocata. Il Cavallo va a L.
+- Menu in alto, fisso, con quattro schede. Obiettivo di 5 partite in una riga sola.
+- Barra delle mosse: linea sottile, cursore tondo, punti solo sulle mosse da rivedere.
+- La partita si apre sempre dalla prima mossa.
+- Sugli errori la risposta resta coperta finché non viene chiesta.
+- L'assistente (fumetto del cavallo) spiega il principio della mossa in una o due frasi, e loda solo se il motore conferma.
+- Niente account, notifiche, punteggi o pubblicità.
+
+## Principi scacchistici
+
+- Contano le abitudini del livello, non la mossa migliore del motore. Stockfish serve da controllo: nessun consiglio deve perdere materiale.
+- Fino a 1550: e4, Cf3, Cc3, Ac4, arrocco, d3. Col Nero e5 contro e4, d5 contro d4. Cambi alla pari sempre, pezzi gratis sempre, niente gambetti.
+- RPM = mossa di pedone a caso, quando non c'è niente di urgente.
+- L'avversario simulato (`scegliU`, `caldo`) è tarato su partite vere intorno a 600. Se cambi motore o numero di nodi, va ricontrollato.
+
+## Attenzione
+
+- Al motore non vanno mai mandate posizioni senza mosse legali: si blocca.
+- Ogni testo che arriva da chess.com o da un PGN passa da `esc()`.
+- I progressi stanno in `localStorage` con chiavi `coach.*`: non cambiarne il formato senza convertire i dati vecchi.
+- Il repository è pubblico: niente nomi utente, avversari, link a partite o dati personali nel codice e negli esempi.
+
+## Prima di pubblicare
+
+Prova a 375 px, 320 px e su PC: apertura di una partita, scorrimento, "Rigioca questa mossa", un esercizio, Andamento e Programma. Nessun errore in console.
