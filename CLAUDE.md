@@ -18,6 +18,8 @@ GitHub Pages pubblica da `main`: ciò che arriva lì va online in un paio di min
 
 - Poche cose sullo schermo. Niente blocchi grandi o rumorosi, niente testi lunghi.
 - Colori: nero `#101014`, giallo `#fce300`, ciano `#4de8f4`, rosso `#ff5470`. Forme morbide, stile Apple.
+- Scacchiera più simile possibile a chess.com: caselle verde `#739552` e crema `#ebecd0`, evidenziazione gialla, coordinate dentro le caselle, puntini e cerchi per le mosse possibili, a tutta larghezza sul telefono. I pezzi restano di Burnett: quelli di chess.com sono protetti.
+- Andamento: una frase "Dove sbagli di più" (apertura, mediogioco, finale), calcolata sugli errori rispetto alle mosse giocate in ogni fase. Niente percentuali.
 - Frecce come chess.com: arancione = mossa consigliata, rosso = risposta dell'avversario, caselle gialle = mossa giocata. Il Cavallo va a L.
 - Menu in alto, fisso, con quattro schede. Obiettivo di 5 partite in una riga sola.
 - Barra delle mosse: linea sottile, cursore tondo, punti solo sulle mosse da rivedere.
