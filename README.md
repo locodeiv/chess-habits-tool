@@ -28,7 +28,7 @@ Alcune regole valgono solo ai livelli bassi e poi spariscono, per esempio "cambi
 | Sezione | A cosa serve |
 | --- | --- |
 | **Partite** | Le ultime 20 partite, con le abitudini rispettate e quelle saltate |
-| **Esercizi** | 5 posizioni al giorno prese dai tuoi errori, da rigiocare. Prima di muovere rispondi a una domanda: cosa può prendere lui? Quelle sbagliate tornano il giorno dopo. In più, **Chiudi la partita**: dare matto con la Donna o la Torre in 3 minuti, e un finale al giorno |
+| **Esercizi** | 5 posizioni al giorno prese dai tuoi errori, da rigiocare. Prima di muovere rispondi a una domanda: cosa può prendere lui? Quelle sbagliate tornano il giorno dopo. In più, **Chiudi la partita**: dare matto con la Donna o la Torre in 3 minuti, e un finale al giorno. E la **Tattica del giorno** |
 | **Andamento** | Il grafico del tuo Elo e quanti pezzi lasci in presa a partita, il numero che dipende da te |
 | **Programma** | Il compito di oggi in cima, poi regole, video, lezioni di Lichess e due settimane guidate per ogni livello |
 
@@ -46,6 +46,8 @@ Alcune regole valgono solo ai livelli bassi e poi spariscono, per esempio "cambi
 
 **Rigioca questa mossa** ti fa continuare la partita vera contro Stockfish, che sbaglia più o meno come un giocatore del tuo punteggio: è tarato su partite vere intorno a 600, agli altri livelli è una stima. I pezzi si trascinano o si toccano. Puoi annullare una mossa o chiedere un suggerimento, e se cambi scheda la partita ti aspetta.
 Sulla scacchiera le **caselle gialle** sono la mossa giocata, la **freccia arancione** è la mossa consigliata e la **freccia rossa** è la risposta dell'avversario.
+
+**Tattica del giorno**, nella scheda Esercizi: 3 posizioni brevi. Una parte dal tuo errore più frequente nelle ultime partite, una è una mossa posizionale (fino a 1550), le altre sono tattiche. Fino a 700 trovi pezzi gratis, pezzi da salvare, matto in una mossa, attacco doppio, inchiodatura e infilata, che preparano al livello dopo. Salendo arrivano matto in due, attacco di scoperta e difensori da togliere. Se sbagli, la risposta resta coperta finché non la chiedi e la posizione torna un altro giorno.
 
 ## Installarlo come app
 
@@ -73,6 +75,7 @@ Tutto il tool è in `index.html`, HTML e JavaScript senza librerie: per provarlo
 
 - Metodo: [Building Habits V2](https://www.youtube.com/playlist?list=PLUjxDD7HNNThwCNW3f36RZcMxPwQIjYae) di ChessBrah. Questo è un progetto personale **non affiliato** a ChessBrah, Chess.com o Lichess: per imparare il metodo, guarda i loro video.
 - Regole per livello: i quattro regolamenti della serie originale, raccolti negli [appunti di lavantien](https://www.chess.com/blog/lavantien/my-study-notes-extracted-from-chessbrahs-building-habits-and-bullet-habits-series) su chess.com e da [The Chess Journal](https://www.chessjournal.com/chessbrah-habits/).
+- Tattiche: [raccolta pubblica di Lichess](https://database.lichess.org/#puzzles), licenza CC0, ricontrollate con Stockfish. Le posizioni posizionali e quelle con un pezzo da salvare sono di questo progetto.
 - Lezioni interattive: [Lichess Practice](https://lichess.org/practice).
 - Carattere: Inter, caricato da Google Fonts.
 - Motore dell'analisi completa: [Stockfish.js](https://github.com/nmrugg/stockfish.js) 10, licenza GPL, versione WebAssembly [di Niklas Fiekas](https://github.com/niklasf/stockfish.js), caricata da cdnjs e controllata con la sua impronta. Gira nel browser e, dopo il primo uso, anche senza connessione.

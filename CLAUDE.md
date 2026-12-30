@@ -29,6 +29,8 @@ GitHub Pages pubblica da `main`: ciò che arriva lì va online in un paio di min
 - Voce: un pulsante altoparlante nel fumetto, spento all'inizio, ciano se acceso. La scelta resta sul dispositivo (`coach.voce`, esclusa da "Copia i progressi"). Il testo resta sempre visibile.
 - L'assistente commenta anche le mosse dell'avversario: cosa fa e cosa minaccia. Se l'avversario ha sbagliato lo dice, ma non svela come approfittarne; mentre si rigioca non lo dice.
 - La voce legge giudizio e principio delle proprie mosse e il commento a quelle dell'avversario, con le mosse per intero ("Cavallo in f3"), e solo a controllo del motore finito. Si ferma cambiando mossa, scheda o uscendo. Solo voci italiane già sul dispositivo, mai in rete: se mancano, il pulsante è nascosto. Niente volume o velocità. Deve provare a farsi sentire anche con l'iPhone in silenzioso.
+- Tattica del giorno: una sola riga in Esercizi, 3 posizioni brevi. Una dall'errore più frequente delle ultime partite, una posizionale, le altre tattiche del livello. I 5 esercizi dai propri errori vengono prima.
+- Sotto i 700 anche mosse posizionali e tatticismi di base (attacco doppio, inchiodatura, infilata), perché preparano fino a 1100. In partita restano vietati gambetti e sacrifici.
 - Niente account, notifiche, punteggi o pubblicità.
 
 ## Principi scacchistici
@@ -40,6 +42,7 @@ GitHub Pages pubblica da `main`: ciò che arriva lì va online in un paio di min
 
 ## Attenzione
 
+- Le posizioni di `TATTICHE` sono controllate una per una con Stockfish: se ne aggiungi, controllale allo stesso modo. Niente link alle partite di origine.
 - Al motore non vanno mai mandate posizioni senza mosse legali: si blocca.
 - Ogni testo che arriva da chess.com o da un PGN passa da `esc()`.
 - I progressi stanno in `localStorage` con chiavi `coach.*`: non cambiarne il formato senza convertire i dati vecchi.
