@@ -3,68 +3,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Analizza le tue partite con le regole di Building Habits e rigioca i tuoi errori.">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#1e1c1a" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-title" content="Coach">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <title>Coach Abitudini</title>
 <style>
-:root{--bg:#f4f5f2;--card:#fff;--ink:#20251f;--mut:#626b60;--line:#dcdfd8;--acc:#2f6b4f;--bad:#b3372b;--badbg:#fbecea;--warn:#8a5a00;--warnbg:#fbf2dd;--good:#2f6b4f;--goodbg:#e7f2ec;--l:#e9e4d2;--d:#86a07c}
-@media(prefers-color-scheme:dark){:root{--bg:#171a17;--card:#212521;--ink:#e9ece6;--mut:#a2aba0;--line:#363c35;--acc:#7cc5a0;--bad:#f0897d;--badbg:#3a2321;--warn:#e6bd68;--warnbg:#352c18;--good:#7cc5a0;--goodbg:#1e3329;--l:#cfcab8;--d:#6c8763}}
+:root{color-scheme:light dark;--bg:#f5f5f7;--card:#fff;--fill:#ececef;--ink:#1d1d1f;--mut:#64646a;--line:#e3e3e7;--acc:#44761f;--btn:#44761f;--onbtn:#fff;--hero:linear-gradient(140deg,#5b9232,#3a661b);--bad:#b8322a;--badbg:#fdecea;--warn:#855300;--warnbg:#fdf1d8;--good:#3b6d1a;--goodbg:#e8f3dd;--l:#ebecd0;--d:#739552;--bar:rgba(250,250,252,.82);--sh:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05)}
+@media(prefers-color-scheme:dark){:root{--bg:#1e1c1a;--card:#2b2927;--fill:#3a3734;--ink:#f4f2ef;--mut:#b0aba4;--line:#3d3a37;--acc:#9bcc66;--btn:#81b64c;--onbtn:#14200a;--hero:linear-gradient(140deg,#4d7f29,#335a18);--bad:#ff8f85;--badbg:#46231f;--warn:#f0c46a;--warnbg:#40331a;--good:#9bcc66;--goodbg:#2b3a1c;--bar:rgba(38,36,34,.82);--sh:none}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
-main{max-width:1060px;margin:0 auto;padding:20px 16px 60px}
-h1{font-size:22px;margin:0}h2{font-size:19px;margin:0 0 8px}h3{font-size:16px;margin:0 0 4px}
-p{margin:0 0 8px}.mut{color:var(--mut)}.sm{font-size:14px}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
-button,input,select,textarea{font:inherit;color:inherit}
-button{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
-button:hover{border-color:var(--acc)}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-button.pri{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:600}
-button[aria-selected=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
-input,textarea,select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
-textarea{width:100%;min-height:110px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.cols{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;align-items:start}
-.game{display:block;width:100%;text-align:left;margin-bottom:6px;padding:9px 12px}
-.game b.W{color:var(--good)}.game b.L{color:var(--bad)}
-.hab{display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px 8px;padding:9px 0;border-top:1px solid var(--line)}
-.hab:first-of-type{border-top:0}.ok{color:var(--good)}.ko{color:var(--bad)}.na{color:var(--mut)}
-.focus{background:var(--warnbg);border-color:transparent}
-.err{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
-.err:first-of-type{border-top:0}
-.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:600;background:var(--badbg);color:var(--bad);margin-bottom:6px}
-.tag.w{background:var(--warnbg);color:var(--warn)}
-svg.bd{width:100%;max-width:300px;display:block;border-radius:6px}
-table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:7px 8px;border-top:1px solid var(--line)}th{color:var(--mut);font-weight:600;border-top:0}
-.tw{overflow-x:auto}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1080px;margin:0 auto;padding:24px 20px 72px}
+h1{font-size:34px;line-height:1.1;letter-spacing:-.022em;font-weight:700;margin:0 0 6px}h2{font-size:22px;line-height:1.2;letter-spacing:-.015em;margin:0 0 10px}h3{font-size:18px;margin:0 0 4px}
+p{margin:0 0 10px}.mut{color:var(--mut)}.sm{font-size:14px;line-height:1.43}
 a{color:var(--acc)}
-.day{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:14px 0;border-top:1px solid var(--line)}
-.day input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--acc)}
-.day.done{opacity:.6}
-ul{margin:4px 0 8px;padding-left:20px}
-.ex{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:20px;align-items:start}
-.pb{position:relative;width:100%;max-width:420px}.pb svg.bd{max-width:none}
-.cas{position:absolute;inset:0;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr)}
-.cas button{background:none;border:0;border-radius:0;padding:0;min-width:0}.cas button:disabled{cursor:default}
-.cas button.sel{background:rgba(58,120,194,.45)}.cas button.to{background:radial-gradient(circle,rgba(20,60,110,.6) 0 18%,transparent 20%)}
-.cas button:focus-visible{outline:3px solid #3a78c2;outline-offset:-3px}
-@media(max-width:760px){.cols,.err,.ex{grid-template-columns:minmax(0,1fr)}}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:var(--fill);border:0;border-radius:12px;padding:10px 18px;min-height:44px;cursor:pointer;font-weight:600;transition:transform .12s,background-color .15s}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri,a.pri{background:var(--btn);color:var(--onbtn)}
+a.pri{display:inline-block;text-decoration:none;font-weight:600;border-radius:12px;padding:10px 18px}
+input,textarea,select{background:var(--fill);border:0;border-radius:12px;padding:10px 14px;min-height:44px}
+textarea{width:100%;min-height:120px}
+summary{cursor:pointer;color:var(--acc);padding:6px 0}
+header.top{margin-bottom:20px}
+nav.tabs{position:sticky;top:12px;z-index:5;display:flex;gap:2px;max-width:560px;padding:4px;margin:0 0 20px;border-radius:14px;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border:1px solid var(--line)}
+nav.tabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:none;color:var(--mut);padding:8px 6px;font-size:15px;border-radius:10px;min-height:40px}
+nav.tabs button[aria-selected=true]{background:var(--btn);color:var(--onbtn)}
+nav.tabs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.card{background:var(--card);border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:var(--sh)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cols{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+#list{display:flex;flex-direction:column;gap:8px}
+.game{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;padding:10px 12px;background:var(--card);border-radius:16px;font-weight:400;box-shadow:var(--sh);border:2px solid transparent}
+.game[aria-selected=true]{border-color:var(--acc)}
+.game b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.res{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;font-weight:700;background:var(--fill)}
+.res.W{background:var(--goodbg);color:var(--good)}.res.L{background:var(--badbg);color:var(--bad)}
+.hab{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+h2+.hab{border-top:0;padding-top:4px}
+.hab>b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:14px;background:var(--fill)}
+.hab>.ok{background:var(--goodbg);color:var(--good)}.hab>.ko{background:var(--badbg);color:var(--bad)}.hab>.na{color:var(--mut)}
+.focus{background:var(--hero);color:#fff;box-shadow:none}.focus h2{font-size:26px}
+.err{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+h2+.err{border-top:0;padding-top:4px}
+.tag{display:inline-block;border-radius:8px;padding:3px 10px;font-size:13px;font-weight:600;background:var(--badbg);color:var(--bad);margin-bottom:8px}
+.tag.w{background:var(--warnbg);color:var(--warn)}
+svg.bd{width:100%;max-width:320px;display:block;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:10px;border-top:1px solid var(--line);white-space:nowrap}th{color:var(--mut);font-weight:600;border-top:0}
+.tw{overflow-x:auto}
+.day{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:16px 0;border-top:1px solid var(--line);cursor:pointer}
+.day:first-child{border-top:0}
+.day input{width:24px;height:24px;min-height:0;margin:0;accent-color:var(--btn)}
+.day.done{opacity:.62}
+ul{margin:4px 0 12px;padding-left:20px}li{margin:4px 0}
+.passi{display:flex;gap:6px;margin-bottom:12px}.passi i{flex:1;height:6px;border-radius:3px;background:var(--fill)}.passi i.si{background:var(--btn)}.passi i.no{background:var(--bad)}.passi i.ora{background:var(--mut)}
+.ex{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:28px;align-items:start}
+.pb{position:relative;width:100%;max-width:460px}.pb svg.bd{max-width:none}
+.cas{position:absolute;inset:0;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);touch-action:manipulation}
+.cas button{background:none;border-radius:0;padding:0;min-width:0;min-height:0;transition:none}.cas button:active{transform:none}.cas button:disabled{cursor:default}
+.cas button.sel{background:rgba(255,235,60,.5)}.cas button.to{background:radial-gradient(circle,rgba(20,30,10,.38) 0 17%,transparent 19%)}
+.cas button:focus-visible{outline:3px solid #1f5fae;outline-offset:-3px}
+footer{color:var(--mut);font-size:13px;margin-top:28px}
+@media(max-width:760px){
+main{padding:max(20px,env(safe-area-inset-top)) 16px calc(100px + env(safe-area-inset-bottom))}
+.cols,.err,.ex{grid-template-columns:minmax(0,1fr)}.ex{gap:18px}
+.card{padding:18px}
+nav.tabs{position:fixed;top:auto;bottom:0;left:0;right:0;max-width:none;margin:0;border-radius:0;border-width:1px 0 0;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+nav.tabs button{flex-direction:column;gap:2px;font-size:12px;padding:6px 2px}nav.tabs svg{width:24px;height:24px}
+nav.tabs button[aria-selected=true]{background:none;color:var(--acc)}
+#list{flex-direction:row;overflow-x:auto;margin:0 -16px;padding:2px 16px 10px;scroll-snap-type:x proximity;scroll-padding-left:16px;scrollbar-width:none}
+.game{flex:0 0 236px;scroll-snap-align:start}
+svg.bd{max-width:none}
+.utente{width:100%}.utente input{flex:1;min-width:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<header>
-  <div><h1>Coach Abitudini</h1><span class="mut sm">Regole di Building Habits, livello 1 (fino a 700). Niente mosse da motore.</span></div>
-  <div class="row" role="tablist">
-    <button role="tab" data-tab="partite" aria-selected="true">Partite</button>
-    <button role="tab" data-tab="esercizi" aria-selected="false">Esercizi</button>
-    <button role="tab" data-tab="andamento" aria-selected="false">Andamento</button>
-    <button role="tab" data-tab="programma" aria-selected="false">Programma</button>
-  </div>
+<header class="top">
+  <h1>Coach Abitudini</h1>
+  <p class="mut" style="margin:0">Le tue partite, lette con le regole di Building Habits. Niente mosse da motore.</p>
 </header>
+<nav class="tabs" role="tablist" aria-label="Sezioni">
+  <button role="tab" data-tab="partite" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 12h18M12 3v18"/></svg>Partite</button>
+  <button role="tab" data-tab="esercizi" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Esercizi</button>
+  <button role="tab" data-tab="andamento" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V13M12 20V4M20 20V9"/></svg>Andamento</button>
+  <button role="tab" data-tab="programma" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Programma</button>
+</nav>
 
 <section id="partite">
   <div class="card row">
-    <label class="row">Utente chess.com <input id="user" size="14" autocomplete="off" spellcheck="false"></label>
+    <label class="row utente">Utente chess.com <input id="user" size="14" autocapitalize="none" autocomplete="off" spellcheck="false"></label>
     <button class="pri" id="load">Carica partite</button>
     <span id="status" class="mut sm" role="status"></span>
     <details style="flex-basis:100%"><summary>La partita non compare? Incolla il PGN</summary>
@@ -78,6 +113,7 @@ ul{margin:4px 0 8px;padding-left:20px}
 <section id="esercizi" hidden></section>
 <section id="andamento" hidden></section>
 <section id="programma" hidden></section>
+<footer>Progetto personale ispirato a Building Habits di ChessBrah. Non affiliato a ChessBrah, Chess.com o Lichess. I dati restano su questo dispositivo.</footer>
 </main>
 
 <script>
@@ -223,9 +259,15 @@ function pick(s,L,V,best,white,no,mateOnly){if(!L.length)return null;V=V||new Ma
 /* ---------- Interfaccia ---------- */
 const $=x=>document.getElementById(x),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('coach.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('coach.'+k,JSON.stringify(v))}catch{}}};
-const GL={p:'<path d="M20 17l8 13H12z"/><circle cx="20" cy="13" r="5.5"/><path d="M10 30h20v4H10z"/>',r:'<path d="M11 7h4v3h3V7h4v3h3V7h4v8l-3 3v9l3 3H11l3-3v-9l-3-3z"/><path d="M9 30h22v4H9z"/>',b:'<circle cx="20" cy="7" r="2.6"/><path d="M20 9c8 5 9 12 4 18h-8c-5-6-4-13 4-18z"/><path d="M20 14v8M16.500 18h7" fill="none"/><path d="M11 30l4-3h10l4 3v4H11z"/>',n:'<path d="M12 30c0-7 7-8 7-13l-6 4-4-4 7-8 1-4 4 3c8 1 11 9 10 22z"/><path d="M10 30h22v4H10z"/><circle cx="19" cy="12" r=".8"/>',q:'<path d="M7 11l6 7 1-11 6 9 6-9 1 11 6-7-4 18H11z"/><path d="M10 30h20v4H10z"/>',k:'<path d="M18.500 3h3v3h3v3h-3v5h-3V9h-3V6h3z"/><path d="M20 15c3-5 13-4 11 4-1 4-4 6-5 10H14c-1-4-4-6-5-10-2-8 8-9 11-4z"/><path d="M10 30h20v4H10z"/>'};
+/* Pezzi di Colin M.L. Burnett (Wikimedia Commons, licenza BSD). "in" = linee interne */
+const GL={p:'<path d="M22.5 9c-2.210 0-4 1.790-4 4 0 .89.290 1.710.780 2.380C17.330 16.500 16 18.590 16 21c0 2.030.940 3.840 2.410 5.030-3 1.060-7.410 5.550-7.410 13.470h23c0-7.920-4.410-12.410-7.410-13.470 1.470-1.190 2.410-3 2.410-5.030 0-2.410-1.330-4.500-3.280-5.620.490-.67.780-1.490.780-2.380 0-2.210-1.790-4-4-4z"/>',
+r:'<path d="M9 39h27v-3H9zM12 36v-4h21v4zM11 14V9h4v2h5V9h5v2h5V9h4v5l-3 3H14zM14 17h17v12.500H14zM14 29.500h17l1.500 2.500h-20z"/><path class="in" d="M14 17h17M14 29.500h17M12.500 32h20M12 36h21"/>',
+n:'<path d="M22 10c10.500 1 16.500 8 16 29H15c0-9 10-6.500 8-21"/><path d="M24 18c.380 2.910-5.550 7.370-8 9-3 2-2.820 4.340-5 4-1.040-.94 1.410-3.040 0-3-1 0 .19 1.230-1 2-1 0-4 1-4-4 0-2 6-12 6-12s1.890-1.900 2-3.500c-.73-1-.5-2-.5-3 1-1 3 2.500 3 2.500h2s.780-2 2.500-3c1 0 1 3 1 3"/><circle class="in" cx="9" cy="25.500" r=".6"/><circle class="in" cx="14.800" cy="15.600" r="1"/>',
+b:'<path d="M9 36c3.390-.97 10.110.430 13.500-2 3.390 2.430 10.110 1.030 13.500 2 0 0 1.650.540 3 2-.68.970-1.650.990-3 .5-3.390-.97-10.110.460-13.500-1-3.390 1.460-10.110.030-13.500 1-1.350.490-2.320.470-3-.5 1.350-1.940 3-2 3-2z"/><path d="M15 32c2.500 2.500 12.500 2.500 15 0 .5-1.500 0-2 0-2 0-2.500-2.500-4-2.500-4 5.500-1.500 6-11.500-5-15.500-11 4-10.500 14-5 15.500 0 0-2.500 1.500-2.500 4 0 0-.5.5 0 2z"/><circle cx="22.500" cy="8" r="2.500"/><path class="in" d="M17.500 26h10M15 30h15M22.500 15.500v5M20 18h5"/>',
+q:'<path d="M9 26c8.500-1.500 21-1.500 27 0l2.500-12.500L31 25l-.3-14.100-5.200 13.600-3-14.500-3 14.500-5.200-13.600L14 25 6.500 13.500z"/><path d="M9 26c0 2 1.500 2 2.500 4 1 1.500 1 1 .5 3.500-1.500 1-1.500 2.500-1.500 2.500-1.500 1.500.5 2.500.5 2.500 6.500 1 16.500 1 23 0 0 0 1.500-1 0-2.500 0 0 .5-1.500-1-2.500-.5-2.500-.5-2 .5-3.500 1-2 2.500-2 2.500-4-8.500-1.500-18.500-1.500-27 0z"/><circle cx="6" cy="12" r="2.500"/><circle cx="14" cy="9" r="2.500"/><circle cx="22.500" cy="8" r="2.500"/><circle cx="31" cy="9" r="2.500"/><circle cx="39" cy="12" r="2.500"/><path class="in" d="M11.500 30c3.500-1 18.500-1 22 0M12 33.500c6-1 15-1 21 0"/>',
+k:'<path d="M22.500 11.630V6M20 8h5" stroke-width="2.200"/><path d="M22.500 25s4.500-7.500 3-10.500c0 0-1-2.500-3-2.500s-3 2.500-3 2.500c-1.500 3 3 10.500 3 10.500"/><path d="M11.500 37c5.500 3.500 15.500 3.500 21 0v-7s9-4.500 6-10.500c-4-6.500-13.500-3.500-16 4V27v-3.500c-3.500-7.500-13-10.500-16-4-3 6 5 10 5 10z"/><path class="in" d="M11.500 30c5.500-3 15.500-3 21 0M11.500 33.500c5.500-3 15.500-3 21 0"/>'};
 function board(s,white,arrows){const X=i=>(white?F(i):7-F(i))*40,Y=i=>(white?7-R(i):R(i))*40;let o='<svg class="bd" viewBox="0 0 320 320" role="img" aria-label="Posizione prima della mossa">';
-  for(let i=0;i<64;i++){o+=`<rect x="${X(i)}" y="${Y(i)}" width="40" height="40" fill="var(--${(F(i)+R(i))%2?'l':'d'})"/>`;const p=s.b[i];if(p)o+=`<g transform="translate(${X(i)} ${Y(i)})" fill="${isW(p)?'#fff':'#2b2b2b'}" stroke="${isW(p)?'#222':'#e6e6e6'}" stroke-width="${isW(p)?1.4:.8}" stroke-linejoin="round">${GL[ty(p)]}</g>`}
+  for(let i=0;i<64;i++){o+=`<rect x="${X(i)}" y="${Y(i)}" width="40" height="40" fill="var(--${(F(i)+R(i))%2?'l':'d'})"/>`;const p=s.b[i];if(p){const w=isW(p);o+=`<g transform="translate(${X(i)} ${Y(i)}) scale(.889)" fill="${w?'#fff':'#4a4744'}" stroke="${w?'#2f2d2a':'#141210'}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${GL[ty(p)].replace(/class="in"/g,`fill="none" stroke="${w?'#2f2d2a':'#e9e6e1'}"`)}</g>`}}
   for(let k=0;k<8;k++)o+=`<text x="${k*40+3}" y="317" font-size="9" fill="#222">${'abcdefgh'[white?k:7-k]}</text><text x="312" y="${k*40+10}" font-size="9" fill="#222">${white?8-k:k+1}</text>`;
   for(const[m,c]of arrows)if(m){const x1=X(m.f)+20,y1=Y(m.f)+20,x2=X(m.t)+20,y2=Y(m.t)+20,a=Math.atan2(y2-y1,x2-x1),ex=x2-Math.cos(a)*10,ey=y2-Math.sin(a)*10,p=(d,l)=>`${ex+Math.cos(a+d)*l},${ey+Math.sin(a+d)*l}`;o+=`<g stroke="${c}" fill="${c}" opacity=".85"><line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" stroke-width="6" stroke-linecap="round"/><polygon points="${p(0,10)} ${p(2.2,11)} ${p(-2.2,11)}"/></g>`}
   return o+'</svg>'}
@@ -252,7 +294,7 @@ function show(r){const f=focusOf(r),big=r.errs.filter(e=>e.k!=='cambio'),tr=r.er
 let games=[];const cache={};
 const colorOf=(H,u)=>(H.White||'').toLowerCase()===u?true:(H.Black||'').toLowerCase()===u?false:null;
 function run(g,u){const id=g.url;if(cache[id])return cache[id];const p=parsePgn(g.pgn),r=analyse(p,colorOf(p.H,u));r.id=id;r.t=g.end_time;return cache[id]=r}
-function renderList(u){$('list').innerHTML=games.map((g,i)=>{const w=g.white.username.toLowerCase()===u,m=w?g.white:g.black,o=w?g.black:g.white,k=m.result==='win'?'W':o.result==='win'?'L':'D';return`<button class="game" data-i="${i}" aria-selected="false"><b class="${k}">${{W:'Vinta',L:'Persa',D:'Patta'}[k]}</b> contro ${esc(o.username)}<br><span class="sm mut">${new Date(g.end_time*1000).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}, ${w?'Bianco':'Nero'}, ${m.rating}</span></button>`}).join('')}
+function renderList(u){$('list').innerHTML=games.map((g,i)=>{const w=g.white.username.toLowerCase()===u,m=w?g.white:g.black,o=w?g.black:g.white,k=m.result==='win'?'W':o.result==='win'?'L':'D';return`<button class="game" data-i="${i}" aria-selected="false"><span class="res ${k}" role="img" aria-label="${{W:'Vinta',L:'Persa',D:'Patta'}[k]}">${{W:'V',L:'P',D:'=' }[k]}</span><span style="min-width:0"><b>${esc(o.username)}</b><span class="sm mut">${new Date(g.end_time*1000).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}, ${w?'Bianco':'Nero'}, ${m.rating}</span></span></button>`}).join('')}
 let busy=false,loadedFor='';
 const ora=()=>new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
 async function fetchGames(u){const a=await fetch('https://api.chess.com/pub/player/'+encodeURIComponent(u)+'/games/archives',{cache:'no-store'});if(!a.ok)throw Error(a.status===404?'Utente non trovato.':'Chess.com non risponde ('+a.status+').');
@@ -312,13 +354,13 @@ async function esercizi(){const el=$('esercizi'),u=exU();if(exBusy)return;exBusy
 function apri(){const u=exU(),pool=store.get('ex.'+u,{}),d=store.get('exday.'+u,{ids:[],res:{}}),id=d.ids.find(i=>!(i in d.res)&&pool[i]);X=id?{x:pool[id],s:fromFen(pool[id].fen),sel:null,tries:0,st:'gioca',msg:'',n:d.ids.indexOf(id)+1,tot:d.ids.length}:null;disegna()}
 function segna(ok){const u=exU(),pool=store.get('ex.'+u,{}),d=store.get('exday.'+u,{ids:[],res:{}}),x=pool[X.x.id];if(!x||x.id in d.res)return;d.res[x.id]=ok;x.n++;x.box=ok?Math.min(x.box+1,ATTESA.length-1):0;x.due=giorno(ATTESA[ok?x.box:0]);store.set('ex.'+u,pool);store.set('exday.'+u,d)}
 function disegna(){const el=$('esercizi'),u=exU(),d=store.get('exday.'+u,{ids:[],res:{}}),fin=FINALI[Math.floor(Date.now()/864e5)%FINALI.length];
-  const extra=u?`<div class="card"><h2>Se hai altri 5 minuti: un finale</h2><p>${fin[2]}</p><p><a target="_blank" rel="noopener" href="https://lichess.org/?fen=${fin[1].replace(/ /g,'_')}#ai">Giocalo su Lichess</a></p><p class="sm mut">Scegli Illimitato, Forza 3, Lato ${fin[0]}. Domani ne trovi un altro.</p></div>`:'';
+  const extra=u?`<div class="card"><h2>Se hai altri 5 minuti: un finale</h2><p>${fin[2]}</p><p><a class="pri" target="_blank" rel="noopener" href="https://lichess.org/?fen=${fin[1].replace(/ /g,'_')}#ai">Giocalo su Lichess</a></p><p class="sm mut">Scegli Illimitato, Forza 3, Lato ${fin[0]}. Domani ne trovi un altro.</p></div>`:'';
   if(!X){const v=Object.values(d.res),g=v.filter(Boolean).length;el.innerHTML=(d.ids.length?`<div class="card focus"><h2>Esercizi di oggi finiti</h2><p style="margin:0">${g} su ${v.length} al primo tentativo. Quelli sbagliati tornano domani, gli altri fra qualche giorno.</p></div>`:'<div class="card">Nessun esercizio per oggi. Carica le partite nella scheda Partite.</div>')+extra;return}
   const{x,s,st}=X,white=s.w,fr=(a,c)=>a?[{f:a[0],t:a[1]},c]:[null,c],bs=st==='gioca'?s:st==='soluzione'?s:X.dopo;
   const ar=st==='gioca'?[fr(x.pv,'#3a78c2')]:st==='soluzione'?[fr(x.alt,'#1f8a4c')]:st==='male'&&X.re?[[X.re,'#c8372b']]:[[X.m,st==='bene'?'#1f8a4c':'#c8372b']];
   const L=st==='gioca'?moves(s):[],cas=[];for(let r=0;r<8;r++)for(let c=0;c<8;c++){const i=white?sq(c,7-r):sq(7-c,r),p=bs.b[i],to=X.sel!==null&&L.some(m=>m.f===X.sel&&m.t===i);cas.push(`<button data-c="${i}" class="${X.sel===i?'sel':''}${to?' to':''}" aria-label="${nm(i)}${p?' '+NOME[ty(p)]+(isW(p)?' bianco':' nero'):''}${to?', mossa possibile':''}"${st==='gioca'?'':' disabled'}></button>`)}
   const alt=moves(s).find(m=>m.f===x.alt[0]&&m.t===x.alt[1]),fine=st==='bene'||st==='soluzione';
-  el.innerHTML=`<div class="card"><p class="sm mut">Esercizio ${X.n} di ${X.tot}, contro ${esc(x.opp)} il ${esc(x.data)}</p><div class="ex"><div class="pb">${board(bs,white,ar)}<div class="cas">${cas.join('')}</div></div><div>
+  el.innerHTML=`<div class="card"><div class="passi" aria-hidden="true">${d.ids.map((i,n)=>`<i class="${i in d.res?(d.res[i]?'si':'no'):n===X.n-1?'ora':''}"></i>`).join('')}</div><p class="sm mut">Esercizio ${X.n} di ${X.tot}, contro ${esc(x.opp)} il ${esc(x.data)}</p><div class="ex"><div class="pb">${board(bs,white,ar)}<div class="cas">${cas.join('')}</div></div><div>
     <h2>${st==='gioca'?'Tocca a te, con il '+(white?'Bianco':'Nero'):st==='bene'?'Giusto':st==='male'?'Non ancora':'Una soluzione: '+esc(san(s,alt))}</h2>
     <div role="status">${st==='gioca'?`<p>${x.pv?'La freccia blu è la sua ultima mossa. ':''}Prima di muovere chiediti:</p><ul><li>Cosa attacca adesso?</li><li>Se vado lì, chi mi prende?</li></ul>`:`<p>${esc(X.msg)}</p>`}</div>
     ${X.aiuto&&st==='gioca'?`<p><b>Regola:</b> ${esc(x.rule)}</p>`:''}
