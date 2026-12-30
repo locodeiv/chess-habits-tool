@@ -75,7 +75,7 @@ Tutto il tool è in `index.html`, HTML e JavaScript senza librerie: per provarlo
 
 - Metodo: [Building Habits V2](https://www.youtube.com/playlist?list=PLUjxDD7HNNThwCNW3f36RZcMxPwQIjYae) di ChessBrah. Questo è un progetto personale **non affiliato** a ChessBrah, Chess.com o Lichess: per imparare il metodo, guarda i loro video.
 - Regole per livello: i quattro regolamenti della serie originale, raccolti negli [appunti di lavantien](https://www.chess.com/blog/lavantien/my-study-notes-extracted-from-chessbrahs-building-habits-and-bullet-habits-series) su chess.com e da [The Chess Journal](https://www.chessjournal.com/chessbrah-habits/).
-- Tattiche: [raccolta pubblica di Lichess](https://database.lichess.org/#puzzles), licenza CC0, ricontrollate con Stockfish. Le posizioni posizionali e quelle con un pezzo da salvare sono di questo progetto.
+- Tattiche: [raccolta pubblica di Lichess](https://database.lichess.org/#puzzles), licenza CC0, ricontrollate con Stockfish. Le posizioni posizionali e quelle con un pezzo da salvare vengono dalle [partite vere dello stesso archivio](https://database.lichess.org/#standard_games).
 - Lezioni interattive: [Lichess Practice](https://lichess.org/practice).
 - Carattere: Inter, caricato da Google Fonts.
 - Motore dell'analisi completa: [Stockfish.js](https://github.com/nmrugg/stockfish.js) 10, licenza GPL, versione WebAssembly [di Niklas Fiekas](https://github.com/niklasf/stockfish.js), caricata da cdnjs e controllata con la sua impronta. Gira nel browser e, dopo il primo uso, anche senza connessione.
