@@ -28,7 +28,7 @@ Alcune regole valgono solo ai livelli bassi e poi spariscono, per esempio "cambi
 | Sezione | A cosa serve |
 | --- | --- |
 | **Partite** | Le ultime 20 partite, con le abitudini rispettate e quelle saltate |
-| **Esercizi** | 5 posizioni al giorno prese dai tuoi errori, da rigiocare. Quelle sbagliate tornano il giorno dopo. In più, un finale da giocare contro il motore |
+| **Esercizi** | 5 posizioni al giorno prese dai tuoi errori, da rigiocare. Prima di muovere rispondi a una domanda: cosa può prendere lui? Quelle sbagliate tornano il giorno dopo. In più, un finale da giocare contro il motore |
 | **Andamento** | Il grafico del tuo Elo e quanti pezzi lasci in presa a partita, il numero che dipende da te |
 | **Programma** | Regole, video, lezioni di Lichess e due settimane guidate per ogni livello |
 
