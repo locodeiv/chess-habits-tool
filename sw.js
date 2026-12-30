@@ -1,6 +1,6 @@
 /* Prima la rete, cosi' gli aggiornamenti arrivano subito. La copia salvata serve solo senza connessione. */
-const COPIA = 'chess-habits-1';
-const BASE = ['./', 'manifest.webmanifest', 'icon.png', 'icon-192.png', 'icon-512.png'];
+const COPIA = 'chess-habits-2';
+const BASE = ['./', 'manifest.webmanifest', 'icon.png?v=2', 'icon-192.png?v=2', 'icon-512.png?v=2'];
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(COPIA).then(c => c.addAll(BASE)));
