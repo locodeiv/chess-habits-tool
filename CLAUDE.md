@@ -22,6 +22,7 @@ GitHub Pages pubblica da `main`: ciò che arriva lì va online in un paio di min
 - Andamento: una frase "Dove sbagli di più" (apertura, mediogioco, finale), calcolata sugli errori rispetto alle mosse giocate in ogni fase. Niente percentuali.
 - Frecce come chess.com: arancione = mossa consigliata, rosso = risposta dell'avversario, caselle gialle = mossa giocata. Il Cavallo va a L.
 - Menu in alto, fisso, con quattro schede. Obiettivo di 5 partite in una riga sola, con sotto in piccolo la domanda da farsi mentre si gioca ("Chiediti: cosa può prendere?").
+- Sul telefono i pezzi si muovono solo toccando: strisciare sulla scacchiera fa scorrere la pagina. Si trascinano solo col mouse.
 - Barra delle mosse: linea sottile, cursore tondo, punti solo sulle mosse da rivedere.
 - La partita si apre sempre dalla prima mossa.
 - Sugli errori la risposta resta coperta finché non viene chiesta.
@@ -42,7 +43,7 @@ GitHub Pages pubblica da `main`: ciò che arriva lì va online in un paio di min
 - Contano le abitudini del livello, non la mossa migliore del motore. Stockfish serve da controllo: nessun consiglio deve perdere materiale.
 - Fino a 1550: e4, Cf3, Cc3, Ac4, arrocco, d3. Col Nero e5 contro e4, d5 contro d4. Cambi alla pari sempre, pezzi gratis sempre, niente gambetti.
 - RPM = mossa di pedone a caso, quando non c'è niente di urgente.
-- L'avversario simulato (`scegliU`, `caldo`) è tarato su partite vere intorno a 600. Se cambi motore o numero di nodi, va ricontrollato. Le prime mosse vengono da partite vere (`APERTURE`, `USUALI`): nelle prime 10 la perdita media deve restare intorno a 6 punti di probabilità di vittoria.
+- L'avversario simulato (`scegliU`, `caldo`) è tarato su partite vere intorno a 600. Se cambi motore o numero di nodi, va ricontrollato. Le prime mosse vengono da partite vere (`APERTURE`, `USUALI`): nelle prime 10 la perdita media deve restare intorno a 6 punti di probabilità di vittoria. Dopo la 10 (`UMANO`) non deve lasciare pezzi più spesso delle persone: nelle posizioni vere succede in circa il 10% delle mosse.
 
 ## Attenzione
 

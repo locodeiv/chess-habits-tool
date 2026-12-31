@@ -96,7 +96,7 @@ ul{margin:4px 0 14px;padding-left:20px}li{margin:5px 0}
 .cas button,.cas button:hover{background:none;border-radius:0;padding:0;min-height:0;transform:none}.cas button:disabled{cursor:default}
 .trascina .cas button.sel{background:rgba(255,255,51,.5)}.cas button.to{background:radial-gradient(circle closest-side,rgba(0,0,0,.2) 0 33%,transparent 35%)}.cas button.pr{background:radial-gradient(circle closest-side,transparent 0 79%,rgba(0,0,0,.2) 81% 98%,transparent 100%)}
 .cas button:focus-visible{outline:3px solid var(--k);outline-offset:-3px}
-.cas{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.cas button.mio{touch-action:none;cursor:grab}.cas button.sug{box-shadow:inset 0 0 0 4px #ffaa00}.cas button.sopra{box-shadow:inset 0 0 0 4px #fff}
+.cas{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.cas button.mio{cursor:grab}.cas button.sug{box-shadow:inset 0 0 0 4px #ffaa00}.cas button.sopra{box-shadow:inset 0 0 0 4px #fff}
 .fantasma{position:fixed;z-index:9;left:0;top:0;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}body.trascina,body.trascina *{cursor:grabbing!important}
 .tag.ok{background:var(--c)}.tag.me{background:var(--y)}
 button:disabled{opacity:.4;cursor:default}
@@ -774,11 +774,12 @@ const campo=el=>el.closest('#rigioca')?G&&G.st==='gioca'?{s:G.s,scegli:i=>{G.sel
 function lasciaTR(){if(!TR)return;const t=TR;TR=null;if(t.fan){t.fan.remove();t.orig.style.opacity='';document.body.classList.remove('trascina');t.cas.querySelectorAll('.sopra').forEach(b=>b.classList.remove('sopra'))}return t}
 function sotto(t,e){const r=t.cas.getBoundingClientRect(),c=Math.floor((e.clientX-r.left)/r.width*8),y=Math.floor((e.clientY-r.top)/r.height*8);return c>=0&&c<8&&y>=0&&y<8?t.cas.children[y*8+c]:null}
 document.addEventListener('pointerdown',e=>{if(TR){if(e.pointerId!==TR.id){lasciaTR();const c=campo(document.querySelector('.cas .mio')||document.body);if(c)c.disegna()}return}
-  const b=e.target.closest&&e.target.closest('.cas .mio');if(!b||e.button||!e.isPrimary)return;const c=campo(b);if(c)TR={id:e.pointerId,b,cas:b.parentNode,c,x:e.clientX,y:e.clientY,da:+b.dataset.c}});
+  const b=e.target.closest&&e.target.closest('.cas .mio');/* si trascina solo col mouse: col dito si tocca, e strisciare fa scorrere la pagina */
+  if(!b||e.button||!e.isPrimary||e.pointerType!=='mouse')return;const c=campo(b);if(c)TR={id:e.pointerId,b,cas:b.parentNode,c,x:e.clientX,y:e.clientY,da:+b.dataset.c}});
 document.addEventListener('pointermove',e=>{const t=TR;if(!t||e.pointerId!==t.id)return;if(!t.cas.isConnected){lasciaTR();return}
   if(!t.fan){if(Math.hypot(e.clientX-t.x,e.clientY-t.y)<6)return;const g=t.cas.parentNode.querySelector(`[data-p="${t.da}"]`);if(!g){TR=null;return}
-    const lato=t.b.getBoundingClientRect().width*(e.pointerType==='touch'?1.7:1.15),v=document.createElementNS('http://www.w3.org/2000/svg','svg'),k=g.cloneNode(true);k.removeAttribute('transform');k.removeAttribute('data-p');v.setAttribute('viewBox','0 0 45 45');v.setAttribute('width',lato);v.setAttribute('height',lato);v.setAttribute('class','fantasma');v.append(k);document.body.append(v);
-    t.fan=v;t.orig=g;t.lato=lato;t.su=e.pointerType==='touch'?lato*.75:lato/2;g.style.opacity='.3';document.body.classList.add('trascina');
+    const lato=t.b.getBoundingClientRect().width*1.15,v=document.createElementNS('http://www.w3.org/2000/svg','svg'),k=g.cloneNode(true);k.removeAttribute('transform');k.removeAttribute('data-p');v.setAttribute('viewBox','0 0 45 45');v.setAttribute('width',lato);v.setAttribute('height',lato);v.setAttribute('class','fantasma');v.append(k);document.body.append(v);
+    t.fan=v;t.orig=g;t.lato=lato;t.su=lato/2;g.style.opacity='.3';document.body.classList.add('trascina');
     const L=moves(t.c.s).filter(m=>m.f===t.da);t.cas.querySelectorAll('button').forEach(b=>{b.classList.remove('sel','sug');const m=L.find(m=>m.t===+b.dataset.c);b.classList.toggle('to',!!m);b.classList.toggle('pr',!!m&&!!t.c.s.b[m.t])});const sc=t.cas.parentNode.querySelector('.sc');if(sc)sc.remove();t.b.classList.add('sel')}
   t.fan.style.transform=`translate(${e.clientX-t.lato/2}px,${e.clientY-t.su}px)`;const o=sotto(t,e);t.cas.querySelectorAll('.sopra').forEach(b=>b!==o&&b.classList.remove('sopra'));if(o)o.classList.add('sopra')});
 document.addEventListener('pointerup',e=>{if(!TR||e.pointerId!==TR.id)return;const t=lasciaTR();if(!t.fan||!t.cas.isConnected)return;fermaClic=Date.now();const o=sotto(t,e),a=o?+o.dataset.c:-1;
@@ -826,7 +827,9 @@ let apV=null,usV=null;const chiaveA=s=>{const f=toFen(s).split(' '),t=f[0]+' '+f
 /* Una mossa d'apertura vera, a sorte secondo quanto si gioca. Il motore scarta solo quelle che rovinano la partita */
 function apertura10(s,no,e,tutte){if(no>10)return null;apV??=new Map(APERTURE.split(' ').map(x=>x.split(':')));const r=apV.get(chiaveA(s));if(!r)return null;const L=moves(s),top=tutte&&Math.max(...Object.values(tutte)),C=r.match(/.{8}/g).map(x=>[L.find(m=>uci(m)===x.slice(0,4)),+x[3+livDi(e)]]).filter(([m,p])=>m&&p&&(!tutte||uci(m)in tutte&&vin(top)-vin(tutte[uci(m)])<=15));let x=Math.random()*C.reduce((a,c)=>a+c[1],0);for(const[m,p]of C)if((x-=p)<=0)return m;return null}
 const usuale=(s,m)=>{usV??=new Map(USUALI.split(' ').map(x=>[x.slice(0,-1),2**(+x.at(-1)-9)]));const c=i=>nm(s.w?i:i^56);return usV.get(ty(s.b[m.f])+(m.cap?'x':'')+c(m.f)+c(m.t))??(m.cap?.05:.004)};
-function scegliU(s,no,ult,tutte,e){const L=moves(s).filter(m=>uci(m) in tutte),mt=mates(s);if(!L.length)return null;if(mt.length&&Math.random()<Math.min(1,.7+(e-500)/3000))return mt[0];
+/* Dopo la mossa 10 le persone guardano prima i pezzi: "pezzi" = quanto pesa perderli (piu' basso = piu' attento), poi quanto piace prendere e riprendere, e "piccoli" = piccole imprecisioni. Tarato su circa 2.900 posizioni vere */
+const UMANO={pezzi:1.6,prende:2,riprende:2,piccoli:2};
+function scegliU(s,no,ult,tutte,e,sua){const L=moves(s).filter(m=>uci(m) in tutte),mt=mates(s);if(!L.length)return null;if(mt.length&&Math.random()<Math.min(1,.7+(e-500)/3000))return mt[0];
   const w=s.w,don=s.b.includes('Q')||s.b.includes('q');let C=mt.length&&L.length>mt.length?L.filter(m=>!mt.some(x=>uci(x)===uci(m))):L;const top=Math.max(...C.map(m=>tutte[uci(m)])),T=no<=10?Math.max(Math.random()<.07*Math.exp(-(e-600)/700)?40:0,caldo(e)*(1+Math.min(1,Math.exp(-(e-600)/900)))):caldo(e);
   /* quando sta vincendo di molto, almeno non regala i pezzi */
   if(top>=900){const V=C.map(m=>prof(s,m)),b=Math.max(...V);C=C.filter((_,i)=>V[i]>=b-1)}
@@ -835,13 +838,14 @@ function scegliU(s,no,ult,tutte,e){const L=moves(s).filter(m=>uci(m) in tutte),m
   if(no<=10&&!inCheck(s)){const N=C.filter(m=>m.cap||m.pr||tutte[uci(m)]===top||usuale(s,m)>=.05);if(N.length>2)C=N}
   /* a parita' di valore, le mosse che una persona gioca piu' volentieri */
   const gusto=m=>{const t=ty(s.b[m.f]),f=F(m.t),hr=w?R(m.f):7-R(m.f);let g=1;if(m.pr&&m.pr!=='q')g*=.03;if(no<=10&&!m.pr)return usuale(s,m)*(ult&&m.f===ult.t&&m.t===ult.f?.2:1);if(m.ca)g*=4;if(m.cap)g*=1.8;if('nb'.includes(t)&&hr===0)g*=f===0||f===7?.8:2.5;if(no<=12){if(t==='p')g*=f===3||f===4?2:f===0||f===7?.5:.8;if(t==='q'||t==='r')g*=.5}if(t==='k'&&!m.ca&&don)g*=.3;if(ult&&m.f===ult.t&&m.t===ult.f)g*=.2;return g};
-  const P=C.map(m=>gusto(m)*Math.exp(-(vin(top)-vin(tutte[uci(m)]))/T));let x=Math.random()*P.reduce((a,b)=>a+b,0);for(let i=0;i<C.length;i++)if((x-=P[i])<=0)return C[i];return C[0]}
+  let mano=()=>1;if(no>10){const V=new Map(C.map(m=>[m,-q(make(s,m),-99,99,DEPTH)])),b=Math.max(...V.values()),k=UMANO.pezzi*Math.exp(-(e-600)/2500);mano=m=>Math.exp(-Math.min(6,b-V.get(m))/k)*(m.cap?UMANO.prende*(sua&&m.t===sua.t?UMANO.riprende:1):1)}
+  const P=C.map(m=>gusto(m)*mano(m)*Math.exp(-(vin(top)-vin(tutte[uci(m)]))/(no>10?T*UMANO.piccoli:T)));let x=Math.random()*P.reduce((a,b)=>a+b,0);for(let i=0;i<C.length;i++)if((x-=P[i])<=0)return C[i];return C[0]}
 async function avversario(g){g.risp=null;const s=g.s,pausa=new Promise(r=>setTimeout(r,650)),trova=v=>moves(s).find(m=>uci(m)===v.b);try{
     if(g.matto){const v=await valuta(s,150);await pausa;g.mio=g.val=-v.c;g.risp=trova(v);return trova(v)}
     const v=await valuta(s,'nodes 20000',20,500);await pausa;g.mio=-v.c;g.risp=trova(v);
     /* in posizioni vinte segue spesso il motore, cosi' sa arrivare al matto */
     if(Math.max(...Object.values(v.tutte))>=900&&Math.random()<.65){const b=await valuta(s,200),m=trova(b);if(m){g.val=-b.c;return m}}
-    const m=apertura10(s,g.no,g.elo,v.tutte)||scegliU(s,g.no,g.ult,v.tutte,g.elo);if(m){g.val=-v.tutte[uci(m)];return m}}catch{g.val=null}return(g.matto?null:apertura10(s,g.no,g.elo))||rispondi(s,g.no,g.ult)}
+    const m=apertura10(s,g.no,g.elo,v.tutte)||scegliU(s,g.no,g.ult,v.tutte,g.elo,g.m);if(m){g.val=-v.tutte[uci(m)];return m}}catch{g.val=null}return(g.matto?null:apertura10(s,g.no,g.elo))||rispondi(s,g.no,g.ult)}
 function indietro(){const x=G.storia.pop();if(!x)return;zitto();Object.assign(G,x,{visti:{...x.visti},st:'gioca',esito:'',sel:null,sug:null,msg:'',dice:null,dopo:null});if(G.hab){G.plies.length=x.np;G.annullate++;G.camb='';if(G.no<=10)G.dieci=false}tavolo();if(G.val===undefined)primaVal(G)}
 const barraL=g=>{if(!conMotore()||g.val===null)return'';const v=g.val,[f,l]=v===undefined?['valuto...',50]:dicePos(Math.abs(v)<500?v-30:v);return`<p class="rigaP"><span><b>Posizione:</b> <span id="fraseG">${f}</span></span></p><div class="forza"><i style="width:${l}%"></i></div><div style="height:12px"></div>`};
 /* Prima valutazione: aggiorna solo la barra, senza ridisegnare la scacchiera sotto il dito */
