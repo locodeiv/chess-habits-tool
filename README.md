@@ -53,6 +53,8 @@ La scacchiera ha colori e segni come su chess.com e sul telefono arriva ai bordi
 
 **Sicura o no?**, subito sotto: 10 mosse giocate davvero in partite vere, cambi compresi. La freccia mostra la mossa e tu dici con un tocco se è sicura o se lascia qualcosa. Poi vedi chi può prendere e perché. Quelle sbagliate tornano dal giorno dopo.
 
+**La lezione della partita**, in Partite, sotto la scacchiera: fino a 3 momenti in cui si poteva giocare meglio, anche senza errori gravi. Prima provi tu, poi vedi la mossa consigliata, il perché e una frase da portare nella prossima partita. Se il motivo non è chiaro, il momento non viene mostrato. Se nella partita ci sono errori in rosso, restano la prima cosa da sistemare.
+
 ## Installarlo come app
 
 - **iPhone:** apri il link in Safari o Chrome, tocca Condividi e poi "Aggiungi alla schermata Home". In Chrome il pulsante Condividi sta accanto all'indirizzo.
