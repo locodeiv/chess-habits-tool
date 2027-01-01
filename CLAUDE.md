@@ -56,7 +56,8 @@ GitHub Pages pubblica da `main`: ciò che arriva lì va online in un paio di min
 - Contano le abitudini del livello, non la mossa migliore del motore. Stockfish serve da controllo: nessun consiglio deve perdere materiale.
 - Fino a 1550: e4, Cf3, Cc3, Ac4, arrocco, d3. Col Nero e5 contro e4, d5 contro d4. Cambi alla pari sempre, pezzi gratis sempre, niente gambetti.
 - RPM = mossa di pedone a caso, quando non c'è niente di urgente.
-- L'avversario simulato (`scegliU`, `caldo`) è tarato su partite vere intorno a 600. Se cambi motore o numero di nodi, va ricontrollato. Le prime mosse vengono da partite vere (`APERTURE`, `USUALI`): nelle prime 10 la perdita media deve restare intorno a 6 punti di probabilità di vittoria. Dopo la 10 (`UMANO`) il confronto si fa con partite rapid di chess.com intorno a 600, non con Lichess: le persone lasciano un pezzo nel 4% circa delle mosse e trovano una mossa buona nel 65%. L'avversario deve stare lì o poco sopra, anche quando è sotto: meglio un po' troppo forte che troppo scarso.
+- Quando si continua una partita (Rigioca, Gioca da qui, Continua la partita) l'avversario è solido (`solido`): mosse vicine alla migliore, mai un pezzo regalato. Controllato su 115 posizioni vere: perdita media circa 1 punto, nessun errore oltre 10.
+- L'avversario simulato (`scegliU`, `caldo`), ora solo nella Partita di abitudini, è tarato su partite vere intorno a 600. Se cambi motore o numero di nodi, va ricontrollato. Le prime mosse vengono da partite vere (`APERTURE`, `USUALI`): nelle prime 10 la perdita media deve restare intorno a 6 punti di probabilità di vittoria. Dopo la 10 (`UMANO`) il confronto si fa con partite rapid di chess.com intorno a 600, non con Lichess: le persone lasciano un pezzo nel 4% circa delle mosse e trovano una mossa buona nel 65%. L'avversario deve stare lì o poco sopra, anche quando è sotto: meglio un po' troppo forte che troppo scarso.
 
 ## Attenzione
 
