@@ -1040,7 +1040,7 @@ function segna(ok,aiuto){const u=exU(),pool=store.get('ex.'+u,{}),d=store.get('e
 /* Il motore riguarda le risposte che sembrano sicure: se lui ha una replica forte, si riprova */
 const controprova=(s,m,r)=>Promise.race([new Promise(f=>setTimeout(()=>f(r),3000)),(async()=>{const n=make(s,m),a=await valuta(s,200),b=await valuta(n,200);return vin(a.c)-vin(-b.c)>15&&b.c>100?{ok:0,msg:'Sembra sicura, ma guarda la sua risposta.',re:moves(n).find(y=>uci(y)===b.b)}:r})().catch(()=>r)]);
 function disegna(){if(TT)return disegnaT();if(SI)return disegnaS();if(LA)return disegnaA();const el=$('esercizi'),u=exU(),d=store.get('exday.'+u,{ids:[],res:{}}),fin=FINALI[Math.floor(Date.now()/864e5)%FINALI.length],mt=store.get('matti.'+u,{});
-  const alleni=`<p>Se hai altri 5 minuti: dai matto in 3 minuti.</p>${Object.keys(MATTI).map(k=>`<button class="riga" data-q="${k}"><span><b>${MATTI[k][0]}</b></span><em>${mt[k]?'✓ '+tempo(mt[k]*1000):'Gioca'}</em></button>`).join('')}<button class="riga" data-r="${fin[1]}" data-n="40" data-f="${esc(fin[2])}"><span><b>Il finale di oggi</b></span><em>Gioca</em></button>`,cima=u?`<div class="card tcima">${rigaT()}${rigaH()}${rigaS()}${RIGA_L}${rigaA()}</div>`:`<div class="card tcima">${RIGA_L}${rigaA()}</div>`,extra=!u?'':(X?`<details class="card piega"><summary>Chiudi la partita</summary><div>${alleni}</div></details>`:`<div class="card"><h2>Chiudi la partita</h2>${alleni}</div>`);
+  const alleni=`<p>Se hai altri 5 minuti: dai matto in 3 minuti.</p>${Object.keys(MATTI).map(k=>`<button class="riga" data-q="${k}"><span><b>${MATTI[k][0]}</b></span><em>${mt[k]?'✓ '+tempo(mt[k]*1000):'Gioca'}</em></button>`).join('')}<button class="riga" data-r="${fin[1]}" data-n="40" data-f="${esc(fin[2])}"><span><b>Il finale di oggi</b></span><em>Gioca</em></button>`,cima=u?`<div class="card tcima">${rigaT()}${rigaH()}${rigaS()}${rigaG()}${RIGA_L}${rigaA()}</div>`:`<div class="card tcima">${RIGA_L}${rigaA()}</div>`,extra=!u?'':(X?`<details class="card piega"><summary>Chiudi la partita</summary><div>${alleni}</div></details>`:`<div class="card"><h2>Chiudi la partita</h2>${alleni}</div>`);
   const att=busy&&!games.length?'Sto caricando le tue partite, un attimo...':cerco;if(att){el.innerHTML=cima+`<div class="card" role="status"><p class="sm mut" id="cerco" style="margin:0">${att}</p></div>`;return}
   if(!X){const v=Object.values(d.res),g=v.filter(x=>x===true).length;el.innerHTML=cima+(d.ids.length?`<div class="card focus"><h2>Esercizi di oggi finiti</h2><p style="margin:0">${g} su ${v.length} al primo tentativo. Quelli sbagliati tornano domani, gli altri fra qualche giorno.</p>${d.gua?`<p style="margin:8px 0 0">Cosa può prendere: <b>${Object.values(d.gua).filter(Boolean).length} su ${Object.keys(d.gua).length}</b> visti subito.</p>`:''}</div>`:`<div class="card">${games.length?'Per oggi niente da ripassare. Gioca una partita e torna qui.':'Nessun esercizio per oggi. Carica le partite nella scheda Partite.'}</div>`)+extra;return}
   const{x,s,st}=X,white=s.w,fr=(a,c)=>a?[{f:a[0],t:a[1]},c]:[null,c],gu=st==='guarda',bs=gu||st==='gioca'||st==='soluzione'?s:X.dopo,aiutino=st==='gioca'&&!X.sug&&!(x.id in d.res)?'<p class="sm mut" style="margin-top:10px">Con un suggerimento, l\'esercizio torna domani.</p>':'';
@@ -1053,7 +1053,7 @@ function disegna(){if(TT)return disegnaT();if(SI)return disegnaS();if(LA)return 
     <div role="status">${gu?(X.gMsg?`<p><b>${esc(X.gMsg)}</b></p>`:`<p>Tocca il tuo pezzo che lui può prendere gratis, o guadagnandoci. Se non ce n'è, tocca Niente.</p>`):st==='gioca'?(X.gMsg?`<p>${esc(X.gMsg)}</p><p><b>Ora muovi.</b> Se vado lì, chi mi prende?</p>`:`<p>${x.pv?'Le caselle gialle sono la sua ultima mossa. ':''}Prima di muovere chiediti:</p><ul><li>Cosa attacca adesso?</li>${livello()>1?'<li>Ci sono scacchi, catture o attacchi doppi?</li>':''}<li>Se vado lì, chi mi prende?</li></ul>`)+testoSug(s,X.sug,pv):`<p>${esc(X.msg)}</p>`}</div>
     ${X.aiuto&&st==='gioca'?`<p><b>Regola:</b> ${esc(x.rule)}</p>`:''}
     ${aiutino}${cosa}</div></div></div>`+extra}
-$('esercizi').onclick=async e=>{const a=e.target.closest('[data-a]'),c=e.target.closest('[data-c]');if(TT)return clicT(e);if(SI)return clicS(e);if(LA)return clicA(e);if(a&&a.dataset.a==='apertura'){LA={k:a.dataset.k,z:LEZIONI[a.dataset.k]};passoA(0);$('esercizi').scrollIntoView();return}if(a&&a.dataset.a==='sicura'){apriS();$('esercizi').scrollIntoView();return}if(a&&a.dataset.a==='abitudini')return abitudini();if(a&&a.dataset.a==='tattica'){apriT();$('esercizi').scrollIntoView();return}if(!X||cerco)return;
+$('esercizi').onclick=async e=>{const a=e.target.closest('[data-a]'),c=e.target.closest('[data-c]');if(TT)return clicT(e);if(SI)return clicS(e);if(LA)return clicA(e);if(a&&a.dataset.a==='apertura'){LA={k:a.dataset.k,z:LEZIONI[a.dataset.k]};passoA(0);$('esercizi').scrollIntoView();return}if(a&&a.dataset.a==='gambetti'){apriG();$('esercizi').scrollIntoView();return}if(a&&a.dataset.a==='sicura'){apriS();$('esercizi').scrollIntoView();return}if(a&&a.dataset.a==='abitudini')return abitudini();if(a&&a.dataset.a==='tattica'){apriT();$('esercizi').scrollIntoView();return}if(!X||cerco)return;
   if(a){const k=a.dataset.a;if(k==='avanti'){apri()}else if(k==='niente'){if(X.st==='guarda')guarda(null)}else{if(k==='aiuto')X.aiuto=true;if(k==='riprova'){X.st='gioca';X.sel=null}if(k==='soluzione'){segna(false);X.st='soluzione';X.msg='La freccia arancione mostra una mossa che rispetta le regole.'}disegna()}const b=$('esercizi').querySelector('.pri');if(b)b.focus({preventScroll:true});return}
   if(c&&X.st==='guarda'){const i=+c.dataset.c;if(X.s.b[i]&&isW(X.s.b[i])===X.s.w&&ty(X.s.b[i])!=='k'){guarda(i);const b=$('esercizi').querySelector(`[data-c="${i}"]`);if(b)b.focus({preventScroll:true})}return}
   if(!c||X.st!=='gioca')return;const i=+c.dataset.c,s=X.s,m=X.sel!==null&&moves(s).find(y=>y.f===X.sel&&y.t===i&&(!y.pr||y.pr==='q'));
@@ -2391,29 +2391,27 @@ inchiodatura;4;AjSgJ;5k2/ppbq1p2/4r3/2ppr3/6Q1/2PP2PP/PP2PRK1/5R2 b - -;e6e7 f2f
 inchiodatura;4;AAXqf;r2q1rk1/ppp3p1/1b4Qp/4p2N/3P4/2P5/PP4PP/R4RK1 b - -;f8f1 a1f1 d8g5 h5f6 g5f6 f1f6
 inchiodatura;4;1I3x9;1r3rk1/p5p1/2n5/1ppqp2R/7Q/2PP2P1/PP5P/R5K1 b - -;d5f3 h5h8 g8f7 h8f8 b8f8 a1f1
 presa;1;pba1ec5;r2qkb1r/1p3ppp/p1n2n2/4p2b/2B3P1/P1NP1P2/1PP4P/R1BQK1NR b KQkq g3;f6g4/b7b5/h5g6
-presa;1;p36d41f;rnbqkb1r/ppp2ppp/3p4/8/4n3/5N2/PPPPQPPP/RNB1KB1R b KQkq -;d8e7
-presa;1;p3b07cf;rnbqk1nr/ppp2ppp/3b4/3P4/4pP2/5N2/PPPP2PP/RNBQKB1R w KQkq -;d1e2/f3g5/f3e5
+presa;1;p3b07cf;rnbqk1nr/ppp2ppp/3b4/3P4/4pP2/5N2/PPPP2PP/RNBQKB1R w KQkq -;f3e5/d1e2/f3g5
 presa;1;pb86c7e;rn1qkb1r/ppp2ppp/5n2/3p4/1P2p1b1/P2PP3/1BP1BPPP/RN1QK1NR b KQkq -;g4e2/g4e6/g4f5/h7h5/g4d7/e4d3/g4c8
 presa;1;pb33a39;rn1qk2r/pbpp1ppp/1p2pn2/4P3/1b1P4/2NB1N2/PPP2PPP/R1BQK2R b KQkq -;f6e4/f6d5/b4c3
-presa;1;p8fd786;r1bqkbnr/pppp1ppp/2n5/8/3QP3/8/PPP2PPP/RNB1KBNR w KQkq -;d4d3/d4e3/d4a4/d4d1/d4c4
+presa;1;p8fd786;r1bqkbnr/pppp1ppp/2n5/8/3QP3/8/PPP2PPP/RNB1KBNR w KQkq -;d4a4/d4d3/d4e3/d4d1/d4c4
 presa;1;p772bbf;rnbqkb1r/1ppp1ppp/p4n2/1B2p3/4P3/3P4/PPP2PPP/RNBQK1NR w KQkq -;b5a4/b5c4
-presa;1;pbf1537;rnbqkbnr/pp1p1p1p/4p1p1/2p1P2Q/8/8/PPPP1PPP/RNB1KBNR w KQkq -;h5e2/h5d1/h5g4/h5h3
-presa;1;p919d24;r1bqkbnr/pp1ppppp/8/2p1n3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq -;f3c3/f3e2/f3b3
+presa;1;p919d24;r1bqkbnr/pp1ppppp/8/2p1n3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq -;f3b3/f3c3/f3e2
 presa;1;pffe3ad;r2q1rk1/ppp1bpp1/2npbn1p/4p1N1/2P1P3/3P3P/PPN2PP1/R1BQKB1R w KQ -;g5e6
 presa;1;pbb5425;r1b1kbnr/pppp1ppp/5q2/4p3/2BnP3/2N2Q2/PPPP1PPP/R1B1K1NR w KQkq -;f3f6/f3d1/f3d3
 presa;1;p25d5dc;rn1qkbnr/1bpp1ppp/p3p3/3N4/1p1PP3/5N2/PPP2PPP/R1BQKB1R w KQkq -;d5e3/d5f4
 presa;1;p74e436;rnbqkb1r/pp2pppp/8/2pn4/2B5/2N2N2/PPPP1PPP/R1BQK2R b KQkq -;e7e6/d5c3/d5b6/d5f6/d5c7
 presa;1;p17adc6;rnbqkbnr/pppp1p1p/8/8/4PppP/5N2/PPPP2P1/RNBQKB1R w KQkq -;f3e5/f3d4/f3g1
-presa;1;p933d8a;r1bqkbnr/ppp2ppp/2np4/1P2p3/2P5/8/PB1PPPPP/RN1QKBNR b KQkq -;c6a5/c6d4/c6e7/c6b8
+presa;1;p933d8a;r1bqkbnr/ppp2ppp/2np4/1P2p3/2P5/8/PB1PPPPP/RN1QKBNR b KQkq -;c6d4/c6a5/c6e7/c6b8
 presa;1;pf7b2db;rnbqkb1r/p2p1ppp/2p2n2/1p2p3/2B1P3/2NP4/PPP2PPP/R1BQK1NR w KQkq b6;c4b3
-presa;1;pe36d17;rnbqkbnr/ppp2p1p/3p2p1/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq -;h5e2/h5d1/h5f3
-presa;1;pb5ed8e;r1bqkb1r/p4ppp/2p2n2/nB2p1N1/8/8/PPPP1PPP/RNBQK2R w KQkq -;d1f3/b5d3/b5e2
+presa;1;pe36d17;rnbqkbnr/ppp2p1p/3p2p1/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq -;h5d1/h5e2/h5f3
+presa;1;pb5ed8e;r1bqkb1r/p4ppp/2p2n2/nB2p1N1/8/8/PPPP1PPP/RNBQK2R w KQkq -;b5d3/d1f3/b5e2
 presa;1;p168826;r1bqkb1r/pp1p1pp1/2n1pn1p/2p3B1/4P3/2PP1N2/PP3PPP/RN1QKB1R w KQkq -;g5f4/g5h4/g5c1/g5f6/g5d2/g5e3
 presa;1;pdce8b6;rnbqk2r/pppp1ppp/4pn2/8/1bPP4/P1N5/1P2PPPP/R1BQKBNR b KQkq -;b4c3
 presa;1;p17fefb;rnbqkb1r/ppp1pp1p/6p1/3n4/3PP3/2N5/PP3PPP/R1BQKBNR b KQkq e3;d5c3
 presa;1;p620680;rnbqk2r/pppp1pp1/5n1p/2b1p1B1/2B1P3/3P4/PPP2PPP/RN1QK1NR w KQkq -;g5f6/g5h4
 presa;1;p19fe75;rnbqk2r/pppp1ppp/5n2/2b1p3/3PP3/2N2N2/PPP2PPP/R1BQKB1R b KQkq d3;e5d4/c5d4
-presa;1;p1f1ca4;r1bqkb1r/ppp2ppp/2n2n2/1N1pP3/5B2/8/PPP1PPPP/R2QKBNR b KQkq -;f6h5/a7a6
+presa;1;p1f1ca4;r1bqkb1r/ppp2ppp/2n2n2/1N1pP3/5B2/8/PPP1PPPP/R2QKBNR b KQkq -;a7a6/f6h5
 presa;1;pc3576d;rnbqkbnr/pp3ppp/2pp4/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq -;b5e2/b5a4/b5d3/b5c4/b5f1
 presa;1;p1b5f21;rnbqkb1r/pp2ppp1/2p2n1p/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq -;g5f6/g5f4/g5d2/g5h4
 presa;1;pea34fa;rnbqkbnr/5ppp/2p1p3/pB1p4/1P1P4/P3P3/2P2PPP/RNBQK1NR w KQkq -;b5a4/b5d3/b5e2
@@ -2572,6 +2570,7 @@ const TEMI={gratis:['Pezzo gratis','Ha lasciato qualcosa indifeso. Cosa puoi pre
   difensore:['Togliere il difensore','Un suo pezzo sta difendendo qualcosa. Come lo elimini o lo sposti?','Se il difensore sparisce, quello che difendeva cade.'],
   sviluppo:['Sviluppo','Non c\'è niente di urgente. Qual è la prossima mossa di sviluppo?','Prima Cavalli e Alfieri fuori, poi il Re al sicuro.',1],
   centro:['Centro','Puoi prendere spazio. Quale pedone muovi?','Un pedone al centro toglie case ai suoi pezzi e apre la strada ai tuoi.',1],
+  gambetto:['Gambetto','Come rispondi, con una mossa semplice e sicura?','',1],
   torre:['Torre attiva','I pezzi leggeri sono fuori. Dove lavora meglio una tua Torre?','Le Torri vanno sulle colonne aperte o al centro.',1],
   scaccia:['Scaccia il pezzo','Un suo pezzo si è fermato vicino al tuo campo. Come lo mandi via?','Attaccalo con il pedone di lato: deve decidere subito.',1],
   reattivo:['Re attivo','È un finale senza Donne. Quale pezzo va messo in gioco?','Nel finale il Re va verso il centro e aiuta i pedoni.',1]};
@@ -2600,22 +2599,178 @@ const similiK=k=>{const x=k==='difeso'?'inchiodatura':k;return tatt().some(y=>y.
 function similiT(k,n=1){const lv=livT(),v=store.get('tat.'+exU(),{}),ora=TT&&TT.z,C=tatt().filter(z=>z.k===k&&z!==ora),l=[...new Set(C.map(z=>z.l))].sort((a,b)=>Math.abs(a-lv)-Math.abs(b-lv)||a-b)[0],D=C.filter(z=>z.l===l),q_=z=>(v[z.id]||{n:0}).n,m=Math.min(...D.map(q_)),E=D.filter(z=>q_(z)===m),z=E[Math.floor(Math.random()*E.length)];if(!z)return;
   document.querySelectorAll('[data-tab]').forEach(x=>{const si=x.dataset.tab==='esercizi';x.setAttribute('aria-selected',si);$(x.dataset.tab).hidden=!si});X=null;SI=LA=null;mettiT(z,{extra:true,per:'',sim:{k,n}});$('esercizi').scrollIntoView()}
 function finitiT(){TT=null;document.querySelector('[data-tab=partite]').click();$('lez').scrollIntoView()}
-function mettiT(z,x){let s=fromFen(z.fen),ult=null;if(!z.pos){ult=moves(s).find(m=>uci(m)===z.m[0]);s=make(s,ult)}TT={z,s,w:s.w,i:1,ult,st:'gioca',sel:null,sug:null,msg:'',tries:0,...x};disegna()}
-function segnaT(ok){const u=exU(),d=scegliT(u),v=store.get('tat.'+u,{}),id=TT.z.id;if(TT.segnata)return;TT.segnata=true;if(TT.extra)d.extra=(d.extra||0)+1;else if(d.ids.includes(id))d.res[id]=ok; /* a cavallo della mezzanotte il giorno e' gia' un altro */const x=v[id]||{n:0,ok:false,due:''};x.n++;x.ok=ok===true;x.due=giorno(1);v[id]=x;store.set('tat.'+u,v);store.set('tatday.'+u,d)}
+function mettiT(z,x){let s=fromFen(z.linea?START:z.fen),ult=null;if(z.linea)for(const k of z.linea){ult=moves(s).find(m=>uci(m)===k);s=make(s,ult)}else if(!z.pos){ult=moves(s).find(m=>uci(m)===z.m[0]);s=make(s,ult)}TT={z,s,w:s.w,i:1,ult,st:'gioca',sel:null,sug:null,msg:'',tries:0,...x};disegna()}
+function segnaT(ok){const u=exU(),d=scegliT(u),v=store.get('tat.'+u,{}),id=TT.z.id;if(TT.segnata)return;TT.segnata=true;if(TT.gam)store.set('gam.'+u,giorno());else if(TT.extra)d.extra=(d.extra||0)+1;else if(d.ids.includes(id))d.res[id]=ok; /* a cavallo della mezzanotte il giorno e' gia' un altro */const x=v[id]||{n:0,ok:false,due:''};x.n++;x.ok=ok===true;x.due=giorno(1);v[id]=x;store.set('tat.'+u,v);store.set('tatday.'+u,d)}
 const giustaT=m=>{const n=make(TT.s,m);return!moves(n).length&&inCheck(n)||(TT.z.pos?TT.z.m.includes(uci(m)):TT.z.m[TT.i]===uci(m))},rispT=()=>moves(TT.s).find(m=>uci(m)===(TT.z.pos?TT.z.m[0]:TT.z.m[TT.i]));
-function disegnaT(){const t=TT,z=t.z,[nome,dom,reg]=TEMI[z.k],d=scegliT(exU()),g=t.st==='gioca',fine=t.st==='bene'||t.st==='soluzione',svela=livT()<3||z.pos||fine,resta=t.sim?t.sim.n<2:d.ids.some(i=>!(i in d.res)),sc=store.get('tatliv.'+exU(),0);
-  $('esercizi').innerHTML=`<div class="card sic">${t.extra?'':`<div class="passi" aria-hidden="true">${d.ids.map((i,n)=>`<i class="${i in d.res?(d.res[i]==='aiuto'?'me':d.res[i]?'si':'no'):n===t.n-1?'ora':''}"></i>`).join('')}</div>`}<div class="tl"><span class="sm mut">${t.sim?`Posizione simile ${t.sim.n} di 2`:t.extra?'Tattica extra '+((d.extra||0)+(t.segnata?0:1)):`Tattica ${t.n} di ${t.tot}`}</span><select data-tl aria-label="Livello delle tattiche"${t.sim?' hidden':''}><option value="0">Mio livello</option>${LIV.map((l,i)=>`<option value="${i+1}"${sc===i+1?' selected':''}>${l.nome}</option>`).join('')}</select></div><h2 role="status"${t.st==='bene'?' class="si"':t.st==='male'?' class="no"':''}>${t.st==='bene'?'✓ Giusto':t.st==='male'?'✗ Non ancora':t.st==='pensa'?'Bene, continua...':t.st==='soluzione'?'La risposta: '+esc(san(t.s,rispT())):'Hai il '+(t.w?'Bianco':'Nero')}</h2><div class="ex"><div class="pb">${board(t.dopo||t.s,t.w,t.st==='soluzione'?[[rispT(),ARANCIO]]:t.re?[[t.re,ROSSO]]:[],t.dopo?t.m:t.ult,t.st==='bene'?'ok':t.st==='male'?'ko':'',t.sel)}<div class="cas">${caselle(t,t.dopo||t.s)}</div></div><div>
+function disegnaT(){const t=TT,z=t.z,[nome,dom,reg]=z.p?[NOMI_G[z.g],TEMI[z.k][1],z.p]:TEMI[z.k],d=scegliT(exU()),g=t.st==='gioca',fine=t.st==='bene'||t.st==='soluzione',svela=livT()<3||z.pos||fine,resta=t.gam||(t.sim?t.sim.n<2:d.ids.some(i=>!(i in d.res))),sc=store.get('tatliv.'+exU(),0);
+  $('esercizi').innerHTML=`<div class="card sic">${t.extra?'':`<div class="passi" aria-hidden="true">${d.ids.map((i,n)=>`<i class="${i in d.res?(d.res[i]==='aiuto'?'me':d.res[i]?'si':'no'):n===t.n-1?'ora':''}"></i>`).join('')}</div>`}<div class="tl"><span class="sm mut">${t.sim?`Posizione simile ${t.sim.n} di 2`:t.gam?NOMI_G[z.g]:t.extra?'Tattica extra '+((d.extra||0)+(t.segnata?0:1)):`Tattica ${t.n} di ${t.tot}`}</span><select data-tl aria-label="Livello delle tattiche"${t.sim||t.gam?' hidden':''}><option value="0">Mio livello</option>${LIV.map((l,i)=>`<option value="${i+1}"${sc===i+1?' selected':''}>${l.nome}</option>`).join('')}</select></div><h2 role="status"${t.st==='bene'?' class="si"':t.st==='male'?' class="no"':''}>${t.st==='bene'?'✓ Giusto':t.st==='male'?'✗ Non ancora':t.st==='pensa'?'Bene, continua...':t.st==='soluzione'?'La risposta: '+esc(san(t.s,rispT())):'Hai il '+(t.w?'Bianco':'Nero')}</h2><div class="ex"><div class="pb">${board(t.dopo||t.s,t.w,t.st==='soluzione'?[[rispT(),ARANCIO]]:t.re?[[t.re,ROSSO]]:[],t.dopo?t.m:t.ult,t.st==='bene'?'ok':t.st==='male'?'ko':'',t.sel)}<div class="cas">${caselle(t,t.dopo||t.s)}</div></div><div>
     <div class="row tasti">${t.st==='pensa'?'<button disabled>Suggerimento</button>':g?(t.sug?'':'<button data-a="tsug">Suggerimento</button>')+(t.tries?'<button data-a="tsol">Risposta</button>':''):t.st==='male'?'<button class="pri" data-a="trip">Riprova</button><button data-a="tsol">Risposta</button>':`<button class="pri" data-a="tav">${resta?'Prossima':t.sim?'Torna alla lezione':'Ancora una'}</button>`}${t.sim&&fine&&!resta?'':`<button data-a="tesci">${fine&&!resta?'Fine':'Esci'}</button>`}</div>
     <div role="status">${g?`<p>${svela?`<b>${nome}.</b> `:''}${t.i>1?'Giusto. Lui ha risposto, caselle gialle. Come continui?':svela?dom:'Trova la mossa migliore. Parti da scacchi, catture e minacce.'}</p>${t.sug?`<p><b>Suggerimento:</b> guarda ${esc(col(t.s,t.sug.m.f))}.</p>`:''}`:`<p>${esc(t.msg)}</p>`}${fine?`<p><b>${nome}.</b> ${reg}</p>`:''}${t.per&&!t.extra&&!t.sim&&g?`<p class="sm mut">${esc(t.per)}</p>`:''}</div></div></div></div>`}
 async function muoviT(m){const t=TT;t.sel=null;t.m=m;t.dopo=make(t.s,m);t.re=null;const nome=san(t.s,m)+'. ';
-  if(!giustaT(m)){t.tries++;segnaT(false);t.st='male';const n=t.dopo,mt=mates(n);t.re=mt[0]||null;t.msg=nome+(mt.length?'Attento: ora può dare matto.':moves(n).length&&-q(n,-99,99,DEPTH)<=mat(t.s.b,t.s.w)-1?occhio(n):!moves(n).length?'È stallo: la partita finisce patta.':t.z.pos?'Non perdi nulla, ma qui serviva altro.':'Non basta: c\'è una mossa più forte.');return disegna()}
-  if(t.z.pos||t.i+1>=t.z.m.length||!moves(t.dopo).length){segnaT(t.usato?'aiuto':t.tries?false:true);t.st='bene';t.msg=nome+(t.z.pos?(([k,x])=>k==='Mossa sicura'?'':x)(principio(t.s,m,10,null)):!moves(t.dopo).length?'È matto.':t.z.k==='gratis'?'Materiale guadagnato.':'Tattica trovata.');return disegna()}
+  if(!giustaT(m)){t.tries++;segnaT(false);t.st='male';const n=t.dopo,mt=mates(n);t.re=mt[0]||null;t.msg=nome+(mt.length?'Attento: ora può dare matto.':moves(n).length&&-q(n,-99,99,DEPTH)<=mat(t.s.b,t.s.w)-1?occhio(n):!moves(n).length?'È stallo: la partita finisce patta.':t.z.p?'Contro questo gambetto c\'è una risposta migliore.':t.z.pos?'Non perdi nulla, ma qui serviva altro.':'Non basta: c\'è una mossa più forte.');return disegna()}
+  if(t.z.pos||t.i+1>=t.z.m.length||!moves(t.dopo).length){segnaT(t.usato?'aiuto':t.tries?false:true);t.st='bene';t.msg=nome+(t.z.p?uci(m)===t.z.m[0]?'':'Va bene anche questa. La più semplice è '+san(t.s,rispT())+'.':t.z.pos?(([k,x])=>k==='Mossa sicura'?'':x)(principio(t.s,m,10,null)):!moves(t.dopo).length?'È matto.':t.z.k==='gratis'?'Materiale guadagnato.':'Tattica trovata.');return disegna()}
   t.st='pensa';disegna();await new Promise(f=>setTimeout(f,650));if(TT!==t)return;const r=moves(t.dopo).find(x=>uci(x)===t.z.m[t.i+1]);t.s=make(t.dopo,r);t.dopo=null;t.ult=r;t.i+=2;t.sug=null;t.st='gioca';disegna()}
 /* Cambiare livello vale solo per le tattiche: quelle gia' fatte oggi restano, le altre si riscelgono */
 $('esercizi').addEventListener('change',e=>{if(!TT||!e.target.matches('[data-tl]'))return;store.set('tatliv.'+exU(),+e.target.value);if(TT.extra)extraT();else{scegliT(exU(),true);apriT()}const f=$('esercizi').querySelector('[data-tl]');if(f)f.focus({preventScroll:true})});
 function clicT(e){const a=e.target.closest('[data-a]'),c=e.target.closest('[data-c]'),t=TT,fuoco=k=>{const b=$('esercizi').querySelector(k);if(b)b.focus({preventScroll:true})};
-  if(a){const k=a.dataset.a;if(t.sim&&(k==='tesci'||k==='tav'))return k==='tav'&&t.sim.n<2?similiT(t.sim.k,2):finitiT();if(k==='tesci'){TT=null;disegna()}if(k==='tav')apriT();if(k==='trip'){t.st='gioca';t.dopo=null;t.re=null;disegna()}if(k==='tsug'){t.sug={st:1,m:rispT()};t.usato=true;disegna()}if(k==='tsol'){segnaT(false);t.dopo=null;t.re=null;t.st='soluzione';t.msg='La freccia arancione mostra la mossa.';disegna()}return fuoco('.pri')}
+  if(a){const k=a.dataset.a;if(t.sim&&(k==='tesci'||k==='tav'))return k==='tav'&&t.sim.n<2?similiT(t.sim.k,2):finitiT();if(k==='tesci'){TT=null;disegna()}if(k==='tav')t.gam?apriG():apriT();if(k==='trip'){t.st='gioca';t.dopo=null;t.re=null;disegna()}if(k==='tsug'){t.sug={st:1,m:rispT()};t.usato=true;disegna()}if(k==='tsol'){segnaT(false);t.dopo=null;t.re=null;t.st='soluzione';t.msg='La freccia arancione mostra la mossa.';disegna()}return fuoco('.pri')}
   if(!c||t.st!=='gioca')return;const i=+c.dataset.c,m=t.sel!==null&&moves(t.s).find(y=>y.f===t.sel&&y.t===i&&(!y.pr||y.pr==='q'));if(m){muoviT(m);return fuoco('.pri')}t.sel=t.s.b[i]&&isW(t.s.b[i])===t.w&&t.sel!==i?i:null;disegna();fuoco(`[data-c="${i}"]`)}
+/* ---------- Contro i gambetti: come rispondere e come punire, dai piu' comuni ---------- */
+/* gambetto;tema;nome;posizione;mosse;perche'. Tema "gambetto": al posto della posizione le mosse giocate fin li', poi tutte le risposte buone (la prima e' la piu' semplice).
+   Gli altri vengono da partite vere dell'archivio CC0 di Lichess. Tutte controllate con Stockfish, e in ordine: prima i gambetti che si incontrano di piu' */
+const NOMI_G={donna:'Gambetto di Donna',re:'Gambetto di Re',vienna:'Gambetto Viennese',danese:'Gambetto Danese',scozzese:'Gambetto Scozzese',evans:'Gambetto Evans',elefante:'Gambetto Elefante',stafford:'Gambetto Stafford',attacco:'Attacco su f7'};
+const GAMBETTI=`
+donna;gambetto;gr01;d2d4 d7d5 c2c4;e7e6/c7c6/g8f6/d5c4/b8c6;Il pedone in d5 è difeso da un pedone: se lui cambia, riprendi e resti al centro.
+re;gambetto;gr02;e2e4 e7e5 f2f4;e5f4/g8f6/b8c6/d7d5/f8c5/d7d6;Il pedone in f4 è gratis, e il suo Re resta più scoperto.
+vienna;gambetto;gr03;e2e4 e7e5 b1c3 g8f6 f2f4;d7d5/d7d6;Rispondi al centro. Se prendi in f4, lui spinge in e5 e il tuo Cavallo deve scappare.
+danese;gambetto;gr04;e2e4 e7e5 d2d4 e5d4 c2c3;d7d5/d4c3/b8c6/g8f6;Non serve prendere tutti i pedoni: così apri la strada ai tuoi pezzi.
+attacco;gambetto;gr05;e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5;d7d5;Cavallo e Alfiere puntano su f7. Il pedone in d5 chiude la strada all'Alfiere.
+donna;matto1;3a4JL;rnb1kb1r/ppp2ppp/4pq2/3p4/2PPn3/2N1PN2/PP3PPP/R1BQKB1R w KQkq -;f3e5 f6f2
+re;matto1;AeibK;rnb1k2r/ppp2ppp/8/3pb3/4q3/4nN2/PPP3PP/RNBQ1BKR w kq -;c1e3 e4e3
+scozzese;gambetto;gr08;e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f1c4;g8f6/f8b4/f8e7/g8e7/f8c5/d7d6;Porti fuori un pezzo e attacchi il pedone in e4.
+elefante;gambetto;gr09;e2e4 e7e5 g1f3 d7d5;e4d5/f3e5/d2d4;Prendi: hai un pedone in più. Se poi attacca il Cavallo, lo sposti con calma.
+donna;gambetto;gr06;d2d4 d7d5 c2c4 d5c4 e2e3;g8f6/e7e6/c7c5/a7a6/c8e6/e7e5/b8c6/b8d7/c7c6;Lascia andare il pedone in c4: lui lo riprende comunque, e tu intanto porti fuori i pezzi.
+stafford;gambetto;gr17;e2e4 e7e5 g1f3 g8f6 f3e5 b8c6;e5c6/d2d4/e5f3;Il tuo Cavallo è attaccato: cambialo alla pari e tieni il pedone in più.
+evans;gambetto;gr16;e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 b2b4;c5b4/c5b6;È un pedone gratis. Quando poi attacca l'Alfiere, lo sposti.
+donna;forchetta;B6DWO;r2qk2r/pppb1ppp/4pn2/3P2B1/QbPnp3/2N5/PP2NPPP/R3KB1R w KQkq -;a4b4 d4c2 e1d2 c2b4
+re;gambetto;gr07;e2e4 e7e5 f2f4 e5f4 f1c4;g8f6/c7c6/b8c6/d7d5/d8h4;Porti fuori un pezzo e attacchi il pedone in e4.
+vienna;matto1;46e4S;rnb1k2r/ppp2pp1/8/2q1P2p/1b4n1/2NP1N2/PPP1B1PP/R1BQK2R w KQkq -;c1d2 c5f2
+danese;matto1;7ySCO;3rkbnr/p1p2ppp/2nqb3/1p6/Q3P3/2P1BN2/PP3PPP/RN2KB1R w KQk -;a4b5 d6d1
+attacco;gambetto;gr13;e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5 d7d5 e4d5;c6a5/b7b5/c6d4;Attacchi l'Alfiere. Se invece riprendi in d5, lui può prendere in f7 col Cavallo e attaccare il tuo Re.
+donna;gambetto;gr10;d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c4d5;e6d5/f6d5;Riprendi con il pedone: resti al centro e apri la strada all'Alfiere in c8.
+re;forchetta;A5C30;r1bqk2r/pp3ppp/2p5/2b1p3/2B1P1n1/3P2Q1/PPP3PP/RNB1K2R w KQkq -;h2h3 c5f2 g3f2 g4f2
+scozzese;matto1;2unIK;r1b1k1nr/pppp1ppp/3b4/4q3/2BpP3/2P5/PP3PPP/RNBQ1RK1 w kq -;c3d4 e5h2
+elefante;matto1;5xYVE;rn1qkb1r/ppp2ppp/5n2/4Nb2/3Pp3/1QP5/PP3PPP/RNB1KB1R b KQkq -;b8c6 b3f7
+donna;matto2;07UME;rnb1k2r/p1p2ppp/4pq2/8/PpBPn3/5N2/NP3PPb/R1BQR1K1 w kq -;f3h2 f6f2 g1h1 e4g3
+stafford;matto1;8WGTj;r1bqk2r/pppp1ppp/8/3QP3/2B1n3/8/PPP2bPP/RNB2K1R b kq -;f2b6 d5f7
+evans;matto1;4TUhR;r1b1k1nr/bppp1ppp/2n5/PBq1p3/4P3/5N2/1BPP1PPP/RN1QK2R w KQkq -;c2c4 c5f2
+donna;gambetto;gr14;d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5;f8e7/f8b4/c7c5/b8c6/b8d7/c7c6/a7a6;Il Cavallo in f6 non è più bloccato, e sei pronto per arroccare.
+re;gambetto;gr15;e2e4 e7e5 f2f4 e5f4 g1f3;f8e7/g7g5/g8f6/d7d6/d7d5/g8e7/h7h6;Un pezzo fuori, e dopo il Cavallo puoi arroccare. Il pedone in f4 non va difeso a tutti i costi.
+vienna;gambetto;gr12;e2e4 e7e5 b1c3 b8c6 f2f4;e5f4/f8c5/d7d6;Qui puoi prendere: non hai un Cavallo in f6 che il suo pedone può cacciare.
+danese;gambetto;gr11;e2e4 e7e5 d2d4 e5d4 c2c3 d4c3 f1c4;b8c6/d7d5/c3b2/g8f6;Hai già due pedoni in più: basta prendere, adesso porta fuori i pezzi.
+donna;inchiodatura;6KKX0;r1bqkb1r/ppp2ppp/2n1p3/3p4/2PP4/2n1PN2/PPQ2PPP/R1B1KB1R w KQkq -;c2c3 f8b4 c1d2 b4c3
+re;matto2;7mO5v;rn2k1nr/ppp1bppp/8/8/3N2b1/8/PPPP2PP/RNB1KB1R w KQkq -;h2h3 e7h4 g2g3 h4g3
+scozzese;gambetto;gr20;e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f1c4 g8f6 e4e5;d7d5/f6e4/f6g4;Non scappare: attacchi l'Alfiere. Se lui prende il Cavallo, tu prendi l'Alfiere.
+elefante;scoperta;8xRST;rn2k1nr/ppp2ppp/1q2bb2/4N3/2N1PP2/2P3P1/PP1PQ2P/R1B1K2R b KQkq -;b6b5 c4d6 c7d6 e2b5
+donna;gambetto;gr18;d2d4 d7d5 c2c4 d5c4 e2e4;g8f6/e7e5/c7c5/e7e6/b8c6/a7a6/c7c6;Porti fuori un pezzo e attacchi il pedone in e4. Il pedone in c4 non va difeso a tutti i costi.
+stafford;gambetto;gr21;e2e4 e7e5 g1f3 g8f6 f3e5 b8c6 e5c6 d7c6;d2d3;Difendi il pedone in e4 con calma: hai un pedone in più, non serve correre.
+evans;gambetto;gr22;e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 b2b4 c5b4 c2c3;b4a5/b4e7/b4d6/b4c5;L'Alfiere è attaccato: spostalo. Hai un pedone in più.
+donna;scoperta;11sCQ;r2qk2r/1pp3pp/p1nb1p2/3p1b2/3P4/PQ2PN2/1P3PPP/R1B1KB1R w KQkq -;b3d5 d6b4 a3b4 d8d5
+re;gratis;7vKvg;r2qk2r/ppp2ppp/2np4/6b1/2B1PNb1/3P1N2/PPP3PP/R2Q1RK1 w kq -;c4f7 e8f7 f3g5 d8g5
+vienna;forchetta;0Ihk5;rnb1kb1r/1pp1qppp/p7/4P3/2BPp3/6P1/PPP4P/R1BQK1NR w KQkq -;g1e2 e7b4 c2c3 b4c4
+danese;forchetta;2KBW0;r2qk2r/ppp2ppp/3p1n2/3Pn3/1Q2P3/2N4P/PP2bPP1/R1B1K1NR w KQkq -;g1e2 e5d3 e1f1 d3b4
+donna;gratis;BZywc;rnbqk2r/pp3ppp/5n2/6B1/3pN3/8/PP1bPPPP/R2QKB1R w KQkq -;d1d2 f6e4 g5d8 e4d2
+re;infilata;7GQhv;r2qkb1r/pp3ppp/5n2/2p5/4P1b1/2P1Q3/PP4PP/RNB1KB1R w KQkq -;f1c4 d8d1 e1f2 d1h1
+scozzese;scoperta;AKh1u;r1b2k1r/pppp2pp/5q2/4n3/3b1Pn1/1B6/PPP3PP/RNBQ1RK1 w - -;d1d4 e5f3 g2f3 f6d4
+elefante;matto2;1O7E2;rnbq1bkr/ppp3pp/8/3pP1B1/8/3P1Q2/PPP2PPP/RN2KB1R b KQ -;d8g5 f3d5 c8e6 d5e6
+donna;matto1;BaI4c;r3kbnr/pp3ppp/2b1p3/3q4/3N4/4P3/PP3PPP/RNBQK2R w KQkq -;e1g1 d5g2
+stafford;gratis;7zYqI;r1bqk2r/ppp2pp1/2p2n2/2b3Bp/4P3/3P4/PPP1BPPP/RN1QK2R b KQkq -;c5f2 e1f2 f6e4 d3e4
+evans;matto1;5V4oX;3rk1nr/1pp1nppp/1b6/pP2p3/P1B1P1b1/2P2N2/5PPP/RNB1K2R w KQk -;f3e5 d8d1
+donna;forchetta;3zd4p;rnb2rk1/pp3ppp/5q2/2Pp4/8/2P2N2/P3PPPP/R2QKB1R w KQ -;d1d5 f6c3 d5d2 c3a1
+re;matto1;2hHT2;2kr2nr/pppn1ppp/8/1B1P4/1b1P1p1q/5Q1P/PPP3P1/RNB2K1R w - -;c1f4 h4e1
+vienna;matto1;1utmz;r3k1nr/ppp2ppp/2n5/1Bb4b/4P3/2N2NqP/PPPP2P1/R1BQK2R w KQkq -;e1f1 g3f2
+danese;gambetto;gr19;e2e4 e7e5 d2d4 e5d4 c2c3 d4c3 f1c4 c3b2 c1b2;d7d5/f8b4/c7c6/g8f6/b8c6;Restituisci un pedone: apri la strada al tuo Alfiere e freni il suo attacco.
+donna;matto2;Ad6hw;rn2kb1r/p1p1pppp/8/1pq2b2/P1p1P1n1/5N2/1PQN1PPP/R1B1KB1R w KQkq -;e4f5 c5f2 e1d1 g4e3
+re;forchetta;4DPWv;r3kb1r/pppbq1pp/5p1n/4pP2/2B1P3/8/PPP3PP/RNBQ1RK1 w kq -;b1c3 e7c5 g1h1 c5c4
+scozzese;gratis;9x84s;r1bqk1nr/ppp1bpp1/2np3p/8/2BNP3/8/PPP2PPP/RNBQ1RK1 w kq -;c4f7 e8f7 d4c6 b7c6
+elefante;inchiodatura;ALB4R;r3k1nr/ppp2ppp/2q5/5b2/P3p3/2P5/P2P1PPP/R1BQKB1R b KQkq -;g8f6 f1b5 c6b5 a4b5
+donna;inchiodatura;894tp;rnb1kb1r/pp3ppp/4p3/q3P3/2BpP3/5N2/PP4PP/RNBQK2R w KQkq -;d1d2 f8b4 e1g1 b4d2
+stafford;scoperta;4GdK2;r1b2b1r/ppp1qkpp/2n2n2/3P4/2B5/8/PPPP1PPP/RNBQ1K1R b - -;c6e5 d5d6 e5c4 d6e7
+evans;matto1;63qZ5;r1b1k1nr/ppp2Npp/1b6/1P1B4/4P3/8/P1QP1qPP/RNB1K2R w KQkq -;e1d1 c8g4
+donna;matto1;4nlOj;r2qk2r/p1p2ppp/1pP2n2/4p3/Q1p1P1b1/2P5/P4PPP/R1B1KBNR w KQkq -;a4c4 d8d1
+re;matto2;56sSo;rnb2rk1/ppp2ppp/3p3q/8/2BPP3/5NbP/PPP3P1/RN1Q2KR w - -;b1d2 h6e3 g1f1 e3f2
+vienna;forchetta;68uzp;r1b1k2r/pppp1p1p/5P2/2b3p1/3n1p2/P1NB4/1PPP2PP/R1B1K1NR w KQkq -;d3e2 d4c2 e1d1 c2a1
+danese;inchiodatura;3LWfo;r1bq3r/ppp1kBpp/2nb1n2/6B1/3Pp3/2Q5/PP2NPPP/RN2K2R w KQ -;f7b3 d6b4 e1g1 b4c3
+donna;forchetta;4RRr3;1r1qkbnr/p1pb1ppp/4p3/Q2P4/2B1P3/8/PP3PPP/RNB1K1NR w KQk -;g1f3 f8b4 a5b4 b8b4
+re;gratis;98tlI;rn1qkbB1/ppp1r3/3pb1pp/8/4PR2/8/PPPP2PP/RNBQ2K1 w q -;d2d3 e6g8 f4f8 e8f8
+scozzese;forchetta;AftNa;r1b1kb1r/pppp1ppp/5n2/Q7/2B1q3/5N2/PPP2PPP/RNB1K2R w KQkq -;c4e2 f8b4 a5b4 e4b4
+elefante;forchetta;5vBdI;rnb1kbnr/ppp3pp/5p2/1N2p3/8/5N2/PPPP1PPP/R1B1KB1R b KQkq -;c7c6 b5c7 e8d8 c7a8
+donna;matto2;6CaEM;r2qkb1r/1pp1pppp/p1n5/3P1b2/Q1B1n3/2N1P3/PP1B1PPP/R3K1NR w KQkq -;d5c6 d8d2 e1f1 d2f2
+stafford;matto2;3PQ3Y;r1b2rk1/ppp1qppp/2p5/2b1n3/4Q3/3B2P1/PPPP1P1P/RNB1R1K1 b - -;f8e8 e4h7 g8f8 h7h8
+evans;matto1;6WAuQ;r1b1k1nr/pppp1Npp/1b3q2/8/1PB1P3/1n6/P1P2PPP/RNBQK2R w KQkq -;c4b3 f6f2
+donna;matto1;2b7iv;r3k2r/ppp2ppp/2nbpn2/7q/3PP3/P1N2b2/1P2BPPP/R1BQ1RK1 w kq -;e2f3 h5h2
+re;matto1;1CGlv;r1b1k2r/ppppnppp/8/1Bb5/3NPp1q/8/PPP3PP/RNBQ1K1R w kq -;d4e2 h4f2
+vienna;matto1;6FFKG;r1b1kbnr/ppp1qppp/2n5/3p4/3PPp2/2N2N2/PPPK2PP/R1BQ1B1R w kq -;e4d5 e7e3
+danese;matto1;6DWCy;rn1qk2r/ppp1bppp/5n2/8/2B3b1/2P2Q2/PP3PPP/RNB1K1NR w KQkq -;f3g3 d8d1
+donna;forchetta;7twS0;r2qkb1r/pp1n1ppp/4p3/4Nb2/3P4/4P3/P4PPP/R1BQKB1R w KQkq -;f1b5 d8a5 c1d2 a5b5
+re;forchetta;5Ey61;r1bqkb1r/2p1nppp/p1p5/4p3/4P3/5N2/PPPP2PP/RNBQ1RK1 w kq -;f3e5 d8d4 f1f2 d4e5
+scozzese;matto1;0vrzJ;r1b1k2r/p1p1bppp/2pq4/8/2B3n1/8/PPP1QPPP/RNB1K2R w KQkq -;e1g1 d6h2
+elefante;matto1;909Cq;rn1qk1nr/ppp2ppp/4B3/4b2Q/3Pp3/8/PPP2PPP/RNB1K2R b KQkq -;g8f6 h5f7
+donna;matto2;73OoU;2kr1b1r/1ppqpppp/p1n5/1B1P4/Q3P1b1/2P5/P4PPP/R1B1K1NR w KQ -;d5c6 d7d1 a4d1 d8d1
+stafford;forchetta;0wvyM;r1bk1b1r/pppp2pp/2n5/4N1q1/3P4/5Q2/PPP2PPP/RN2KB1R b KQ -;c6d4 e5f7 d8e7 f7g5
+donna;matto1;0uk7M;r2qkbnr/pQp1pppp/8/8/3n2b1/2N5/PP2PPPP/R1B1KBNR w KQkq -;e2e3 d4c2
+re;matto2;BciZF;rn2k1nr/ppp1qppp/8/2bP4/5p2/2N2b1P/PPPPB1P1/R1BQK2R w KQkq -;g2f3 e7h4 e1f1 h4f2
+vienna;forchetta;Bw7qC;r3kb1r/pp2qppp/2n1b3/3pP3/3P4/5NQ1/P1P3PP/R1B1KB1R w KQkq -;f1b5 e7b4 c1d2 b4b5
+danese;forchetta;4SNSF;r1b1k1nr/ppp2ppp/3p1q2/8/1bBnP3/1QN3B1/PP3PPP/R3K1NR w KQkq -;b3b4 d4c2 e1f1 c2b4
+donna;forchetta;78wLp;rnb2rk1/pp3ppp/2p1p3/3N2q1/3P4/4P3/PP3PPP/R2QKB1R w KQ -;d5c7 g5a5 d1d2 a5c7
+re;matto1;3nrQy;rn5r/pp2k1pp/1qp5/4p3/4Ppbb/1B3Q2/PPPP2PP/RNB2K1R w - -;f3g4 b6f2
+scozzese;scoperta;4G6jO;r1b1k1nr/ppp3pp/3q1p2/2bPn1N1/2Bp4/8/PPP1QPPP/RNB2RK1 w kq -;f2f4 d4d3 g1h1 d3e2
+elefante;scoperta;AVz6K;rnbq1rk1/ppp3pp/5B2/2b2p2/8/3B2N1/PPP2PPP/R2QK1NR b KQ -;f8f6 d3c4 g8h8 d1d8
+donna;matto1;5pY7D;2kr1bnr/p1p2ppp/4p3/1p1q4/6Q1/2B5/PP2PPPP/RN2KB1R w KQ -;g4f3 d5d1
+stafford;matto1;0ZcRy;r1bq1b1r/pppp2kp/2n2np1/6Q1/3P4/3B4/PPP2PPP/RNB1K2R b KQ -;h7h6 g5g6
+donna;forchetta;BpNJf;rn2k1nr/pp1b1ppp/1q1p4/3p4/3P4/1PN5/P3PPPP/R2QKBNR w KQkq -;c3d5 b6a5 d1d2 a5d5
+re;forchetta;2Dq03;r2q1bnr/p1pk1Bpp/3p4/1p2p3/3nPP2/2Q5/PPPP2PP/RNB2RK1 w - -;f4e5 d4e2 g1h1 e2c3
+vienna;matto1;6zZJC;r1b1k1nr/pppp1p1p/2n5/2b4q/2B1P1p1/2N2p2/PPPPN1PP/R1B1QK1R w kq -;g2f3 h5h3
+danese;matto1;BvGgE;r3k1nr/ppp2ppp/2nb4/7q/3N2b1/2P5/PP2BPPP/RNBQ1RK1 w kq -;e2g4 h5h2
+donna;matto1;2uQzo;rnb1kb1r/ppp3pp/4p3/5p2/3Pn2q/P2BPP2/1P4PP/RNBQK1NR w KQkq -;e1f1 h4f2
+re;matto2;9K9xH;N1bk2nr/pp1p1ppp/8/2b1n3/4Pp2/3K4/PPPP1qPP/R1BQ1BNR w - -;d3c3 f2d4 c3b3 d4b4
+scozzese;gratis;73U1O;r1bk1bnr/ppp2B2/3p1q1p/4N1p1/3QP3/8/PPP2PPP/RN2K2R w KQ -;e5c6 b7c6 d4f6 g8f6
+elefante;matto2;0GD5R;rnbq1k1r/ppp4p/3b2pB/7Q/3Pp3/2N5/PPP2PPP/R3K2R b KQ -;f8g8 h5d5 c8e6 d5e6
+donna;forchetta;3zFxR;r1bqk1nr/p1p2ppp/4p3/1p6/QbpnP3/2N2N2/PP1B1PPP/R3KB1R w KQkq -;a4b4 d4c2 e1d1 c2b4
+stafford;matto1;88QCN;r1bqk2r/ppp2ppp/2p5/8/2B1n3/5Q2/PPPP1RPP/RNB3K1 b kq -;e4f2 f3f7
+donna;matto1;4O2ha;r3kb1r/ppp2ppp/8/2Pp4/3n2nq/4P3/PP3PPP/RNBQ1RK1 w kq -;d1d4 h4h2
+re;matto1;2wFaP;rnb1k2r/ppp2ppp/5n2/2b1N3/2BqpP2/2N5/PPPP2PP/R1BQK2R w KQkq -;c3b5 d4f2
+vienna;forchetta;5qP2u;r2qkbnr/ppp3pp/8/4pb2/8/2N5/PPPP2PP/R1BQKB1R w KQkq -;f1c4 d8h4 g2g3 h4c4
+danese;matto1;5CVJH;r1b1k2B/ppppqp1p/2n5/8/1bB1n3/1Q6/P4PPP/RN3KNR w q -;b1c3 e4d2
+donna;forchetta;2rFni;r3kbnr/ppp1nppp/3q4/3Pp3/2B5/2N1PQ2/PP3PPP/R1B1K2R w KQkq -;c3b5 d6b4 c1d2 b4c4
+re;forchetta;AhZSa;rnbqk1nr/ppp2ppp/8/4b3/2B2P2/2N5/PPPP2PP/R1BQK2R w KQkq -;f4e5 d8h4 g2g3 h4c4
+scozzese;matto1;49h9X;r1b1k1nr/pppp1pp1/2nb3p/8/2BNP2q/2P5/PP3PPP/RNBQ1RK1 w kq -;d4f5 h4h2
+elefante;matto1;0eM8o;r1bqk1nr/ppp4p/2nb2p1/3Q4/2B1P3/8/PPPP1PPP/RNB1K2R b KQkq -;c8d7 d5f7
+donna;matto1;83I4a;rnb1k2r/pp3ppp/1q3B2/3p4/4P3/2N2N2/PP3bPP/R2QKB1R w KQkq -;e1e2 b6e3
+stafford;matto1;A9mxc;r1bqk2r/ppp2ppp/2p5/7Q/2B1n3/8/PPPP1RPP/RNB3K1 b kq -;e4f2 h5f7
+donna;forchetta;2S4ug;r2q1b1r/ppp1kBpp/5n2/5bB1/2Qn4/8/PP3PPP/RN2K1NR w KQ -;g1e2 d4c2 c4c2 f5c2
+re;matto2;70YTx;r3k1nr/ppp2ppp/2n5/3pP1q1/3P4/5PP1/PPPN4/R2QKB1R w KQkq -;f3f4 g5g3 e1e2 c6d4
+vienna;matto1;4Ltuu;r1b2rk1/pppp1pp1/5q1p/2b1n3/2B1P3/2NP1N2/PPP3PP/R1BQK2R w KQ -;f3e5 f6f2
+danese;matto1;BM3HH;rnb2knr/pppp2pp/5q2/2b4B/4P3/2p5/PP3PPP/RNBQK1NR w KQ -;b1c3 f6f2
+donna;matto1;3pWAS;rnb1kb1r/pp2pp1p/8/2qp2p1/2P1n3/8/PP1BPPPP/RN1QKBNR w KQkq -;c4d5 c5f2
+re;matto1;0T3Z0;rnb1kbnr/ppp2p1p/3p4/8/2BPPp1q/6p1/PPP3PP/RNBQNRK1 w kq -;c1f4 h4h2
+scozzese;matto1;1Yr0t;r1bk1b1r/pppp1Bpp/8/4N3/3pnP1q/8/PPP3PP/RNBQK2R w KQ -;e1f1 h4f2
+elefante;matto1;93WBw;rn2k1nr/ppp2ppp/4b3/4P1BQ/1q2N3/8/PPP2PPP/2KR3R b kq -;b4e4 d1d8
+donna;forchetta;6FcCP;r3kb1r/p1pqpppp/8/3P4/Qn1nP3/2N2N2/PP3PPP/R1B1K2R w KQkq -;a4b4 d4c2 e1e2 c2b4
+donna;matto1;0AJSs;r2qkbnr/p1p2ppp/4p3/1p1P4/2p1P3/5B2/PP2KPPP/RNQ1R3 w kq -;d5e6 d8d3
+re;forchetta;AKIC3;r3kbnr/ppp3pp/2n5/1B2Nb2/7q/8/PPPP2PP/RNBQK2R w KQkq -;g2g3 h4e4 d1e2 e4h1
+vienna;matto1;1L0N9;r2qk1nr/ppp2ppp/8/3PP3/1b1n4/2N2b1P/PPPP2P1/R1BQKB1R w KQkq -;g2f3 d8h4
+danese;matto1;8Dknj;rnb1k1nr/pppp1ppp/8/2b5/2B1P2q/2P5/PP3PPP/RNBQK1NR w KQkq -;g1f3 h4f2
+donna;forchetta;BpiSz;r1bqk1nr/p4ppp/2n5/2pp4/8/1N2PN2/PP3PPP/R2QKB1R w KQkq -;b3c5 d8a5 d1d2 a5c5
+re;matto2;0KBml;rnb3Q1/pppp4/5kp1/2b5/8/8/PPPPB1qP/RNB1K1NR w KQ -;e2f3 g2f2 e1d1 f2f1
+scozzese;matto1;AcCEi;r3k1nr/pppb1ppp/8/8/QnP1q3/3p1N2/PP2BPPP/RN2K2R w KQkq -;a4b4 e4e2
+elefante;matto1;7oDtW;rnb4r/ppp3kp/3b1np1/6Q1/2B1q3/3P4/PPP2PPP/RNB2RK1 b - -;e4f5 g5h6
+donna;matto1;9CMCE;rn2kb1r/pQp1pppp/8/8/3qn1b1/2N5/PP3PPP/R1B1KBNR w KQkq -;c3e4 d4d1
+donna;forchetta;9ltZM;r3k2r/ppp1qppp/2n5/3p4/3P2b1/4PN2/PP3PPP/R2QKB1R w KQkq -;f1b5 e7b4 d1d2 b4b5
+re;matto1;8zaNR;r3kbnr/ppp2ppp/8/4p3/3nP2q/2N4P/PPPP2P1/R1BQKB1R w KQkq -;g2g3 h4g3
+vienna;matto1;35QMr;r1b1kb1r/ppp2pp1/2np4/4pP1p/2B1P1nq/2NP3P/PPP3P1/R1BQK1NR w KQkq -;e1f1 h4f2
+danese;matto1;2V7eL;r1b1k1nB/pppp1p1p/2n5/2b5/2B1P3/8/P2N1PqP/R2QK1NR w KQq -;d2f3 g2f2
+donna;matto1;Aw4Ch;r3kb1r/pp2pppp/5n2/q2P3b/1n2P3/2N2P2/PP1B2PP/R2QKBNR w KQkq -;c3e2 b4d3
+re;forchetta;8VTEn;rnb1k2r/ppp2pbp/3p1q2/8/2BPPBn1/7P/PPP3P1/RN1Q1RK1 w kq -;h3g4 f6d4 d1d4 g7d4
+scozzese;matto1;3K9Ov;r1b2knr/ppp2Bpp/2n2q2/2b3N1/4P3/3P4/PP3PPP/RNBQK2R w KQ -;f7g8 f6f2
+elefante;matto1;5s9xp;rnb2knr/pp2q3/3p1pQ1/8/2BPp3/2N5/PPP2PPP/R3K2R b KQ -;h8h6 g6g8
+donna;forchetta;BgfR7;r2qk1nr/pp3ppp/2p5/3Pp3/Qb1nP1b1/2N2N2/PP2BPPP/R1B1K2R w KQkq -;a4b4 d4c2 e1f1 c2b4
+donna;matto1;3yYQT;r1bqkb1r/pp3ppp/2n1pn2/3P4/5B2/1Qp1P3/PP3PPP/R3KBNR w KQkq -;d5c6 d8d2
+re;matto1;6w5ue;r1b1kbnr/ppp2ppp/2n5/1B2N3/3P1q2/2N1p3/PPP3PP/R1BQK2R w KQkq -;e5c6 f4f2
+donna;forchetta;1TI5O;r1bqkb1r/pp3pp1/2n4p/1B1p4/3p1B2/4PN2/PP3PPP/R2QK2R w KQkq -;d1d4 d8a5 f3d2 a5b5
+re;matto1;3NUn8;rnb1k2r/ppp1qp2/7p/3n2P1/2B2p2/2PP1N2/P1P3P1/R1BQK2R w KQkq -;e1d2 e7e3
+scozzese;matto1;B1HVK;N1bk2nr/pp1p1ppp/2n5/2b5/2B1P3/5N2/PP3PqP/R1BQK2R w KQ -;h1g1 g2f2
+donna;matto1;3pV5h;r3kbnr/pp2pppp/2p5/8/6Q1/8/Pq1BPPPP/RN2KB1R w KQkq -;d2c3 b2c1
+donna;matto1;1zFla;r1bqk2r/pp3ppp/4p3/8/1b1nP3/6P1/P2BNP1P/R2QKB1R w KQkq -;d2b4 d4f3
+re;matto1;2qwAy;r1b1k1nr/ppp2ppp/3p1q2/2b5/3nPB2/2NP2P1/PPP4P/R2QKBNR w KQkq -;g1e2 d4f3
+re;matto1;7ZJkz;r3k1nr/ppp3p1/1bnppq1p/4p1N1/1P2PP2/2PP4/P5PP/RNBQK2R w KQkq -;f4e5 f6f2
+re;matto1;4zevx;r2qkbnr/ppp2ppp/8/3PP3/2Pn4/5b2/PP1P2PP/RNBQKB1R w KQkq -;g2f3 d8h4
+re;matto1;4UPal;rn1qk2r/ppp2ppp/5n2/2b1P3/4P1b1/5Q2/PPP3PP/RNB1KBNR w KQkq -;f3f4 d8d1
+re;matto1;8HZ3X;r3k1nr/ppp2ppp/3p4/2b1P3/2B1P1b1/3P1PR1/PPP4q/RNBQK3 w Qkq -;g3g4 h2f2`;
+let gambV=null;const gamb=()=>gambV??=GAMBETTI.trim().split('\n').map(x=>{const[g,k,id,fen,m,p]=x.split(';'),pos=k==='gambetto';return{g,k,id,l:1,pos,p,m:m.split(/[ /]/),...(pos?{linea:fen.split(' ')}:{fen})}});
+const rigaG=()=>`<button class="riga" data-a="gambetti"><span><b>Contro i gambetti</b></span><em>${store.get('gam.'+exU(),'')===giorno()?'✓ Ancora':'Inizia'}</em></button>`;
+/* Prima quelle sbagliate nei giorni scorsi, poi le meno viste, nell'ordine della lista */
+function apriG(){const v=store.get('tat.'+exU(),{}),n=z=>(v[z.id]||{n:0}).n,ora=TT&&TT.z,L=gamb().filter(z=>!ora||z.id!==ora.id),z=L.find(z=>v[z.id]&&!v[z.id].ok&&v[z.id].due<=giorno())||L.reduce((a,b)=>n(b)<n(a)?b:a);motore().catch(()=>{});mettiT(z,{extra:true,per:'',gam:true})}
 /* ---------- Sicura o no?: 10 mosse giocate davvero, da giudicare con un tocco ---------- */
 /* id;posizione;mossa;presa che la punisce (vuota se e' sicura). Da partite vere dell'archivio CC0 di Lichess, controllate con Stockfish */
 const SICURE=`
@@ -2971,7 +3126,23 @@ let toccoS=0;
 function clicS(e){const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a,ora=Date.now();if(k!=='sesci'&&ora-toccoS<350)return;toccoS=ora;const fuoco=q=>{const b=$('esercizi').querySelector(q);if(b)b.focus({preventScroll:true})};if(k==='sesci'){SI=null;disegna();return $('esercizi').scrollIntoView()}if(k==='saltre'){apriS();return $('esercizi').scrollIntoView()}if(k==='ssi'||k==='sno'){rispS(k==='ssi');return fuoco('.pri')}if(k==='sav'){carteS();disegna();$('esercizi').scrollIntoView();fuoco(SI.z?'[data-a=ssi]':'.pri')}}
 /* ---------- Lezioni di apertura: poche mosse da giocare, scelte dalle difficolta' viste in partite vere ---------- */
 /* l = mosse fino a qui, d = domanda (una riga anche a 320 px), i = contesto, a = aiuto, m = mossa da imparare, p = perche', alt = altre mosse che reggono, no = errori tipici,. Il + segna quelle buone quanto la principale. Ogni mossa possibile e' stata controllata con Stockfish */
-const LEZIONI={donna:{t:'Donna fuori subito',passi:[
+const LEZIONI={italiana:{t:'Italiana',passi:[
+ {l:'e2e4 e7e5',d:'Cosa attacchi?',i:'L\'Italiana è la nostra apertura col Bianco. Ogni mossa porta fuori un pezzo.',a:'Il suo pedone in e5 è indifeso. Attaccalo con un Cavallo.',m:'g1f3',p:'Il Cavallo entra in gioco e attacca il pedone in e5. Due cose in una mossa.',
+  alt:{f1c4:'+Porti fuori l\'Alfiere. Il Cavallo però attacca subito il pedone in e5.',b1c3:'+Porti fuori un pezzo. L\'altro Cavallo però attacca subito il pedone in e5.'},no:{}},
+ {l:'e2e4 e7e5 g1f3 b8c6',d:'Dove va l\'Alfiere?',i:'Ha difeso il pedone. Ora tocca all\'Alfiere.',a:'Cerca la casa da cui guarda f7, il punto più debole vicino al suo Re.',m:'f1c4',p:'Questa è l\'Italiana: l\'Alfiere guarda f7 e si libera lo spazio per arroccare.',
+  alt:{f1b5:'+È la Spagnola, ed è forte. Qui però impariamo l\'Italiana.',b1c3:'+Porti fuori un pezzo. Poi tocca all\'Alfiere.',d2d4:'+È la Scozzese. Qui però impariamo l\'Italiana.',d2d3:'Sostieni il centro, ma chiudi la strada all\'Alfiere in f1. Prima fallo uscire.',f1e2:'Puoi arroccare, ma da e2 l\'Alfiere guarda poco. In c4 punta su f7.',f1d3:'L\'Alfiere blocca il pedone in d2, e l\'altro Alfiere resta chiuso.'},no:{}},
+ {l:'e2e4 e7e5 g1f3 b8c6 f1c4 g8f6',d:'Cosa attacca?',i:'È la risposta più comune.',a:'Attacca il pedone in e4. Difendilo con un pezzo che entra in gioco.',m:'b1c3',p:'Il Cavallo difende il pedone in e4 ed entra in gioco.',
+  alt:{d2d3:'+Difendi il pedone in e4 e apri la strada all\'altro Alfiere.',f3g5:'Attacchi f7, ma lui chiude con d5 e tu hai mosso due volte lo stesso Cavallo. Prima porta fuori gli altri pezzi.',d1e2:'Difende il pedone, ma la Donna esce presto. Meglio difendere con un Cavallo.'},no:{}},
+ {l:'e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 b1c3 f8c5',d:'E adesso?',i:'Tre pezzi fuori, niente di urgente.',a:'Tra Re e Torre non c\'è più nessuno: metti il Re al sicuro.',m:'e1g1',p:'Re al sicuro, e la Torre è più vicina al centro.',
+  alt:{d2d3:'+Sostieni il centro. Arrocca alla prossima.',c3d5:'Sembra attiva, ma muovi due volte lo stesso pezzo e lasci il pedone in e4.'},no:{}},
+ {l:'e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 b1c3 f8c5 e1g1 d7d6',d:'Quale pezzo è chiuso?',i:'Il tuo Re è al sicuro. Manca un pezzo.',a:'L\'Alfiere in c1 non può uscire. Aprigli la strada con un pedone.',m:'d2d3',p:'Apri la strada all\'ultimo Alfiere e sostieni il pedone in e4.',alt:{c3d5:'Il motore la approva, ma lasci il pedone in e4 e devi fare bene i conti. d3 è più semplice.',h2h3:'+Impedisci al suo Alfiere di arrivare in g4. Poi libera il tuo.'},no:{}},
+ {l:'e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 b1c3 f8c5 e1g1 d7d6 d2d3 c8g4',d:'Cosa blocca?',i:'Il suo Alfiere dà fastidio.',a:'Blocca il Cavallo in f3: dietro c\'è la Donna. Chiedi all\'Alfiere cosa vuole fare, con un pedone.',m:'h2h3',p:'Deve decidere subito: cambiare o andarsene. Se cambia, riprendi con la Donna.',
+  alt:{c3a4:'+Vuoi cambiare il suo Alfiere in c5. Con h3 però risolvi subito il problema in f3.',c1e3:'Porti fuori l\'ultimo pezzo, ma il Cavallo in f3 resta bloccato.'},no:{},mi:['c6d4','Ora arriva Cd4: il Cavallo in f3 è bloccato e attaccato due volte.']},
+ {l:'e2e4 e7e5 g1f3 b8c6 f1c4 c6d4',d:'Prendi in e5?',i:'Altra partita: lascia il pedone in e5 senza difesa. Sembra gratis.',a:'Guarda prima il cambio alla pari.',m:'f3d4',p:'Cambio alla pari: sparisce il suo unico pezzo in gioco, e il tuo Alfiere resta attivo.',
+  alt:{e1g1:'+Il Re è al sicuro. Il cambio in d4 però è più semplice.',b1c3:'Porti fuori un pezzo, ma il cambio in d4 è più semplice e più forte.'},no:{f3e5:'Sembra gratis, ma lui risponde Dg5 e attacca due cose insieme. Fra poco lo provi tu.'},fr:{f3e5:'d8g5'}},
+ {l:'e2e4 e7e5 g1f3 b8c6 f1c4 c6d4 f3e5',w:1,d:'Punisci Cxe5',i:'Per una mossa giochi tu il Nero. Il Bianco ha preso in e5: è l\'errore da evitare.',a:'Cerca una mossa di Donna che attacca due cose insieme.',m:'d8g5',p:'Attacchi insieme il Cavallo in e5 e il pedone in g2: attacco doppio. Per questo in e5 non si prende.',alt:{d7d5:'+Attacchi l\'Alfiere, ed è forte. Dg5 però attacca due cose insieme.'},no:{}}],
+ cerca:'un pezzo nuovo a ogni mossa: Cavalli, Alfiere, arrocco. Poi d3.',evita:'un pedone che sembra gratis, se prima non guardi la risposta.',poi:5},
+ donna:{t:'Donna fuori subito',passi:[
  {l:'e2e4 e7e5 d1h5',d:'Cosa attacca?',i:'La sua Donna è già fuori, ed è sola: ogni volta che scappa, tu porti fuori un pezzo.',a:'Attacca il pedone in e5. Difendilo sviluppando un pezzo.',m:'b8c6',p:'Il Cavallo difende il pedone in e5 ed entra in gioco. Due cose in una mossa.',
   alt:{d7d6:'+Difende il pedone. Il Cavallo però lo difende e intanto entra in gioco.',d8e7:'Difende il pedone, ma la Donna chiude il tuo Alfiere.',d8f6:'Difende il pedone, ma la Donna occupa la casa del Cavallo.',f8d6:'Difende il pedone, ma l\'Alfiere blocca il pedone in d7 e i tuoi pezzi restano chiusi.'},
   no:{g7g6:'Attacchi la Donna, ma lei prende in e5 con scacco e poi prende la Torre in h8. Fra poco lo provi tu.',g8f6:'Attacchi la Donna, ma lei prende il pedone in e5 con scacco.'}},
@@ -2999,9 +3170,9 @@ function passoA(n){const z=LA,x=z.z.passi[n];z.n=n;if(!x){z.st='fine';const f=st
 /* Giudizio su una mossa: prima i casi scritti, poi matto e pezzi in presa controllati sulla scacchiera */
 function giudA(x,s,m){const k=uci(m),n=make(s,m),mt=mates(n)[0];if(k===x.m)return{st:'bene',msg:x.p};const A=x.alt[k];if(A)return{st:'quasi',ok:A[0]==='+',msg:A.replace('+','')};if(mt)return{st:'male',msg:`Ora ${s.w?'il Nero':'il Bianco'} dà matto con ${san(n,mt)}.`,re:mt};
   const r=reply(n,DEPTH).m,giu=-q(n,-99,99,DEPTH)<=mat(s.b,s.w)-1,t=ty(s.b[m.f]),f=F(m.t);
-  if(x.no[k])return{st:'male',msg:x.no[k],re:giu?r:null};if(giu&&r&&r.cap)return{st:'male',msg:`Ora può prendere ${col(n,r.t)} con ${san(n,r)}.`,re:r};
-  if(s.w)return{st:'male',msg:'Qui c\'è di molto meglio.'};const no=t==='k'?'Il Re perde l\'arrocco e resta in mezzo.':t==='r'&&F(m.f)===7?'Muovendo la Torre non puoi più arroccare da questa parte.':t==='p'&&(f===5||f===6&&R(m.t)===4)?'Scopri il tuo Re senza motivo.':'';if(no)return{st:'male',msg:no};
-  return{st:'quasi',msg:t==='q'?'Non perdi niente, ma esci presto con la Donna: è lo stesso errore che ha fatto lui.':t==='n'&&(f===0||f===7)?'Non perdi niente, ma sul bordo il Cavallo controlla poche case.':t==='n'&&R(m.f)!==7?'Non perdi niente, ma muovi due volte lo stesso pezzo.':t==='b'&&m.t===43&&s.b[51]==='p'?'Non perdi niente, ma l\'Alfiere blocca il pedone in d7.':t==='p'&&(f<2||f>5)?'Non perdi niente, ma questo pedone non porta pezzi in gioco.':'Non perdi niente, ma qui c\'è una mossa più utile.'}}
+  if(x.no[k])return{st:'male',msg:x.no[k],re:giu?r:x.fr&&x.fr[k]?moves(n).find(y=>uci(y)===x.fr[k]):null};if(giu&&r&&r.cap)return{st:'male',msg:`Ora può prendere ${col(n,r.t)} con ${san(n,r)}.`,re:r};
+  if(x.w)return{st:'male',msg:'Qui c\'è di molto meglio.'};const mi=x.mi&&moves(n).find(y=>uci(y)===x.mi[0]);if(mi)return{st:'male',msg:x.mi[1],re:mi};const c=s.w?0:7,rr=s.w?R(m.t):7-R(m.t);const no=t==='k'&&king(s.b,s.w)===(s.w?4:60)?'Il Re perde l\'arrocco e resta in mezzo.':t==='r'&&F(m.f)===7&&king(s.b,s.w)===(s.w?4:60)?'Muovendo la Torre non puoi più arroccare da questa parte.':t==='p'&&(f===5||f===6&&rr===3)?'Scopri il tuo Re senza motivo.':'';if(no)return{st:'male',msg:no};
+  return{st:'quasi',msg:t==='q'?'Non perdi subito niente, ma la Donna esce presto. Prima Cavalli e Alfieri.':t==='n'&&(f===0||f===7)?'Non perdi subito niente, ma sul bordo il Cavallo controlla poche case.':t==='n'&&R(m.f)!==c||t==='b'&&R(m.f)!==c?'Non perdi subito niente, ma muovi due volte lo stesso pezzo.':t==='b'&&m.t===(s.w?19:43)&&s.b[s.w?11:51]===(s.w?'P':'p')?'Non perdi subito niente, ma l\'Alfiere blocca il pedone in '+(s.w?'d2':'d7')+'.':t==='p'&&(f<2||f>5)?'Non perdi subito niente, ma questo pedone non porta pezzi in gioco.':'Non perdi subito niente, ma qui c\'è una mossa più utile.'}}
 function giocaA(m){const z=LA;Object.assign(z,{m,dopo:make(z.s,m),sel:null,re:null,ok:false},giudA(z.x,z.s,m));z.anim=Date.now()-fermaClic<150?null:m;disegna()}
 function disegnaA(){const z=LA,T=z.z,el=$('esercizi'),N=T.passi.length;if(z.st==='fine'){el.innerHTML=`<div class="card focus"><p class="sm mut">${T.t}</p><h2>Da ricordare</h2><p><b>Cerca:</b> ${T.cerca}</p><p><b>Evita:</b> ${T.evita}</p><div class="row"><button class="pri" data-a="apoi">Continua la partita</button><button data-a="arif">Rifai</button><button data-a="aesci">Fine</button></div></div>`;return}
   const{x,s,st}=z,g=st==='gioca',sol=st==='soluzione',M=moves(s).find(y=>uci(y)===x.m),c={bene:'si',male:'no',quasi:'me'}[st]||'',ch=z.w?'Bianco':'Nero';

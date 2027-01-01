@@ -28,7 +28,7 @@ Alcune regole valgono solo ai livelli bassi e poi spariscono, per esempio "cambi
 | Sezione | A cosa serve |
 | --- | --- |
 | **Partite** | Le ultime 20 partite, con le abitudini rispettate e quelle saltate |
-| **Esercizi** | 5 posizioni al giorno prese dai tuoi errori, da rigiocare. Prima di muovere rispondi a una domanda: cosa può prendere lui? Quelle sbagliate tornano il giorno dopo. In più, **Chiudi la partita**: dare matto con la Donna o la Torre in 3 minuti, e un finale al giorno. E la **Tattica del giorno**, la **Partita di abitudini** e **Sicura o no?** |
+| **Esercizi** | 5 posizioni al giorno prese dai tuoi errori, da rigiocare. Prima di muovere rispondi a una domanda: cosa può prendere lui? Quelle sbagliate tornano il giorno dopo. In più, **Chiudi la partita**: dare matto con la Donna o la Torre in 3 minuti, e un finale al giorno. E la **Tattica del giorno**, la **Partita di abitudini**, **Sicura o no?** e **Contro i gambetti** |
 | **Andamento** | Il grafico del tuo Elo, quanti pezzi lasci in presa a partita, il numero che dipende da te, e in quale fase sbagli di più: apertura, mediogioco o finale. Con almeno 4 sconfitte dice anche **come perdi** più spesso: un pezzo in presa, un matto non visto o il tempo |
 | **Programma** | Il compito di oggi in cima, poi regole, video, lezioni di Lichess e due settimane guidate per ogni livello |
 
@@ -47,7 +47,9 @@ Alcune regole valgono solo ai livelli bassi e poi spariscono, per esempio "cambi
 **Rigioca questa mossa** ti fa continuare la partita vera contro Stockfish, che sbaglia più o meno come un giocatore del tuo punteggio: è tarato su partite vere intorno a 600, agli altri livelli è una stima. Sul telefono tocchi il pezzo e poi la casella; dal computer puoi anche trascinarlo col mouse. Puoi annullare una mossa o chiedere un suggerimento, e se cambi scheda la partita ti aspetta.
 La scacchiera ha colori e segni come su chess.com e sul telefono arriva ai bordi. Le **caselle gialle** sono la mossa giocata, la **freccia arancione** è la mossa consigliata e la **freccia rossa** è la risposta dell'avversario.
 
-**Donna fuori subito**, sotto Scacchiera libera: una lezione di apertura in 8 mosse. Impari a rispondere quando l'avversario porta fuori la Donna alla seconda mossa, e provi tu la punizione dell'errore più comune. Alla fine puoi continuare la partita da lì.
+**Italiana**, sotto Scacchiera libera: una lezione sulla nostra apertura col Bianco, in 8 mosse. Cavallo, Alfiere, arrocco, d3, cosa fare quando un Alfiere blocca il tuo Cavallo e il pedone che sembra gratis ma non lo è. Alla fine puoi continuare la partita da lì.
+
+**Donna fuori subito**, subito sotto: una lezione di apertura in 8 mosse. Impari a rispondere quando l'avversario porta fuori la Donna alla seconda mossa, e provi tu la punizione dell'errore più comune. Alla fine puoi continuare la partita da lì.
 
 **Le sue partite**, accanto a "Tutta la partita": apre le ultime 20 partite del tuo avversario, viste dalla sua parte, con due frasi su come gioca e quanti pezzi lascia in presa rispetto a te. **Contro di te** confronta la vostra partita con le sue ultime 10 della stessa cadenza e dice se ha giocato meglio o peggio del solito: ci mette circa un minuto, intanto puoi guardare le altre. **Torna alle mie** ti riporta dove eri. Per guardare un altro giocatore, apri la riga col tuo nome utente e tocca **Guarda le partite di un altro giocatore**. Obiettivo, Andamento ed esercizi restano sempre i tuoi. Usalo dopo la partita, non mentre giochi.
 
@@ -57,7 +59,9 @@ La scacchiera ha colori e segni come su chess.com e sul telefono arriva ai bordi
 
 **Sicura o no?**, subito sotto: 10 mosse giocate davvero in partite vere, cambi compresi. La freccia mostra la mossa e tu dici con un tocco se è sicura o se lascia qualcosa. Poi vedi chi può prendere e perché. Quelle sbagliate tornano dal giorno dopo.
 
-**Scacchiera libera**, sotto Sicura o no?: muovi tu il Bianco e il Nero, e dopo ogni mossa vedi se era la migliore, buona o un errore. La mossa giusta resta coperta: tocca **Cosa era meglio** per la mossa appena fatta, **Mossa migliore** per quella da fare. Con le frecce torni indietro e provi un'altra strada. Da una partita, **Studia** apre la stessa scacchiera in quel punto, con tutte le mosse: utile per ristudiare un gambetto.
+**Contro i gambetti**, sotto Sicura o no?: 147 posizioni per difenderti quando l'avversario ti offre un pedone in apertura. In alcune scegli come rispondere, in altre punisci un errore visto in partite vere. Si parte dai più comuni, Gambetto di Donna e Gambetto di Re. Ne fai quante vuoi, e quelle sbagliate tornano dal giorno dopo.
+
+**Scacchiera libera**, sotto Contro i gambetti: muovi tu il Bianco e il Nero, e dopo ogni mossa vedi se era la migliore, buona o un errore. La mossa giusta resta coperta: tocca **Cosa era meglio** per la mossa appena fatta, **Mossa migliore** per quella da fare. Con le frecce torni indietro e provi un'altra strada. Da una partita, **Studia** apre la stessa scacchiera in quel punto, con tutte le mosse: utile per ristudiare un gambetto.
 
 **La lezione della partita**, in Partite, sopra il cursore delle mosse: fino a 3 momenti in cui si poteva giocare meglio, anche senza errori gravi. Prima provi tu, poi vedi la mossa consigliata, il perché, cosa cercare e cosa evitare la prossima volta. Le spiegazioni seguono il tuo livello: fino a 1100 idee semplici e solo ciò che si perde o si prende subito, dopo anche linee di qualche mossa. Se il motivo non è chiaro, il momento non viene mostrato. Se nella partita c'erano tatticismi di base (attacco doppio, inchiodatura, infilata, attacco di scoperta, difensore inchiodato o da togliere, matto in una), vengono per primi: quello che hai mancato e quello che hai permesso a lui, oppure uno che hai trovato, da ripassare. Poi puoi provare 2 posizioni simili. Se nella partita ci sono errori in rosso, restano la prima cosa da sistemare. Se hai perso, dopo la lezione o l'analisi compare anche **Il momento che ha deciso**: un tocco e vai a quella mossa.
 
