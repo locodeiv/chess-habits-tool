@@ -24,6 +24,7 @@ GitHub Pages pubblica da `main`: ciò che arriva lì va online in un paio di min
 - Frecce come chess.com: arancione = mossa consigliata, rosso = risposta dell'avversario, caselle gialle = mossa giocata. Il Cavallo va a L.
 - Menu in alto, fisso, con quattro schede. Obiettivo di 5 partite in una riga sola, con sotto in piccolo la domanda da farsi mentre si gioca ("Chiediti: cosa può prendere?").
 - Sul telefono i pezzi si muovono solo toccando: strisciare sulla scacchiera fa scorrere la pagina. Si trascinano solo col mouse.
+- Due tocchi veloci non ingrandiscono mai la pagina (`touch-action` su tutto). Lo zoom con due dita resta. I campi di testo stanno a 16 px o più, altrimenti l'iPhone ingrandisce da solo.
 - Barra delle mosse: linea sottile, cursore tondo, punti solo sulle mosse da rivedere.
 - La partita si apre sempre dalla prima mossa.
 - Sugli errori la risposta resta coperta finché non viene chiesta.
