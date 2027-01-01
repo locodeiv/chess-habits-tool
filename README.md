@@ -29,7 +29,7 @@ Alcune regole valgono solo ai livelli bassi e poi spariscono, per esempio "cambi
 | --- | --- |
 | **Partite** | Le ultime 20 partite, con le abitudini rispettate e quelle saltate |
 | **Esercizi** | 5 posizioni al giorno prese dai tuoi errori, da rigiocare. Prima di muovere rispondi a una domanda: cosa può prendere lui? Quelle sbagliate tornano il giorno dopo. In più, **Chiudi la partita**: dare matto con la Donna o la Torre in 3 minuti, e un finale al giorno. E la **Tattica del giorno**, la **Partita di abitudini** e **Sicura o no?** |
-| **Andamento** | Il grafico del tuo Elo, quanti pezzi lasci in presa a partita, il numero che dipende da te, e in quale fase sbagli di più: apertura, mediogioco o finale |
+| **Andamento** | Il grafico del tuo Elo, quanti pezzi lasci in presa a partita, il numero che dipende da te, e in quale fase sbagli di più: apertura, mediogioco o finale. Con almeno 4 sconfitte dice anche **come perdi** più spesso: un pezzo in presa, un matto non visto o il tempo |
 | **Programma** | Il compito di oggi in cima, poi regole, video, lezioni di Lichess e due settimane guidate per ogni livello |
 
 ## Come si usa
