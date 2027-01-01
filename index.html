@@ -671,7 +671,10 @@ $('scorri').oninput=e=>{$('list').scrollLeft=corsa()*e.target.value/1000};$('lis
 let busy=false,loadedFor='';
 const ora=()=>new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
 async function fetchGames(u){const op=()=>({cache:'no-cache',...(AbortSignal.timeout?{signal:AbortSignal.timeout(20000)}:{})}),a=await fetch('https://api.chess.com/pub/player/'+encodeURIComponent(u)+'/games/archives',op());if(!a.ok)throw Error(a.status===404?'Utente non trovato.':'Chess.com non risponde ('+a.status+').');
-  const ar=(await a.json()).archives.reverse(),L=[];archivi=ar;presi=0;for(const x of ar.slice(0,6)){presi++;const r=await fetch(x,op());if(!r.ok)throw Error('Chess.com non risponde ('+r.status+').');L.push(...(await r.json()).games.filter(g=>g.rules==='chess'&&g.pgn&&g.time_class!=='daily'));if(L.length>=20)break}
+  const ar=(await a.json()).archives.reverse(),L=[];
+  /* L'elenco dei mesi puo' arrivare vecchio di parecchi minuti: il mese in corso si chiede sempre, altrimenti le prime partite del mese non si vedono */
+  const mese='/games/'+new Date().toISOString().slice(0,7).replace('-','/'),extra=!ar.some(x=>x.endsWith(mese));if(extra)ar.unshift('https://api.chess.com/pub/player/'+encodeURIComponent(u)+mese);
+  archivi=ar;presi=0;for(const x of ar.slice(0,6)){presi++;const r=await fetch(x,op());if(!r.ok&&extra&&presi===1)continue;if(!r.ok)throw Error('Chess.com non risponde ('+r.status+').');L.push(...(await r.json()).games.filter(g=>g.rules==='chess'&&g.pgn&&g.time_class!=='daily'));if(L.length>=20)break}
   L.sort((a,b)=>b.end_time-a.end_time);storia=L;return L.slice(0,20)}
 let archivi=[],presi=0,storia=[],prima={u:'',V:[]};
 /* Punteggio dopo ogni partita, stessa cadenza dell'ultima, al massimo 6 mesi indietro */
