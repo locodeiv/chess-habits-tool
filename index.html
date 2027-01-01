@@ -49,6 +49,7 @@ nav.tabs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2
 .chi{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;align-items:baseline;border-top:1px solid var(--line)}
 .chi details{flex:1 1 300px}.chi #status{padding:10px 0}
 #conf[open]{flex-basis:100%;padding-bottom:16px}
+.titolo{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}.titolo h2{margin:0;min-width:0;overflow-wrap:anywhere}.titolo .lin{flex:none;font-size:15px;white-space:nowrap}#ospite h2{font-size:22px}#ospite{border-top:1px solid var(--line);padding:8px 0 14px}#ospite p{margin:0 0 6px}
 #list{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}#list::-webkit-scrollbar{display:none}
 #scorri{appearance:none;width:100%;height:44px;min-height:0;margin:0 0 6px;padding:0;border:0;background:none;cursor:grab}
 #scorri::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:var(--fill)}#scorri::-moz-range-track{height:14px;border-radius:7px;background:var(--fill)}
@@ -151,7 +152,7 @@ nav.tabs button{flex:1 1 auto;justify-content:center;padding:8px 4px;min-height:
 }
 /* sul telefono la scacchiera arriva ai bordi, come su chess.com */
 @media(max-width:600px){.pb,#mossa svg.bd{margin:0 -16px}#mossa svg.bd{width:calc(100% + 32px)}svg.bd,.cas{border-radius:0}}
-@media(max-width:360px){h1{font-size:16px}.marca{gap:8px;flex:1 1 0}header.top{column-gap:8px}header.top>button{padding:11px 12px;font-size:15px}nav.tabs button{font-size:13px}.scelta button{font-size:12px;letter-spacing:-.02em}.gioco button{font-size:14px;letter-spacing:-.01em;white-space:nowrap}.card.studio{padding-top:6px}.studio .tasti{margin-bottom:6px;min-height:0}.studio .tasti button{padding:9px 4px;font-size:14px;min-height:42px}.coppia .da{padding-left:10px;padding-right:10px;font-size:15px;white-space:nowrap}}
+@media(max-width:360px){h1{font-size:16px}.marca{gap:8px;flex:1 1 0}header.top{column-gap:8px}header.top>button{padding:11px 12px;font-size:15px}nav.tabs button{font-size:13px}.scelta button{font-size:12px;letter-spacing:-.02em}.gioco button{font-size:14px;letter-spacing:-.01em;white-space:nowrap}.titolo h2{font-size:21px}#ospite h2{font-size:19px}.card.studio{padding-top:6px}.studio .tasti{margin-bottom:6px;min-height:0}.studio .tasti button{padding:9px 4px;font-size:14px;min-height:42px}.coppia .da{padding-left:10px;padding-right:10px;font-size:15px;white-space:nowrap}}
 @media(prefers-reduced-motion:no-preference){button,.btn,a.pri{transition:background-color .15s,transform .15s}.cas button{transition:none}}
 </style>
 </head>
@@ -181,6 +182,9 @@ nav.tabs button{flex:1 1 auto;justify-content:center;padding:8px 4px;min-height:
         <textarea id="pgn" aria-label="PGN"></textarea>
         <div class="row"><label>Giocavi con <select id="side"><option value="auto">rileva dal nome</option><option value="w">Bianco</option><option value="b">Nero</option></select></label><button id="paste">Analizza PGN</button></div><p id="esitoP" class="sm" role="status" style="margin:8px 0 0"></p>
       </details>
+      <details><summary>Guarda le partite di un altro giocatore</summary>
+        <div class="row"><label class="row utente">Utente chess.com <input id="altro" size="14" autocapitalize="none" autocomplete="off" spellcheck="false"></label><button id="guarda">Guarda</button></div><p id="esitoA" class="sm" role="status" style="margin:8px 0 0"></p>
+      </details>
       <details><summary>Copia i progressi su un altro dispositivo</summary>
         <p class="sm mut">Qui tocca Copia. Sull'altro dispositivo apri questa stessa voce, incolla e tocca Ripristina.</p>
         <div class="row"><button id="esporta">Copia i progressi</button></div>
@@ -190,7 +194,7 @@ nav.tabs button{flex:1 1 auto;justify-content:center;padding:8px 4px;min-height:
     </details>
     <span id="status" class="mut sm" role="status"></span>
   </div>
-  <div id="list"></div><input type="range" id="scorri" min="0" max="1000" value="0" aria-label="Scorri le partite" hidden><div id="report"></div><div id="lez"></div>
+  <div id="ospite" hidden></div><div id="list"></div><input type="range" id="scorri" min="0" max="1000" value="0" aria-label="Scorri le partite" hidden><div id="report"></div><div id="lez"></div>
 </section>
 <section id="esercizi" hidden></section>
 <section id="rigioca" hidden></section>
@@ -463,7 +467,7 @@ async function aggiornaMeta(nuova){const giro=++giroM,u=loadedFor,lv=livello();i
   for(const g of games.filter(g=>vale(g)&&g.end_time>m.da).reverse()){if(finita(m))break;if(m.es.some(x=>x[0]===g.url)||(m.no||[]).includes(g.url))continue;await new Promise(r=>setTimeout(r,8));if(giro!==giroM)return;let r;try{r=run(g,u,m.lv)}catch{continue}const ok=r.moves<10?null:METE[m.k].ok(r);if(ok===null)(m.no=m.no||[]).push(g.url);else m.es.push([g.url,ok])}
   store.set('meta.'+u,m);META={...m,u};const cp=$('capo');if(CUR&&CUR.id&&cp&&cp.dataset.meta!==firmaMeta()){if(!G&&libero())show(CUR);else if(metaDi(CUR)){cp.dataset.meta=firmaMeta();cp.innerHTML=testoMeta(CUR,META);cp.open=finita(META)}}if(!$('programma').hidden)prog()}
 const firmaMeta=()=>META&&META.u===loadedFor?META.k+META.da+'-'+META.es.length:'';
-const metaDi=r=>r.id&&firmaMeta()?META:null;
+const metaDi=r=>r.id&&!r.osp&&firmaMeta()?META:null;
 const pallini=m=>`<div class="pallini" role="img" aria-label="${buone(m)} partite buone su ${m.es.length} giocate, ${QUANTE} in tutto">${Array.from({length:QUANTE},(_,i)=>{const x=m.es[i];return`<i class="${x?(x[1]?'si':'no'):''}">${x?(x[1]?'✓':'✗'):i+1}</i>`}).join('')}</div>`;
 function testoMeta(r,m){const M=METE[m.k],gm=games.find(g=>g.url===r.id);if(m.lv!==r.lv)try{r=run(gm,m.u,m.lv)}catch{}const ok=r.moves<10||gm&&!vale(gm)?null:M.ok(r),n=m.es.length;
   if(finita(m)){const b=buone(m);return riga('Obiettivo finito:',b>=4?'abitudine presa!':b>=2?'stai imparando':'ci vuole ancora un po\'',b+' su '+QUANTE)+`<p>${b>=4?'Hai rispettato "'+M.t+'" quasi sempre. Si passa alla prossima.':'"'+M.t+'" resta il tuo obiettivo: le abitudini si fanno ripetendo.'}</p>${pallini(m)}<button data-t="meta">${b>=4?'Prossimo obiettivo':'Altre 5 partite'}</button>`}
@@ -471,7 +475,7 @@ function testoMeta(r,m){const M=METE[m.k],gm=games.find(g=>g.url===r.id);if(m.lv
 const minu=t=>t[0].toLowerCase()+t.slice(1),riga=(a,t,n,q)=>`<summary><span><span class="mut">${a}</span> <b>${esc(t)}</b>${q?`<small>${esc(q)}</small>`:''}</span>${n?`<i>${n}</i>`:''}</summary>`;
 function show(r){const mt=metaDi(r),fm=mt&&METE[mt.k],f=fm?[fm.t,null]:focusOf(r);
   const H=habits(r),val=H.filter(h=>h[0]!==null),ord=h=>h[0]===null?2:h[0]?1:0;H.sort((a,b)=>ord(a)-ord(b));const no=H.filter(h=>h[0]===false),si=H.filter(h=>h[0]!==false),righe=L=>`<div class="abit">${L.map(([o,t,d])=>`<div class="hab"><b class="${o===null?'na':o?'ok':'ko'}" role="img" aria-label="${o===null?'non valutata':o?'rispettata':'da migliorare'}">${o===null?'–':o?'✓':'✗'}</b><div><b>${t}</b><br><span class="sm mut">${esc(d)}</span></div></div>`).join('')}</div>`;
-  $('report').innerHTML=`<details id="capo" data-meta="${mt?firmaMeta():''}" class="card obi"${mt&&finita(mt)?' open':''}>${mt?testoMeta(r,mt):riga('Prossima partita:',minu(f[0]))+`<p>${esc(f[1])}</p>`}</details>
+  $('report').innerHTML=`${r.osp?'':`<details id="capo" data-meta="${mt?firmaMeta():''}" class="card obi"${mt&&finita(mt)?' open':''}>${mt?testoMeta(r,mt):riga('Prossima partita:',minu(f[0]))+`<p>${esc(f[1])}</p>`}</details>`}
   <div class="card" id="tutta"></div>
   <details class="card piega" id="errori"><summary>Tutte le mosse da rivedere</summary><div></div></details>
   <div class="card"><div class="voto"><b>${val.filter(h=>h[0]).length}/${val.length}</b><h2>abitudini rispettate</h2></div>${no.length?righe(no):'<p>Nessuna abitudine saltata.</p>'}${si.length?`<details><summary>Mostra le altre ${si.length}</summary>${righe(si)}</details>`:''}</div>
@@ -588,7 +592,7 @@ function chiSta(r,E){const i=r.i,e=E&&E[i+1];if(!conMotore())return'<p class="ri
   fraseP=[r,'Posizione: '+f];largP=la;
   return`<p class="rigaP"><span><b>Posizione:</b> ${f}</span><button data-t="mot" aria-label="Nascondi il motore">Nascondi</button></p><div class="forza" role="img" aria-label="Posizione: ${f}"><i style="width:${largP}%"></i></div>`}
 function montaTutta(r){const P=r.plies,N=P.length,mie=P.map((p,i)=>i).filter(i=>P[i].s.w===r.white),n={ok:0,me:0,ko:0},an=r.an&&r.an.fatto,w=r.white,dec=decisiva(r);mie.forEach(i=>n[livMossa(r,i).c]++);const y=i=>100-vin((w?1:-1)*r.an.ev[i].c);
-  $('tutta').innerHTML=`<h2 style="margin-bottom:4px">Tutta la partita</h2><p class="sm mut">Contro ${esc(oppo(r))}: ${r.won?'vinta':r.lost?'persa':'patta'}${r.timeout?' per il tempo':''}. ${r.white?'Bianco':'Nero'}, ${r.moves} mosse, ${esc(dt(r))}.</p><p class="conta"><span><b id="n_ok" style="color:var(--c)">${n.ok}</b> seguono le regole</span><span><b id="n_me" style="color:var(--y)">${n.me}</b> si può fare meglio</span><span><b id="n_ko" style="color:var(--r)">${n.ko}</b> contro le regole</span></p>${an&&n.ok?`<p>Delle ${n.ok} mosse che seguono le regole, <b>${mie.filter(i=>livMossa(r,i).c==='ok'&&voto(r,i)<2).length}</b> vanno bene anche per Stockfish.</p>`:''}${N>=12?'<button class="riga lz" data-t="lez"><span><b>La lezione della partita</b><br><span class="sm mut">'+(r.lost&&!r.timeout&&!n.ko&&dec<0?'Nessun errore semplice, ma qualcosa è sfuggito':'Cosa era meglio fare, e perché')+'</span></span><em>Apri</em></button>':''}${dec<0?'':`<button class="riga lz" data-t="dec"><span><b>Il momento che ha deciso</b><br><span class="sm mut">Mossa ${(dec>>1)+1}, ${esc(san(P[dec].s,P[dec].m))}</span></span><em>Vai</em></button>`}
+  $('tutta').innerHTML=`<div class="titolo"><h2>Tutta la partita</h2>${!r.osp&&/chess\.com/i.test(r.H.Site||'')&&oppo(r)?'<button class="lin" data-t="osp">Le sue partite</button>':''}</div><p class="sm" id="esitoO" role="status" style="margin:0" hidden></p><p class="sm mut">Contro ${esc(oppo(r))}: ${r.won?'vinta':r.lost?'persa':'patta'}${r.timeout?' per il tempo':''}. ${r.white?'Bianco':'Nero'}, ${r.moves} mosse, ${esc(dt(r))}.</p><p class="conta"><span><b id="n_ok" style="color:var(--c)">${n.ok}</b> seguono le regole</span><span><b id="n_me" style="color:var(--y)">${n.me}</b> si può fare meglio</span><span><b id="n_ko" style="color:var(--r)">${n.ko}</b> contro le regole</span></p>${an&&n.ok?`<p>Delle ${n.ok} mosse che seguono le regole, <b>${mie.filter(i=>livMossa(r,i).c==='ok'&&voto(r,i)<2).length}</b> vanno bene anche per Stockfish.</p>`:''}${N>=12?'<button class="riga lz" data-t="lez"><span><b>La lezione della partita</b><br><span class="sm mut">'+(r.lost&&!r.timeout&&!n.ko&&dec<0?'Nessun errore semplice, ma qualcosa è sfuggito':'Cosa era meglio fare, e perché')+'</span></span><em>Apri</em></button>':''}${dec<0?'':`<button class="riga lz" data-t="dec"><span><b>Il momento che ha deciso</b><br><span class="sm mut">Mossa ${(dec>>1)+1}, ${esc(san(P[dec].s,P[dec].m))}</span></span><em>Vai</em></button>`}
   <div class="barre" id="barre">${an?`<div class="onda"><svg viewBox="0 0 ${N} 100" preserveAspectRatio="none" aria-hidden="true"><polygon fill="#a5a8b3" points="0,100 ${r.an.ev.map((_,i)=>i+','+y(i).toFixed(1)).join(' ')} ${N},100"/><path d="M0 50H${N}" stroke="#101014" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><b id="cur"></b></div>`:''}<input type="range" id="punto" min="0" max="${N-1}" value="${r.i}" aria-label="Mossa della partita"><div class="pista"><span class="fatta"></span>${mie.map(i=>`<i class="${livMossa(r,i).c}" data-k="${i}" style="left:${100*(i+.5)/N}%"></i>`).join('')}<b id="qui"></b></div></div>
   <p class="sm mut">I punti sono le mosse da rivedere.${an?' Sopra c\'è il motore: grigio alto, stai meglio tu.':''}</p><div id="mossa"></div>
   <div id="parere">${an?'':'<button data-t="via">Analizza tutta la partita col motore</button><p class="sm mut" style="margin-top:8px">Aggiunge il grafico di chi stava meglio. Circa '+Math.max(5,Math.ceil(N*.13/5)*5)+' secondi.</p>'}</div>`;
@@ -651,7 +655,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)zitto()});a
 cercaVoce();if(SY){if(SY.addEventListener)SY.addEventListener('voiceschanged',cercaVoce);[300,1500,4000].forEach(k=>setTimeout(()=>voceIt||cercaVoce(),k))}
 const brutta=(r,j)=>r.plies[j].s.w===r.white&&livMossa(r,j).c==='ko';
 $('report').addEventListener('click',e=>{const h=e.target.closest('[data-vai]');if(h&&CUR){CUR.i=+h.dataset.vai;CUR.toccata=true;mossaTutta(CUR);$('mossa').scrollIntoView();return}
-  const b=e.target.closest('[data-t]');if(!b||!CUR)return;const k=b.dataset.t,r=CUR;if(k==='via')return analizzaTutta(r);if(k==='lez')return apriL(r);if(k==='dec'){r.i=decisiva(r);r.toccata=true;mossaTutta(r);$('mossa').scrollIntoView();return}if(k==='meta'){b.disabled=true;b.textContent='Scelgo...';scrollTo(0,0);return aggiornaMeta(true)}r.toccata=true;if(k==='mostra'){(r.vis=r.vis||{})[r.i]=true;return mossaTutta(r,true)}if(k==='mot'){store.set('motore',conMotore()?0:1);guasto=0;mossaTutta(r);const f=$('mossa').querySelector('[data-t="mot"]');if(f)f.focus({preventScroll:true});return}
+  const b=e.target.closest('[data-t]');if(!b||!CUR)return;const k=b.dataset.t,r=CUR;if(k==='via')return analizzaTutta(r);if(k==='lez')return apriL(r);if(k==='osp')return ospite(oppo(r),b,$('esitoO'));if(k==='dec'){r.i=decisiva(r);r.toccata=true;mossaTutta(r);$('mossa').scrollIntoView();return}if(k==='meta'){b.disabled=true;b.textContent='Scelgo...';scrollTo(0,0);return aggiornaMeta(true)}r.toccata=true;if(k==='mostra'){(r.vis=r.vis||{})[r.i]=true;return mossaTutta(r,true)}if(k==='mot'){store.set('motore',conMotore()?0:1);guasto=0;mossaTutta(r);const f=$('mossa').querySelector('[data-t="mot"]');if(f)f.focus({preventScroll:true});return}
   if(k==='err'){const n=r.plies.length;for(let d=1;d<=n;d++){const j=(r.i+d)%n;if(brutta(r,j)){r.i=j;break}}}else r.i=Math.max(0,Math.min(r.plies.length-1,r.i+ +k));
   mossaTutta(r);const f=$('mossa').querySelector(`[data-t="${k}"]`);if(f)f.focus({preventScroll:true})});
 /* Prima visita */
@@ -665,19 +669,19 @@ let cadDi=null,cadV='';const cad=()=>{if(cadDi!==games){cadDi=games;const n={};g
 const punti=()=>{const g=games.find(g=>g.time_class===cad());return g?(g.white.username.toLowerCase()===loadedFor?g.white:g.black).rating:store.get('punti.'+(loadedFor||$('user').value.trim().toLowerCase()),0)};
 const livDi=e=>e>=1550?4:e>=1100?3:e>=700?2:1,livello=e=>store.get('liv',0)||livDi(e??punti());
 function mostraLiv(tieni){const v=store.get('liv',0);$('liv').value=v;$('liv').options[0].textContent=games.length?'Automatico ('+LIV[livDi(punti())-1].nome+')':'Automatico';if(!tieni)vista=livello();$('chi').textContent=games.length?loadedFor+', livello '+LIV[livello()-1].nome:'Il tuo nome utente';prog()}
-function renderList(u){$('list').innerHTML=games.map((g,i)=>{const w=g.white.username.toLowerCase()===u,m=w?g.white:g.black,o=w?g.black:g.white,k=m.result==='win'?'W':o.result==='win'?'L':'D';return`<button class="game" data-i="${i}" aria-selected="false"><span class="res ${k}" role="img" aria-label="${{W:'Vinta',L:'Persa',D:'Patta'}[k]}">${{W:'V',L:'P',D:'=' }[k]}</span><span style="min-width:0"><b>${esc(o.username)}</b><span class="sm mut">${new Date(g.end_time*1000).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}, ${m.rating}</span></span></button>`}).join('');$('list').scrollLeft=0;barraP()}
+function renderList(u,L=games){$('list').innerHTML=L.map((g,i)=>{const w=g.white.username.toLowerCase()===u,m=w?g.white:g.black,o=w?g.black:g.white,k=m.result==='win'?'W':o.result==='win'?'L':'D';return`<button class="game" data-i="${i}" aria-selected="false"><span class="res ${k}" role="img" aria-label="${{W:'Vinta',L:'Persa',D:'Patta'}[k]}">${{W:'V',L:'P',D:'=' }[k]}</span><span style="min-width:0"><b>${esc(o.username)}</b><span class="sm mut">${new Date(g.end_time*1000).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}, ${m.rating}</span></span></button>`}).join('');$('list').scrollLeft=0;barraP()}
 /* Barra per scorrere le partite */
 const corsa=()=>$('list').scrollWidth-$('list').clientWidth;
 function barraP(){const c=corsa();$('scorri').hidden=c<=4&&!$('partite').hidden;if(c>4)$('scorri').value=1000*$('list').scrollLeft/c}
 $('scorri').oninput=e=>{$('list').scrollLeft=corsa()*e.target.value/1000};$('list').addEventListener('scroll',barraP,{passive:true});addEventListener('resize',barraP);
 let busy=false,loadedFor='';
 const ora=()=>new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
-async function fetchGames(u){const op=()=>({cache:'no-cache',...(AbortSignal.timeout?{signal:AbortSignal.timeout(20000)}:{})}),a=await fetch('https://api.chess.com/pub/player/'+encodeURIComponent(u)+'/games/archives',op());if(!a.ok)throw Error(a.status===404?'Utente non trovato.':'Chess.com non risponde ('+a.status+').');
+async function fetchGames(u,osp){const op=()=>({cache:'no-cache',...(AbortSignal.timeout?{signal:AbortSignal.timeout(20000)}:{})}),a=await fetch('https://api.chess.com/pub/player/'+encodeURIComponent(u)+'/games/archives',op());if(!a.ok)throw Error(a.status===404?'Utente non trovato.':'Chess.com non risponde ('+a.status+').');
   const ar=(await a.json()).archives.reverse(),L=[];
   /* L'elenco dei mesi puo' arrivare vecchio di parecchi minuti: il mese in corso si chiede sempre, altrimenti le prime partite del mese non si vedono */
   const mese='/games/'+new Date().toISOString().slice(0,7).replace('-','/'),extra=!ar.some(x=>x.endsWith(mese));if(extra)ar.unshift('https://api.chess.com/pub/player/'+encodeURIComponent(u)+mese);
-  archivi=ar;presi=0;for(const x of ar.slice(0,6)){presi++;const r=await fetch(x,op());if(!r.ok&&extra&&presi===1)continue;if(!r.ok)throw Error('Chess.com non risponde ('+r.status+').');L.push(...(await r.json()).games.filter(g=>g.rules==='chess'&&g.pgn&&g.time_class!=='daily'));if(L.length>=20)break}
-  L.sort((a,b)=>b.end_time-a.end_time);storia=L;return L.slice(0,20)}
+  let k=0;for(const x of ar.slice(0,6)){k++;const r=await fetch(x,op());if(!r.ok&&extra&&k===1)continue;if(!r.ok)throw Error('Chess.com non risponde ('+r.status+').');L.push(...(await r.json()).games.filter(g=>g.rules==='chess'&&g.pgn&&g.time_class!=='daily'));if(L.length>=20)break}
+  L.sort((a,b)=>b.end_time-a.end_time);if(!osp){archivi=ar;presi=k;storia=L}return L.slice(0,20)}
 let archivi=[],presi=0,storia=[],prima={u:'',V:[]};
 /* Punteggio dopo ogni partita, stessa cadenza dell'ultima, al massimo 6 mesi indietro */
 async function eloStoria(u){const k=cad(),mese=x=>{const m=x.match(/(\d{4})\/(\d\d)$/);return m[1]*12+ +m[2]};
@@ -712,31 +716,52 @@ async function load(auto){const u=auto?loadedFor:$('user').value.trim().toLowerC
   if(busy){if(!auto)$('status').textContent='Sto già caricando, un attimo...';return}
   busy=true;let fresh=!auto;if(!auto){$('status').textContent='Carico...';$('load').disabled=true}
   try{const L=await fetchGames(u);fresh=!auto||(L[0]&&L[0].url)!==(games[0]&&games[0].url);
-    if(fresh){const url=aperta>=0&&games[aperta]?games[aperta].url:'',calmo=!auto||libero(),pos=$('list').scrollLeft;games=L;if(u!==loadedFor){TT=SI=null;if(LZ)chiudiL()}loadedFor=u;store.set('user',u);if(L.length)store.set('punti.'+u,punti());
-      if(!auto)$('conf').open=!L.length;mostraLiv(auto);renderList(u);
-      if(!L.length){CUR=null;aperta=-1;$('report').innerHTML='<div class="card"><h2>Nessuna partita recente</h2><p>Leggo solo le partite dal vivo a scacchi normali: quelle giornaliere e le varianti non sono incluse.</p></div>'}
+    if(fresh){const url=aperta>=0&&games[aperta]?games[aperta].url:'',calmo=!OS&&(!auto||libero()),pos=$('list').scrollLeft;games=L;if(u!==loadedFor){TT=SI=null;if(LZ)chiudiL()}loadedFor=u;store.set('user',u);if(L.length)store.set('punti.'+u,punti());
+      if(!auto)$('conf').open=!L.length;mostraLiv(auto);if(!OS)renderList(u);
+      if(OS)$('nuova').hidden=!L.length;else if(!L.length){CUR=null;aperta=-1;$('report').innerHTML='<div class="card"><h2>Nessuna partita recente</h2><p>Leggo solo le partite dal vivo a scacchi normali: quelle giornaliere e le varianti non sono incluse.</p></div>'}
       else if(calmo)open_(0);
       else{aperta=url?L.findIndex(g=>g.url===url):-1;segnaAperta();$('list').scrollLeft=pos;$('nuova').hidden=false}}
     $('status').textContent=(auto&&fresh?'Nuova partita trovata, ':(games.length===1?'1 partita recente, ':games.length+' partite recenti, '))+'aggiornato alle '+ora()}
   catch(e){fresh=!auto;if(!auto){$('conf').open=true;$('status').textContent=e instanceof TypeError?'Connessione a chess.com non riuscita. Puoi incollare il PGN qui sotto.':/Timeout|Abort/.test(e.name)?'Connessione troppo lenta. Riprova fra poco.':e.message}}
   finally{busy=false;$('load').disabled=false;if(fresh&&games.length)setTimeout(()=>aggiornaMeta(),60);if(fresh){if(!$('andamento').hidden)trend();if(!$('esercizi').hidden&&!X)esercizi()}}}
 /* Vero se l'utente non sta guardando nulla che una partita nuova gli toglierebbe */
-const libero=()=>!LZ&&aperta===0&&!$('partite').hidden&&scrollY<200&&CUR&&!CUR.toccata&&!document.querySelector('#parere .barra');
+const libero=()=>!LZ&&!OS&&aperta===0&&!$('partite').hidden&&scrollY<200&&CUR&&!CUR.toccata&&!document.querySelector('#parere .barra');
 const segnaAperta=()=>document.querySelectorAll('.game').forEach((b,j)=>b.setAttribute('aria-selected',j===aperta));
-$('nuova').onclick=()=>{lasciaG();document.querySelector('[data-tab=partite]').click();open_(0)};
+$('nuova').onclick=()=>{lasciaG();if(OS)viaOspite();document.querySelector('[data-tab=partite]').click();open_(0)};
 setInterval(()=>{if(!document.hidden)load(true)},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(true)});
 let aperta=0;
-function open_(i){zitto();aperta=i;segnaAperta();if(i===0)$('nuova').hidden=true;$('report').innerHTML='<div class="card">Analizzo...</div>';setTimeout(()=>{try{if(aperta===i){const r=run(games[i],loadedFor);r.i=0;r.toccata=false;show(r)}}catch(e){$('report').textContent=e.message}},30)}
+function open_(i){zitto();aperta=i;segnaAperta();if(i===0&&!OS)$('nuova').hidden=true;$('report').innerHTML='<div class="card">Analizzo...</div>';setTimeout(()=>{try{if(aperta===i){const r=OS?run(OS.L[i],OS.u,OS.lv):run(games[i],loadedFor);r.osp=!!OS;r.i=0;r.toccata=false;show(r)}}catch(e){$('report').textContent=e.message}},30)}
 $('list').onclick=e=>{const b=e.target.closest('.game');if(b)open_(+b.dataset.i)};$('load').onclick=()=>{try{navigator.storage.persist().catch(()=>{})}catch{}load()};$('user').onkeydown=e=>{if(e.key==='Enter')load()};
 $('paste').onclick=()=>{try{if(!$('pgn').value.trim())throw Error('Prima incolla qui sopra il testo della partita.');const p=parsePgn($('pgn').value),sd=$('side').value,c=sd==='auto'?colorOf(p.H,$('user').value.trim().toLowerCase()):sd==='w';if(c===null)throw Error('Non riconosco il tuo nome nel PGN: scegli il colore.');aperta=-1;segnaAperta();show(analyse(p,c,livello(+(c?p.H.WhiteElo:p.H.BlackElo)||0)));$('status').textContent='PGN analizzato';$('esitoP').textContent='';$('pgn').value='';$('pgn').blur();$('conf').open=false;$('report').scrollIntoView({block:'start'})}catch(e){$('esitoP').textContent=e.message}};
+/* ---------- Le partite di un altro giocatore: si guardano senza toccare le proprie (nome, obiettivo, Andamento, esercizi) ---------- */
+let OS=null,giroO=0;
+async function ospite(nome,b,esito){const u=String(nome||'').trim().toLowerCase(),giro=++giroO,prima=CUR,dove=scrollY,dice=x=>{esito.textContent=x;esito.hidden=!x};if(!u)return dice('Scrivi prima un nome utente di chess.com.');if(u===loadedFor)return dice('Questo sei tu: le tue partite sono già qui.');
+  dice('');b.disabled=true;const testo=b.textContent;b.textContent='Carico...';
+  try{const L=await fetchGames(u,true);if(giro!==giroO||CUR!==prima||G||LZ||$('partite').hidden)return;if(!L.length)return dice('Nessuna partita recente dal vivo.');const io=g=>g.white.username.toLowerCase()===u?g.white:g.black;
+    OS={u,nome:io(L[0]).username,L,lv:games.length?livello():livDi(io(L[0]).rating),prima,aperta,dove};$('conf').open=false;document.querySelector('.chi').hidden=true;$('altro').value='';disegnaO('<p class="sm mut" id="attO">Guardo come gioca...</p>');$('ospite').hidden=false;renderList(u,L);open_(0);scrollTo(0,0);comeGioca(OS)}
+  catch(e){if(giro===giroO)dice(e instanceof TypeError?'Connessione a chess.com non riuscita.':/Timeout|Abort/.test(e.name)?'Connessione troppo lenta. Riprova fra poco.':e.message)}
+  finally{b.disabled=false;b.textContent=testo}}
+function disegnaO(x){$('ospite').innerHTML=`<div class="titolo"><h2>${esc(OS.nome)}</h2><button class="lin" id="mie">${games.length?'Torna alle mie':'Chiudi'}</button></div>${x}<p class="sm mut">Partite viste dalla sua parte: nei commenti "tu" è ${esc(OS.nome)}.</p>`;$('mie').onclick=()=>{const o=OS;viaOspite();if(o.prima){aperta=o.prima.id?games.findIndex(g=>g.url===o.prima.id):-1;segnaAperta();show(o.prima);scrollTo(0,o.dove)}else if(games.length)open_(0);else benvenuto()}}
+/* Solo l'elenco torna alle proprie partite: chi chiama decide quale aprire */
+function viaOspite(){zitto();if(LZ)chiudiL();OS=null;giroO++;aperta=-1;$('ospite').hidden=true;$('ospite').innerHTML='';document.querySelector('.chi').hidden=false;renderList(loadedFor)}
+/* Due frasi su come gioca, contate sulle ultime partite. Con pochi dati non si dice niente */
+async function comeGioca(o){const mieL=games.filter(vale).slice(0,10),lente=o.L.filter(g=>g.time_class!=='bullet'),sue=(lente.length>=5?lente:o.L).slice(0,10),tot=sue.length+mieL.length;let fatte=0;const leggi=async(L,u,lv)=>{const rs=[];for(const g of L){const q=$('attO');if(q)q.textContent=`Guardo come gioca, ${++fatte} di ${tot}...`;await new Promise(r=>setTimeout(r,10));if(OS!==o)return null;try{rs.push(run(g,u,lv))}catch{}}return rs},rs=await leggi(sue,o.u,o.lv);if(!rs)return;const mie=await leggi(mieL,loadedFor,o.lv);if(!mie)return;
+  const scelta=(L,i)=>{const n={};for(const r of L){const p=r.plies[i],m=san(p.s,p.m);n[m]=(n[m]||0)+1}const[m,k]=Object.entries(n).sort((a,b)=>b[1]-a[1])[0]||[];return L.length<3?'':k/L.length>=.75?'quasi sempre '+m:k/L.length>=.5?'spesso '+m:'ogni volta una mossa diversa'},
+    w=scelta(rs.filter(r=>r.white),0),n=scelta(rs.filter(r=>!r.white&&r.plies.length>1&&san(r.plies[0].s,r.plies[0].m)==='e4'),1),E=rs.flatMap(r=>r.errs.filter(e=>COSA[e.k]&&!e.again&&(o.lv>1||e.k!=='tattica'))),c={};E.forEach(e=>c[e.k]=(c[e.k]||0)+1);
+  const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0],F=fasi(rs),f=F&&F.V[0].q>=F.V[1].q*1.2?FASI[F.V[0].i]:'',avg=L=>(L.reduce((x,r)=>x+r.n.presa+r.n.matto,0)/L.length).toFixed(1).replace('.',',');
+  const a=[w&&'Col Bianco gioca '+w,n&&(w?'contro e4 risponde ':'Contro e4 risponde ')+n].filter(Boolean).join('; '),s=E.length>=5&&top?(f?'Sbaglia di più '+f+'. ':'')+'Errore più frequente: '+COSA[top[0]]+'.':'';
+  disegnaO(`${a?`<p>${esc(a)}.</p>`:''}${s?`<p>${s}</p>`:''}${rs.length>=5?`<p>Pezzi in presa per partita: <b>${avg(rs)}</b>${mie.length>=5?`. I tuoi: <b>${avg(mie)}</b>`:''}.</p>`:''}${a||s||rs.length>=5?'':'<p>Troppo poche partite per dire come gioca.</p>'}`)}
+const COSA={presa:'lascia pezzi in presa',matto:'non vede un matto in una mossa',gratis:'non prende i pezzi gratis',tattica:'non vede le tattiche brevi'};
+$('guarda').onclick=()=>ospite($('altro').value,$('guarda'),$('esitoA'));$('altro').onkeydown=e=>{if(e.key==='Enter')$('guarda').click()};
 /* Andamento */
 let giroT=0;
 const ATTESA_TXT='<div class="card" role="status">Sto caricando le tue partite, un attimo...</div>';
 /* In quale fase si sbaglia di piu': errori gravi rispetto alle mosse giocate in quella fase, cosi' la fase piu' lunga non vince sempre */
 const FASI=['in apertura','nel mediogioco','nel finale'],fase=(s,no)=>s.b.filter(p=>p&&!/[pk]/i.test(p)).length<=6?2:no<=10?0:1;
-function doveSbagli(rs){const M=[0,0,0],K=[0,0,0];for(const r of rs){r.plies.forEach((p,i)=>{if(p.s.w===r.white)M[fase(p.s,(i>>1)+1)]++});for(const e of r.errs)if(['presa','matto','gratis','tattica'].includes(e.k)&&!e.again)K[fase(e.s,e.no)]++}
-  const tot=K[0]+K[1]+K[2];if(rs.length<5||tot<5)return'';const V=[0,1,2].filter(i=>M[i]>=25).map(i=>({i,q:K[i]/M[i]})).sort((a,b)=>b.q-a.q);if(V.length<2)return'';const n=x=>Math.max(1,Math.round(1/x.q)),[a,...z]=V;
+function fasi(rs){const M=[0,0,0],K=[0,0,0];for(const r of rs){r.plies.forEach((p,i)=>{if(p.s.w===r.white)M[fase(p.s,(i>>1)+1)]++});for(const e of r.errs)if(['presa','matto','gratis','tattica'].includes(e.k)&&!e.again)K[fase(e.s,e.no)]++}
+  const tot=K[0]+K[1]+K[2];if(rs.length<5||tot<5)return null;const V=[0,1,2].filter(i=>M[i]>=25).map(i=>({i,q:K[i]/M[i]})).sort((a,b)=>b.q-a.q);return V.length<2?null:{V,M,K,tot}}
+function doveSbagli(rs){const D=fasi(rs);if(!D)return'';const{V,M,K,tot}=D,n=x=>Math.max(1,Math.round(1/x.q)),[a,...z]=V;
   return`<p><b>Dove sbagli di più:</b> ${a.q<z[0].q*1.2?`più o meno allo stesso modo in tutta la partita, un errore grave ogni ${n({q:tot/(M[0]+M[1]+M[2])})} mosse`:`${FASI[a.i]}, un errore grave ogni ${n(a)} mosse. ${z.map((x,k)=>(k?FASI[x.i]:FASI[x.i][0].toUpperCase()+FASI[x.i].slice(1))+' '+(K[x.i]?'uno ogni '+n(x):'nessuno')).join(', ')}`}.</p>`}
 async function trend(){const el=$('andamento'),u=loadedFor;if(!games.length){el.innerHTML=busy?ATTESA_TXT:'<div class="card">Prima carica le partite nella scheda Partite.</div>';return}
   const giro=++giroT;el.innerHTML='<div class="card focus" id="frase">Leggo i tuoi risultati...</div><div class="card" id="elo"></div><div id="pezzi"></div>';const E=await eloStoria(loadedFor);if(giro!==giroT)return;if(E.length)mostraElo(E);
@@ -745,7 +770,7 @@ async function trend(){const el=$('andamento'),u=loadedFor;if(!games.length){el.
   const col=[['Avversario',r=>`<button class="lin" data-apri="${esc(r.id)}">${esc(oppo(r))}</button><br><span class="sm mut">${esc(dt(r))}</span>`],['Esito',r=>r.won?'Vinta':r.lost?'Persa':'Patta'],['In presa',bad],['Arrocco',r=>r.castled?'mossa '+r.castled:'mai']];
   const meta=rs.length>=10?[rs.slice(0,5),rs.slice(5,10)].map(a=>a.reduce((x,r)=>x+bad(r),0)/5):null;
   pz.innerHTML=`<div class="card"><h2>Pezzi in presa per partita: ${avg(rs,bad)}</h2><p>Obiettivo: ${lv===1?'massimo 1':'meno di 1'}. È il numero che dipende da te: se scende, l'Elo lo segue.</p>${meta?`<p>Ultime 5 partite: <b>${avg(rs.slice(0,5),bad)}</b>. Le 5 prima: <b>${avg(rs.slice(5,10),bad)}</b>.${meta[0]<meta[1]?' Stai migliorando.':meta[0]>meta[1]?' Riparti dalla domanda: cosa può prendere?':''}</p>`:''}${doveSbagli(rs)}${lv>1?`<p>Tattiche perse per partita: ${avg(rs,r=>r.n.tattica)}</p>`:''}${tempo_>1?`<p>Sconfitte per il tempo: <b>${tempo_} su ${perse}</b>. In Esercizi trovi i matti da fare in 3 minuti.</p>`:''}<p class="sm mut">Arrocco entro la mossa ${lim}: ${rs.filter(r=>r.castled&&r.castled<=lim).length} partite su ${rs.length}. I pezzi in presa contano anche quando l'avversario non li ha visti.</p></div><details class="card piega"><summary>Partita per partita</summary><div class="tw"><table><thead><tr>${col.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${rs.map(r=>`<tr>${col.map(c=>`<td>${c[1](r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`}
-$('andamento').onclick=e=>{const b=e.target.closest('[data-apri]');if(!b)return;const i=games.findIndex(g=>g.url===b.dataset.apri);if(i<0)return;lasciaG();document.querySelector('[data-tab=partite]').click();open_(i)};
+$('andamento').onclick=e=>{const b=e.target.closest('[data-apri]');if(!b)return;const i=games.findIndex(g=>g.url===b.dataset.apri);if(i<0)return;lasciaG();if(OS)viaOspite();document.querySelector('[data-tab=partite]').click();open_(i)};
 /* ---------- Esercizi sulle proprie posizioni ---------- */
 const toFen=s=>{let o='';for(let r=7;r>=0;r--){let e=0;for(let f=0;f<8;f++){const p=s.b[sq(f,r)];if(p){if(e)o+=e;e=0;o+=p}else e++}if(e)o+=e;if(r)o+='/'}return o+(s.w?' w ':' b ')+(s.c||'-')+' '+(s.ep>=0?nm(s.ep):'-')};
 const giorno=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('sv')},ATTESA=[1,3,7,14,30],PER_GIORNO=5;
