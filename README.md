@@ -53,6 +53,8 @@ La scacchiera ha colori e segni come su chess.com e sul telefono arriva ai bordi
 
 **Sicura o no?**, subito sotto: 10 mosse giocate davvero in partite vere, cambi compresi. La freccia mostra la mossa e tu dici con un tocco se è sicura o se lascia qualcosa. Poi vedi chi può prendere e perché. Quelle sbagliate tornano dal giorno dopo.
 
+**Scacchiera libera**, sotto Sicura o no?: muovi tu il Bianco e il Nero, e dopo ogni mossa vedi se era la migliore, buona o un errore. La mossa giusta resta coperta: tocca **Cosa era meglio** per la mossa appena fatta, **Mossa migliore** per quella da fare. Con le frecce torni indietro e provi un'altra strada. Da una partita, **Studia** apre la stessa scacchiera in quel punto, con tutte le mosse: utile per ristudiare un gambetto.
+
 **La lezione della partita**, in Partite, sopra il cursore delle mosse: fino a 3 momenti in cui si poteva giocare meglio, anche senza errori gravi. Prima provi tu, poi vedi la mossa consigliata, il perché, cosa cercare e cosa evitare la prossima volta. Le spiegazioni seguono il tuo livello: fino a 1100 idee semplici e solo ciò che si perde o si prende subito, dopo anche linee di qualche mossa. Se il motivo non è chiaro, il momento non viene mostrato. Se nella partita c'erano tatticismi di base (attacco doppio, inchiodatura, infilata, attacco di scoperta, difensore inchiodato o da togliere, matto in una), vengono per primi: quello che hai mancato e quello che hai permesso a lui, oppure uno che hai trovato, da ripassare. Poi puoi provare 2 posizioni simili. Se nella partita ci sono errori in rosso, restano la prima cosa da sistemare. Se hai perso, dopo la lezione o l'analisi compare anche **Il momento che ha deciso**: un tocco e vai a quella mossa.
 
 ## Installarlo come app
