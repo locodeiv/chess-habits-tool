@@ -681,7 +681,7 @@ async function fetchGames(u,osp){const op=()=>({cache:'no-cache',...(AbortSignal
   /* L'elenco dei mesi puo' arrivare vecchio di parecchi minuti: il mese in corso si chiede sempre, altrimenti le prime partite del mese non si vedono */
   const mese='/games/'+new Date().toISOString().slice(0,7).replace('-','/'),extra=!ar.some(x=>x.endsWith(mese));if(extra)ar.unshift('https://api.chess.com/pub/player/'+encodeURIComponent(u)+mese);
   let k=0;for(const x of ar.slice(0,6)){k++;const r=await fetch(x,op());if(!r.ok&&extra&&k===1)continue;if(!r.ok)throw Error('Chess.com non risponde ('+r.status+').');L.push(...(await r.json()).games.filter(g=>g.rules==='chess'&&g.pgn&&g.time_class!=='daily'));if(L.length>=20)break}
-  L.sort((a,b)=>b.end_time-a.end_time);if(!osp){archivi=ar;presi=k;storia=L}return L.slice(0,20)}
+  L.sort((a,b)=>b.end_time-a.end_time);if(osp)return L;archivi=ar;presi=k;storia=L;return L.slice(0,20)}
 let archivi=[],presi=0,storia=[],prima={u:'',V:[]};
 /* Punteggio dopo ogni partita, stessa cadenza dell'ultima, al massimo 6 mesi indietro */
 async function eloStoria(u){const k=cad(),mese=x=>{const m=x.match(/(\d{4})\/(\d\d)$/);return m[1]*12+ +m[2]};
@@ -738,11 +738,24 @@ $('paste').onclick=()=>{try{if(!$('pgn').value.trim())throw Error('Prima incolla
 let OS=null,giroO=0;
 async function ospite(nome,b,esito){const u=String(nome||'').trim().toLowerCase(),giro=++giroO,prima=CUR,dove=scrollY,dice=x=>{esito.textContent=x;esito.hidden=!x};if(!u)return dice('Scrivi prima un nome utente di chess.com.');if(u===loadedFor)return dice('Questo sei tu: le tue partite sono già qui.');
   dice('');b.disabled=true;const testo=b.textContent;b.textContent='Carico...';
-  try{const L=await fetchGames(u,true);if(giro!==giroO||CUR!==prima||G||LZ||$('partite').hidden)return;if(!L.length)return dice('Nessuna partita recente dal vivo.');const io=g=>g.white.username.toLowerCase()===u?g.white:g.black;
-    OS={u,nome:io(L[0]).username,L,lv:games.length?livello():livDi(io(L[0]).rating),prima,aperta,dove};$('conf').open=false;document.querySelector('.chi').hidden=true;$('altro').value='';disegnaO('<p class="sm mut" id="attO">Guardo come gioca...</p>');$('ospite').hidden=false;renderList(u,L);open_(0);scrollTo(0,0);comeGioca(OS)}
+  try{const tutte=await fetchGames(u,true),L=tutte.slice(0,20);if(giro!==giroO||CUR!==prima||G||LZ||$('partite').hidden)return;if(!L.length)return dice('Nessuna partita recente dal vivo.');const io=g=>g.white.username.toLowerCase()===u?g.white:g.black;
+    const con=prima&&!prima.osp&&prima.id&&oppo(prima).toLowerCase()===u?games.find(g=>g.url===prima.id):games.find(g=>[g.white,g.black].some(x=>x.username.toLowerCase()===u));
+    OS={u,nome:io(L[0]).username,L,tutte,con,lv:games.length?livello():livDi(io(L[0]).rating),prima,aperta,dove};$('conf').open=false;document.querySelector('.chi').hidden=true;$('altro').value='';disegnaO('<p class="sm mut" id="attO">Guardo come gioca...</p>');$('ospite').hidden=false;renderList(u,L);open_(0);scrollTo(0,0);comeGioca(OS)}
   catch(e){if(giro===giroO)dice(e instanceof TypeError?'Connessione a chess.com non riuscita.':/Timeout|Abort/.test(e.name)?'Connessione troppo lenta. Riprova fra poco.':e.message)}
   finally{b.disabled=false;b.textContent=testo}}
-function disegnaO(x){$('ospite').innerHTML=`<div class="titolo"><h2>${esc(OS.nome)}</h2><button class="lin" id="mie">${games.length?'Torna alle mie':'Chiudi'}</button></div>${x}<p class="sm mut">Partite viste dalla sua parte: nei commenti "tu" è ${esc(OS.nome)}.</p>`;$('mie').onclick=()=>{const o=OS;viaOspite();if(o.prima){aperta=o.prima.id?games.findIndex(g=>g.url===o.prima.id):-1;segnaAperta();show(o.prima);scrollTo(0,o.dove)}else if(games.length)open_(0);else benvenuto()}}
+function disegnaO(x){OS.testo=x;$('ospite').innerHTML=`<div class="titolo"><h2>${esc(OS.nome)}</h2><button class="lin" id="mie">${games.length?'Torna alle mie':'Chiudi'}</button></div>${x}${rigaContro(OS)}<p class="sm mut">Partite viste dalla sua parte: nei commenti "tu" è ${esc(OS.nome)}.</p>`;$('mie').onclick=()=>{const o=OS;viaOspite();if(o.prima){aperta=o.prima.id?games.findIndex(g=>g.url===o.prima.id):-1;segnaAperta();show(o.prima);scrollTo(0,o.dove)}else if(games.length)open_(0);else benvenuto()};const c=$('contro');if(c)c.onclick=()=>contro(OS)}
+/* Contro di te ha giocato meglio o peggio del solito? Il motore misura quanto perde a ogni mossa nella partita con te e nelle sue ultime con la stessa cadenza. Si parte solo con un tocco */
+const DETTI=new Map();
+function rigaContro(o){if(!o.con)return'';const d=DETTI.get(o.con.url);if(d)return`<p role="status">${d}</p>`;return o.avanti?`<p class="sm mut" id="attC" role="status">${o.avanti}</p>`:`<button class="riga lz" id="contro"><span><b>Contro di te</b><br><span class="sm mut">${o.guasto||'Ha giocato meglio o peggio del solito?'}</span></span><em>Confronta</em></button>`}
+async function contro(o){const altre=o.tutte.filter(g=>g.url!==o.con.url&&g.time_class===o.con.time_class),V=[],ridi=()=>{if(OS===o)disegnaO(o.testo)},fine=x=>{DETTI.set(o.con.url,x);ridi()};o.guasto='';o.avanti='Carico il motore...';ridi();
+  const misura=async(g,n)=>{const r=run(g,o.u,o.lv),P=r.plies,S=P.map(p=>p.s).concat(r.end||make(P[P.length-1].s,P[P.length-1].m)),E=[];if(P.filter(p=>p.s.w===r.white).length<10)return null;
+    for(let k=0;k<S.length;k++){const s=S[k],w=s.w===r.white?1:-1;E.push(vin(moves(s).length?w*(await valuta(s,'nodes 30000')).c:inCheck(s)?-w*10000:0));if(OS!==o)return null;const q=$('attC');if(q)q.textContent=o.avanti=`Confronto le partite, ${n} di 11: ${Math.round(100*(k+1)/S.length)}%`}
+    const L=P.map((p,i)=>p.s.w===r.white?Math.max(0,E[i]-E[i+1]):-1).filter(x=>x>=0);return{p:L.reduce((a,b)=>a+b,0)/L.length,b:L.filter(x=>x<5).length/L.length}};
+  try{const io=await misura(o.con,1);if(OS!==o)return;if(!io)return fine('Contro di te: partita troppo breve per un confronto.');for(const g of altre){if(V.length>9)break;let m=null;try{m=await misura(g,V.length+2)}catch(e){if(!/Mossa|mosse/.test(e.message))throw e}if(OS!==o)return;if(m)V.push(m)}
+    if(V.length<6)return fine('Contro di te: troppo poche partite con la stessa cadenza per un confronto.');
+    const su=V.filter(v=>v.p<io.p).length/V.length,bs=V.map(v=>v.b).sort((a,b)=>a-b),med=(bs[(bs.length-1)>>1]+bs[bs.length>>1])/2,d=io.b-med,peggio=su>=.65&&d<-.03,meglio=su<=.35&&d>.03,molto=su>=.9||su<=.1,x=Math.round(10*io.b),y=Math.round(10*med);
+    fine(`<b>Contro di te</b> ha giocato ${peggio||meglio?(molto?'':'un po\' ')+(peggio?'peggio':'meglio')+' del solito':'più o meno come al solito'}${(peggio||meglio)&&x!==y?`: circa ${x} mosse buone su 10, di solito ${y}`:''}.`)}
+  catch{o.avanti='';o.guasto='Il motore non si è caricato. Riprova.';ridi()}}
 /* Solo l'elenco torna alle proprie partite: chi chiama decide quale aprire */
 function viaOspite(){zitto();if(LZ)chiudiL();OS=null;giroO++;aperta=-1;$('ospite').hidden=true;$('ospite').innerHTML='';document.querySelector('.chi').hidden=false;renderList(loadedFor)}
 /* Due frasi su come gioca, contate sulle ultime partite. Con pochi dati non si dice niente */
