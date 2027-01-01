@@ -143,7 +143,7 @@ main{padding:0 16px 40px}
 header.top{position:sticky;top:calc(-66px + env(safe-area-inset-top));z-index:5;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:12px 0 8px;background:var(--bg)}.marca,header.top>button{height:46px}
 nav.tabs{order:3;flex:0 0 100%;margin:0;gap:0;padding:4px}
 nav.tabs button{flex:1 1 auto;justify-content:center;padding:8px 4px;min-height:44px;font-size:14px;color:#d3d5dc}nav.tabs svg{display:none}
-#mossa,#report .card,.libera{scroll-margin-top:72px}
+#mossa,#report,#report .card,.libera{scroll-margin-top:72px}
 .card{padding:28px 0}.focus.card{padding:20px 18px;border-radius:24px}
 .capo{grid-template:"a" "b" "c"/minmax(0,1fr);gap:14px}.capo .c{border:0;padding:0;margin:0}
 .ex,.abit{grid-template-columns:minmax(0,1fr)}.ex{gap:20px}.card.sic{padding-top:12px;min-height:calc(100vh - 76px);min-height:calc(100dvh - 76px)}.sic .ex{gap:12px}.sic h2{font-size:24px}.ex h2{font-size:28px}.voci{columns:1}
@@ -179,7 +179,7 @@ nav.tabs button{flex:1 1 auto;justify-content:center;padding:8px 4px;min-height:
       <details><summary>La partita non compare? Incolla il PGN</summary>
         <p class="sm mut">La pagina controlla da sola ogni minuto, ma chess.com può pubblicare la partita con molto ritardo. Dalla partita: Condividi, poi PGN, e copia il testo.</p>
         <textarea id="pgn" aria-label="PGN"></textarea>
-        <div class="row"><label>Giocavi con <select id="side"><option value="auto">rileva dal nome</option><option value="w">Bianco</option><option value="b">Nero</option></select></label><button id="paste">Analizza PGN</button></div>
+        <div class="row"><label>Giocavi con <select id="side"><option value="auto">rileva dal nome</option><option value="w">Bianco</option><option value="b">Nero</option></select></label><button id="paste">Analizza PGN</button></div><p id="esitoP" class="sm" role="status" style="margin:8px 0 0"></p>
       </details>
       <details><summary>Copia i progressi su un altro dispositivo</summary>
         <p class="sm mut">Qui tocca Copia. Sull'altro dispositivo apri questa stessa voce, incolla e tocca Ripristina.</p>
@@ -247,9 +247,11 @@ function line(s,no){const out=[];let d=DEPTH,k=no,last=-1;while(d>0&&out.length<
 const mates=s=>moves(s).filter(m=>{const n=make(s,m);return inCheck(n)&&!moves(n).length});
 
 /* ---------- PGN ---------- */
-function parsePgn(txt){const H={};for(const m of txt.matchAll(/\[(\w+)\s+"([^"]*)"\]/g))H[m[1]]=m[2];
-  let body=txt.replace(/^\s*\[\w+\s+"[^"]*"\]\s*$/gm,'');const clk=[];
-  const toks=[];for(const m of body.matchAll(/\{([^}]*)\}|(\d+\.+)|(1-0|0-1|1\/2-1\/2|\*)|([^\s{}]+)/g)){if(m[1]!==undefined){const c=m[1].match(/%clk\s+(\d+):(\d+):([\d.]+)/);if(c&&toks.length)clk[toks.length-1]=+c[1]*3600+ +c[2]*60+ +c[3]}else if(m[4]&&!/^\$/.test(m[4]))toks.push(m[4])}
+/* Il testo incollato dal telefono puo' avere virgolette curve, pezzi disegnati, righe unite, un link o due parole prima della partita */
+function parsePgn(txt){txt=txt.replace(/[“”„″]/g,'"').replace(/[♔♚]/g,'K').replace(/[♕♛]/g,'Q').replace(/[♖♜]/g,'R').replace(/[♗♝]/g,'B').replace(/[♘♞]/g,'N').replace(/[♙♟\uFE0E\uFE0F\u200B-\u200F\u2060\uFEFF]/g,'');const H={};for(const m of txt.matchAll(/\[(\w+)\s+"([^"]*)"\]/g))H[m[1]]=m[2];
+  let body=txt.replace(/\[\w+\s+"[^"]*"\]/g,' ').replace(/https?:\/\/\S+/g,' '),v=0;const ini=body.search(/(^|\s)\d+\s*\.+\s*[a-hKQRBNO0]/);
+  if(ini<0&&!H.White&&/https?:\/\//.test(txt))throw Error('Questo è solo il link. Serve il testo della partita: in Condividi scegli PGN e copia.');if(ini>0)body=body.slice(ini);const clk=[];
+  const toks=[];for(const m of body.matchAll(/\{([^}]*)\}|(\d+\s*\.+)|(1-0|0-1|1\/2-1\/2|\*)|([()])|([^\s{}()]+)/g)){if(m[4]){v=Math.max(0,v+(m[4]==='('?1:-1));continue}if(v)continue;if(m[1]!==undefined){const c=m[1].match(/%clk\s+(\d+):(\d+):([\d.]+)/);if(c&&toks.length)clk[toks.length-1]=+c[1]*3600+ +c[2]*60+ +c[3]}else if(m[5]&&!/^(\$|[!?.]+$)/.test(m[5]))toks.push(m[5])}
   let s=fromFen(H.FEN||START);const plies=[];for(const t of toks){const m=parseSan(s,t);if(!m)throw Error('Mossa non riconosciuta: '+t);plies.push({s,m,clk:clk[plies.length]});s=make(s,m)}
   if(!plies.length)throw Error('Nel testo non ci sono mosse.');return{H,plies,end:s}}
 
@@ -727,7 +729,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(true)
 let aperta=0;
 function open_(i){zitto();aperta=i;segnaAperta();if(i===0)$('nuova').hidden=true;$('report').innerHTML='<div class="card">Analizzo...</div>';setTimeout(()=>{try{if(aperta===i){const r=run(games[i],loadedFor);r.i=0;r.toccata=false;show(r)}}catch(e){$('report').textContent=e.message}},30)}
 $('list').onclick=e=>{const b=e.target.closest('.game');if(b)open_(+b.dataset.i)};$('load').onclick=()=>{try{navigator.storage.persist().catch(()=>{})}catch{}load()};$('user').onkeydown=e=>{if(e.key==='Enter')load()};
-$('paste').onclick=()=>{try{const p=parsePgn($('pgn').value),sd=$('side').value,c=sd==='auto'?colorOf(p.H,$('user').value.trim().toLowerCase()):sd==='w';if(c===null)throw Error('Non riconosco il tuo nome nel PGN: scegli il colore.');aperta=-1;segnaAperta();show(analyse(p,c,livello(+(c?p.H.WhiteElo:p.H.BlackElo)||0)));$('status').textContent='PGN analizzato'}catch(e){$('status').textContent=e.message}};
+$('paste').onclick=()=>{try{if(!$('pgn').value.trim())throw Error('Prima incolla qui sopra il testo della partita.');const p=parsePgn($('pgn').value),sd=$('side').value,c=sd==='auto'?colorOf(p.H,$('user').value.trim().toLowerCase()):sd==='w';if(c===null)throw Error('Non riconosco il tuo nome nel PGN: scegli il colore.');aperta=-1;segnaAperta();show(analyse(p,c,livello(+(c?p.H.WhiteElo:p.H.BlackElo)||0)));$('status').textContent='PGN analizzato';$('esitoP').textContent='';$('pgn').value='';$('pgn').blur();$('conf').open=false;$('report').scrollIntoView({block:'start'})}catch(e){$('esitoP').textContent=e.message}};
 /* Andamento */
 let giroT=0;
 const ATTESA_TXT='<div class="card" role="status">Sto caricando le tue partite, un attimo...</div>';
