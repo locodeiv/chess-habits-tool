@@ -28,7 +28,7 @@ Alcune regole valgono solo ai livelli bassi e poi spariscono, per esempio "cambi
 | Sezione | A cosa serve |
 | --- | --- |
 | **Partite** | Le ultime 20 partite, con le abitudini rispettate e quelle saltate |
-| **Esercizi** | 5 posizioni al giorno prese dai tuoi errori, da rigiocare. Prima di muovere rispondi a una domanda: cosa può prendere lui? Quelle sbagliate tornano il giorno dopo. In più, **Chiudi la partita**: dare matto con la Donna o la Torre in 3 minuti, e un finale al giorno. E la **Tattica del giorno**, la **Partita di abitudini**, **Sicura o no?** e **Contro i gambetti** |
+| **Esercizi** | Il riscaldamento prima di giocare, i tuoi errori da rigiocare, tattiche, aperture, gambetti e finali |
 | **Andamento** | Il grafico del tuo Elo, quanti pezzi lasci in presa a partita, il numero che dipende da te, e in quale fase sbagli di più: apertura, mediogioco o finale. Con almeno 4 sconfitte dice anche **come perdi** più spesso: un pezzo in presa, un matto non visto o il tempo |
 | **Programma** | Il compito di oggi in cima, poi regole, video, lezioni di Lichess e due settimane guidate per ogni livello |
 
@@ -37,7 +37,7 @@ Alcune regole valgono solo ai livelli bassi e poi spariscono, per esempio "cambi
 1. Apri il tool e scrivi il tuo nome utente di chess.com.
 2. Gioca una partita con tempo lungo, meglio 15+10.
 3. Leggi la riga in alto (toccala per i dettagli): **un solo obiettivo per 5 partite**, scelto dai tuoi errori più frequenti. Sotto c'è la domanda da farti mentre giochi, per esempio "Cosa può prendere?". Con almeno 4 partite buone su 5 si passa al prossimo, altrimenti si ripete. Le partite bullet non contano.
-4. Fai i 5 esercizi del giorno.
+4. Prima di giocare fai il **Riscaldamento di oggi**, in Esercizi. Quando hai tempo, **I tuoi errori**.
 5. Dopo una partita tocca **Rivedi la partita**: ti porta al momento più importante, provi tu una mossa migliore, poi vedi il perché e una domanda da ricordare. Basta questo.
 6. Se vuoi guardare di più, scorri la partita dall'inizio: i punti sulla linea sono le mosse da rivedere. Sugli errori la risposta resta coperta, così **prima provi tu** con **Rigioca questa mossa**. Poi puoi scoprirla.
 
@@ -48,35 +48,39 @@ Alcune regole valgono solo ai livelli bassi e poi spariscono, per esempio "cambi
 **Rigioca questa mossa** ti fa continuare la partita vera contro un avversario del tuo livello ma attento: può sbagliare, ma non fa errori clamorosi. Vale per tutte le partite che continui. Nella **Partita di abitudini** invece sbaglia come un giocatore del tuo punteggio: è tarato su partite vere intorno a 600, agli altri livelli è una stima. Sul telefono tocchi il pezzo e poi la casella; dal computer puoi anche trascinarlo col mouse. Puoi annullare una mossa o chiedere un suggerimento, e se cambi scheda la partita ti aspetta.
 La scacchiera ha colori e segni come su chess.com e sul telefono arriva ai bordi. Le **caselle gialle** sono la mossa giocata, la **freccia arancione** è la mossa consigliata e la **freccia rossa** è la risposta dell'avversario.
 
-**Riscaldamento di oggi**, in cima a Esercizi: circa 10 minuti prima di giocare. Una lezione di apertura, 3 gambetti, Sicura o no? e un finale di Re. Tocca la riga e si apre la parte che manca.
-
-**Finali di Re**: tocca **Apri**. **Le basi** sono 7 mosse su quando muovere il Re e quando spingere. Con **Gioca un finale** parti da una posizione vera, a volte da una tua partita, contro un avversario che non regala niente. Se sbagli, l'app dice se serviva il Re o un pedone: tocca Annulla e riprova.
-
-**Aperture e gambetti**, sotto Scacchiera libera: tocca **Apri** per vedere le lezioni e **Contro i gambetti**.
-
-**Italiana**: una lezione sulla nostra apertura col Bianco, in 8 mosse. Cavallo, Alfiere, arrocco, d3, cosa fare quando un Alfiere blocca il tuo Cavallo e il pedone che sembra gratis ma non lo è. Alla fine puoi continuare la partita da lì.
-
-**Matto del barbiere**: una lezione in 9 mosse. Impari a fermare il matto, a rispondere quando l'avversario porta fuori la Donna alla seconda mossa, e provi tu la punizione dell'errore più comune. Alla fine puoi continuare la partita da lì.
-
-**Contro il Fried Liver**: una lezione col Nero in 9 mosse, per quando l'avversario porta Alfiere e Cavallo contro f7. Impari a fermare l'idea, a rispondere se arriva lo stesso e a uscirne bene. L'errore più comune lo punisci tu. Alla fine puoi continuare la partita da lì.
-
-**Gambetto di Re** e **Gambetto di Donna**: due lezioni col Nero in 9 mosse, sui due gambetti che si incontrano di più. Giochi le risposte più semplici contro le mosse più comuni, vedi gli errori da punire, e alla fine continui la partita da una posizione sana.
-
-**Le sue partite**, accanto a "Tutta la partita": apre le ultime 20 partite del tuo avversario, viste dalla sua parte, con due frasi su come gioca e quanti pezzi lascia in presa rispetto a te. **Contro di te** confronta la vostra partita con le sue ultime 10 della stessa cadenza e dice se ha giocato meglio o peggio del solito: ci mette circa un minuto, intanto puoi guardare le altre. **Torna alle mie** ti riporta dove eri. Per guardare un altro giocatore, apri la riga col tuo nome utente e tocca **Guarda le partite di un altro giocatore**. Obiettivo, Andamento ed esercizi restano sempre i tuoi. Usalo dopo la partita, non mentre giochi.
-
-**Tattica del giorno**, sotto il Riscaldamento: 3 posizioni brevi. Finite quelle, con **Ancora una** ne fai quante vuoi. Le posizioni sono circa 1.500, dentro l'app: funzionano anche senza connessione. Il menu in alto cambia il livello delle sole tattiche. Una parte dal tuo errore più frequente nelle ultime partite, una è una mossa posizionale (fino a 1550), le altre sono tattiche. Fino a 700 trovi pezzi gratis, pezzi da salvare, matto in una mossa, attacco doppio, inchiodatura e infilata, che preparano al livello dopo. Salendo arrivano matto in due, attacco di scoperta e difensori da togliere. Se sbagli, la risposta resta coperta finché non la chiedi e la posizione torna un altro giorno.
-
-**Partita di abitudini**, sotto la Tattica del giorno: una partita dalla prima mossa contro un avversario del tuo livello, una volta col Bianco e una col Nero. Lui gioca le aperture più comuni a quel livello, prese da partite vere. Il cavallo commenta ogni mossa e ti avvisa se salti un'abitudine: un pezzo in presa, l'arrocco rimandato, un cambio alla pari non fatto. Alla mossa 10 vedi quali habits hai rispettato e quali no, poi puoi fermarti o continuare fino alla fine.
-
-**Sicura o no?**, subito sotto: 10 mosse giocate davvero in partite vere, cambi compresi. La freccia mostra la mossa e tu dici con un tocco se è sicura o se lascia qualcosa. Poi vedi chi può prendere e perché. Quelle sbagliate tornano dal giorno dopo.
-
-**Contro i gambetti**, dentro Aperture e gambetti: 147 posizioni per difenderti quando l'avversario ti offre un pedone in apertura. In alcune scegli come rispondere, in altre punisci un errore visto in partite vere. Si parte dai più comuni, Gambetto di Donna e Gambetto di Re. Ne fai quante vuoi, e quelle sbagliate tornano dal giorno dopo.
-
-**Scacchiera libera**, sotto Sicura o no?: muovi tu il Bianco e il Nero, e dopo ogni mossa vedi se era la migliore, buona o un errore. La mossa giusta resta coperta: tocca **Cosa era meglio** per la mossa appena fatta, **Mossa migliore** per quella da fare. Con le frecce torni indietro e provi un'altra strada. Da una partita, **Studia** apre la stessa scacchiera in quel punto, con tutte le mosse: utile per ristudiare un gambetto.
+### Dopo la partita
 
 **Rivedi la partita**, il tasto giallo in Partite: un solo momento, quello che ti è costato di più. Cerca circa 15 secondi, poi riprovi la mossa. Alla fine puoi toccare **Continua la partita** e giocare da lì contro un avversario attento. Se il motivo dell'errore non è chiaro te lo dice, senza inventarlo.
 
 **La lezione della partita**, in Partite, sopra il cursore delle mosse: fino a 3 momenti in cui si poteva giocare meglio, anche senza errori gravi. Prima provi tu, poi vedi la mossa consigliata, il perché, cosa cercare e cosa evitare la prossima volta. Le spiegazioni seguono il tuo livello: fino a 1100 idee semplici e solo ciò che si perde o si prende subito, dopo anche linee di qualche mossa. Se il motivo non è chiaro, il momento non viene mostrato. Se nella partita c'erano tatticismi di base (attacco doppio, inchiodatura, infilata, attacco di scoperta, difensore inchiodato o da togliere, matto in una), vengono per primi: quello che hai mancato e quello che hai permesso a lui, oppure uno che hai trovato, da ripassare. Poi puoi provare 2 posizioni simili. Se nella partita ci sono errori in rosso, restano la prima cosa da sistemare. Se hai perso, dopo la lezione o l'analisi compare anche **Il momento che ha deciso**: un tocco e vai a quella mossa.
+
+**Le sue partite**, accanto a "Tutta la partita": apre le ultime 20 partite del tuo avversario, viste dalla sua parte, con due frasi su come gioca e quanti pezzi lascia in presa rispetto a te. **Contro di te** confronta la vostra partita con le sue ultime 10 della stessa cadenza e dice se ha giocato meglio o peggio del solito: ci mette circa un minuto, intanto puoi guardare le altre. **Torna alle mie** ti riporta dove eri. Per guardare un altro giocatore, apri la riga col tuo nome utente e tocca **Guarda le partite di un altro giocatore**. Obiettivo, Andamento ed esercizi restano sempre i tuoi. Usalo dopo la partita, non mentre giochi.
+
+### Gli esercizi
+
+Le righe della scheda Esercizi, nell'ordine in cui le trovi.
+
+**Riscaldamento di oggi**: circa 10 minuti prima di giocare. Una lezione di apertura, 3 gambetti, Sicura o no? e un finale di Re. Tocca la riga e si apre la parte che manca.
+
+**I tuoi errori**: 5 posizioni al giorno prese dalle tue partite, da rigiocare. Prima di muovere rispondi a una domanda: cosa può prendere lui? Quelle sbagliate tornano il giorno dopo.
+
+**Tattica del giorno**: 3 posizioni brevi. Finite quelle, con **Ancora una** ne fai quante vuoi. Le posizioni sono circa 1.500, dentro l'app: funzionano anche senza connessione. Il menu in alto cambia il livello delle sole tattiche. Una parte dal tuo errore più frequente nelle ultime partite, una è una mossa posizionale (fino a 1550), le altre sono tattiche. Fino a 700 trovi pezzi gratis, pezzi da salvare, matto in una mossa, attacco doppio, inchiodatura e infilata, che preparano al livello dopo. Salendo arrivano matto in due, attacco di scoperta e difensori da togliere. Se sbagli, la risposta resta coperta finché non la chiedi e la posizione torna un altro giorno.
+
+**Sicura o no?**: 10 mosse giocate davvero in partite vere, cambi compresi. La freccia mostra la mossa e tu dici con un tocco se è sicura o se lascia qualcosa. Poi vedi chi può prendere e perché. Quelle sbagliate tornano dal giorno dopo.
+
+**Partita di abitudini**: una partita dalla prima mossa contro un avversario del tuo livello, una volta col Bianco e una col Nero. Lui gioca le aperture più comuni a quel livello, prese da partite vere. Il cavallo commenta ogni mossa e ti avvisa se salti un'abitudine: un pezzo in presa, l'arrocco rimandato, un cambio alla pari non fatto. Alla mossa 10 vedi quali habits hai rispettato e quali no, poi puoi fermarti o continuare fino alla fine.
+
+**Aperture e gambetti**: tocca **Apri** per vedere le lezioni e **Contro i gambetti**.
+
+- **Italiana**: una lezione sulla nostra apertura col Bianco, in 8 mosse. Cavallo, Alfiere, arrocco, d3, cosa fare quando un Alfiere blocca il tuo Cavallo e il pedone che sembra gratis ma non lo è. Alla fine puoi continuare la partita da lì.
+- **Matto del barbiere**: una lezione in 9 mosse. Impari a fermare il matto, a rispondere quando l'avversario porta fuori la Donna alla seconda mossa, e provi tu la punizione dell'errore più comune. Alla fine puoi continuare la partita da lì.
+- **Contro il Fried Liver**: una lezione col Nero in 9 mosse, per quando l'avversario porta Alfiere e Cavallo contro f7. Impari a fermare l'idea, a rispondere se arriva lo stesso e a uscirne bene. L'errore più comune lo punisci tu. Alla fine puoi continuare la partita da lì.
+- **Gambetto di Re** e **Gambetto di Donna**: due lezioni col Nero in 9 mosse, sui due gambetti che si incontrano di più. Giochi le risposte più semplici contro le mosse più comuni, vedi gli errori da punire, e alla fine continui la partita da una posizione sana.
+- **Contro i gambetti**: 147 posizioni per difenderti quando l'avversario ti offre un pedone in apertura. In alcune scegli come rispondere, in altre punisci un errore visto in partite vere. Si parte dai più comuni, Gambetto di Donna e Gambetto di Re. Ne fai quante vuoi, e quelle sbagliate tornano dal giorno dopo.
+
+**Finali**: tocca **Apri**. **Le basi** sono 7 mosse su quando muovere il Re e quando spingere. Con **Gioca un finale di Re** parti da una posizione vera, a volte da una tua partita, contro un avversario che non regala niente. Se sbagli, l'app dice se serviva il Re o un pedone: tocca Annulla e riprova. Ci sono anche i matti da dare in 3 minuti, con la Donna o con la Torre.
+
+**Scacchiera libera**: muovi tu il Bianco e il Nero, e dopo ogni mossa vedi se era la migliore, buona o un errore. La mossa giusta resta coperta: tocca **Cosa era meglio** per la mossa appena fatta, **Mossa migliore** per quella da fare. Con le frecce torni indietro e provi un'altra strada. Da una partita, **Studia** apre la stessa scacchiera in quel punto, con tutte le mosse: utile per ristudiare un gambetto.
 
 ## Installarlo come app
 
