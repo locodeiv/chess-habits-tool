@@ -60,7 +60,7 @@ La scacchiera ha colori e segni come su chess.com e sul telefono arriva ai bordi
 
 Le righe della scheda Esercizi, nell'ordine in cui le trovi.
 
-**Riscaldamento di oggi**: circa 10 minuti prima di giocare. Una lezione di apertura, 3 gambetti, Sicura o no? e un finale di Re. Tocca la riga e si apre la parte che manca.
+**Riscaldamento di oggi**: circa 10 minuti prima di giocare. Una lezione di apertura, 2 gambetti, Sicura o no? e un finale di Re. Alla fine di ogni parte il tasto giallo ti porta alla successiva. Se ti fermi, tocca la riga e riprendi da lì.
 
 **I tuoi errori**: 5 posizioni al giorno prese dalle tue partite, da rigiocare. Prima di muovere rispondi a una domanda: cosa può prendere lui? Quelle sbagliate tornano il giorno dopo.
 
