@@ -50,7 +50,11 @@ La scacchiera ha colori e segni come su chess.com e sul telefono arriva ai bordi
 
 **Italiana**, sotto Scacchiera libera: una lezione sulla nostra apertura col Bianco, in 8 mosse. Cavallo, Alfiere, arrocco, d3, cosa fare quando un Alfiere blocca il tuo Cavallo e il pedone che sembra gratis ma non lo è. Alla fine puoi continuare la partita da lì.
 
-**Donna fuori subito**, subito sotto: una lezione di apertura in 8 mosse. Impari a rispondere quando l'avversario porta fuori la Donna alla seconda mossa, e provi tu la punizione dell'errore più comune. Alla fine puoi continuare la partita da lì.
+**Matto del barbiere**, subito sotto: una lezione in 9 mosse. Impari a fermare il matto, a rispondere quando l'avversario porta fuori la Donna alla seconda mossa, e provi tu la punizione dell'errore più comune. Alla fine puoi continuare la partita da lì.
+
+**Contro il Fried Liver**, subito sotto: una lezione col Nero in 9 mosse, per quando l'avversario porta Alfiere e Cavallo contro f7. Impari a fermare l'idea, a rispondere se arriva lo stesso e a uscirne bene. L'errore più comune lo punisci tu. Alla fine puoi continuare la partita da lì.
+
+**Gambetto di Re** e **Gambetto di Donna**, sotto: due lezioni col Nero in 9 mosse, sui due gambetti che si incontrano di più. Giochi le risposte più semplici contro le mosse più comuni, vedi gli errori da punire, e alla fine continui la partita da una posizione sana.
 
 **Le sue partite**, accanto a "Tutta la partita": apre le ultime 20 partite del tuo avversario, viste dalla sua parte, con due frasi su come gioca e quanti pezzi lascia in presa rispetto a te. **Contro di te** confronta la vostra partita con le sue ultime 10 della stessa cadenza e dice se ha giocato meglio o peggio del solito: ci mette circa un minuto, intanto puoi guardare le altre. **Torna alle mie** ti riporta dove eri. Per guardare un altro giocatore, apri la riga col tuo nome utente e tocca **Guarda le partite di un altro giocatore**. Obiettivo, Andamento ed esercizi restano sempre i tuoi. Usalo dopo la partita, non mentre giochi.
 
